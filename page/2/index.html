@@ -424,6 +424,77 @@ gtag('config', 'G-1NKP3D2ZGG');
             <article class="post-list h-feed post-card">
     <div class="post-header">
         <header>
+            <h1 class="p-name post-title"><a class="u-url" href="/posts/detect_web_page_zoom/">JavaScript 確認頁面有沒有縮放</a></h1>
+        </header>
+        
+
+    </div>
+
+    
+        <div class="content post-summary p-summary">
+            # 前言 不管在 mobile 還是 desktop 都有個困擾就是要處理用戶縮放頁面的問題
+如果只是資料類型的頁面, 縮放的話大多都只是畫面 UI 跑版
+但如果是複合功能型的頁面, 縮放的話大概率會讓功能壞掉
+就得找一些方法處理
+# 確認可行性 JavaScript 有一個 api window.devicePixelRatio 是顯示畫面解析度比率的
+早期可以用這個是不是 1 來判斷
+但是螢幕的解析度其實會影響這個值
+所以這個 api 沒有辦法當作判斷的基準
+resize 事件可以在頁面縮放時會觸發
+搭配 window.outerWidth/window.innerWidth 的值的變化可以知道有沒有縮放
+但是這在 mobile device 的兩指縮放是不會觸發
+所以也沒用&hellip;
+但是針對 mobile 兩指縮放
+可以使用 window.visualViewport
+window.visualViewport.scale 可以知道現在縮放比例
+如果只是要判斷有沒有所放的話
+可以使用 resize 事件 + mobile 判斷來拿取 window.visualViewport.scale 或是 let zoom = window.outerWidth/window.innerWidth; 的組合來處理
+sample code
+let zoom = window.outerWidth / window.innerWidth; function isMobileDevice() { return /Mobi/i.
+            ...
+        </div>
+    
+    
+
+    
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2024-02-19">2024-02-19</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/detect_web_page_zoom/">/posts/detect_web_page_zoom/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+            <ul class="post-categories">
+                
+                    
+                    <li><a href="/categories/javascript/">JavaScript</a></li>
+                
+                    
+                    <li><a href="/categories/mobile/">Mobile</a></li>
+                
+            </ul>
+        
+        
+        
+    </div>
+</div>
+
+</article>
+
+        
+            <article class="post-list h-feed post-card">
+    <div class="post-header">
+        <header>
             <h1 class="p-name post-title"><a class="u-url" href="/posts/multi_line_ellipsis_css/">CSS 處理多行省略</a></h1>
         </header>
         
@@ -981,66 +1052,6 @@ node PHP 所以最簡單的方式就是兩個分開開發
                 
                     
                     <li><a href="/categories/compute-engine/">Compute Engine</a></li>
-                
-            </ul>
-        
-        
-        
-    </div>
-</div>
-
-</article>
-
-        
-            <article class="post-list h-feed post-card">
-    <div class="post-header">
-        <header>
-            <h1 class="p-name post-title"><a class="u-url" href="/posts/node_pm2_usage/">Node PM2 使用紀錄</a></h1>
-        </header>
-        
-
-    </div>
-
-    
-        <div class="content post-summary p-summary">
-            # 介紹 PM2 是一個可以方便處理 node process 的工具
-大多用於線上環境
-這邊主要紀錄 PM2 的一些用法與指令
-# 基本使用 可以參考官方文件 PM2 Process Management Quick Start
-安裝
-npm install pm2 -g 啟動
-pm2 start &lt;要啟動的 js&gt; 通常建議啟動時的指令搭配以下參數(更多參數請詳閱文件)
-# Specify an app name --name &lt;app_name&gt; # Watch and Restart app when files change --watch # Set memory threshold for app reload --max-memory-restart &lt;200MB&gt; # Specify log file --log &lt;log_path&gt; # 重新載入 pm2 reload &lt;要重啟的 app&gt; 大多用於程式部署更新後, 有較好的體驗(和 restart 相比)
-            ...
-        </div>
-    
-    
-
-    
-
-
-
-<div class="post-info noselect">
-    
-        <div class="post-date dt-published">
-            <time datetime="2022-11-18">2022-11-18</time>
-            
-        </div>
-    
-
-    <a class="post-hidden-url u-url" href="/posts/node_pm2_usage/">/posts/node_pm2_usage/</a>
-    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
-
-
-    <div class="post-taxonomies">
-        
-            <ul class="post-categories">
-                
-                    
-                    <li><a href="/categories/nodejs/">Nodejs</a></li>
-                
-                    
-                    <li><a href="/categories/pm2/">Pm2</a></li>
                 
             </ul>
         

@@ -6,10 +6,920 @@
     <description>Tedshd&#39;s Dev note</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Sep 2026 19:56:16 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 22:16:22 +0800</lastBuildDate>
     
     <atom:link href="/index.xml" rel="self" type="application/rss+xml" />
     
+    
+    <item>
+      <title>2026 年 12 月美國 NSA 與 AI 企業加速後量子密碼（PQC）轉移聲明整理</title>
+      <link>/posts/pqc_transition_2026/</link>
+      <pubDate>Fri, 04 Dec 2026 22:16:22 +0800</pubDate>
+      
+      <guid>/posts/pqc_transition_2026/</guid>
+      <description>&lt;h1 id=&#34;2026-年-12-月美國-nsa-與-ai-企業加速後量子密碼pqc轉移聲明整理&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#2026-%e5%b9%b4-12-%e6%9c%88%e7%be%8e%e5%9c%8b-nsa-%e8%88%87-ai-%e4%bc%81%e6%a5%ad%e5%8a%a0%e9%80%9f%e5%be%8c%e9%87%8f%e5%ad%90%e5%af%86%e7%a2%bcpqc%e8%bd%89%e7%a7%bb%e8%81%b2%e6%98%8e%e6%95%b4%e7%90%86&#34;&gt;
+        ##
+    &lt;/a&gt;
+    2026 年 12 月美國 NSA 與 AI 企業加速後量子密碼（PQC）轉移聲明整理
+&lt;/div&gt;
+&lt;/h1&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;整理日期&lt;/strong&gt;：2026 年 12 月 4 日&lt;br&gt;
+&lt;strong&gt;主題&lt;/strong&gt;：美國 NSA、CISA、ONCD、NIST 與主要 AI／科技巨頭針對後量子密碼（Post-Quantum Cryptography, PQC）發布提前準備與加速轉移聲明&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;一事件核心摘要&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e4%b8%80%e4%ba%8b%e4%bb%b6%e6%a0%b8%e5%bf%83%e6%91%98%e8%a6%81&#34;&gt;
+        #
+    &lt;/a&gt;
+    一、事件核心摘要
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;p&gt;2026 年 12 月初，美國 &lt;strong&gt;國家安全局（NSA）&lt;/strong&gt;、&lt;strong&gt;網路安全暨基礎設施安全局（CISA）&lt;/strong&gt; 與 &lt;strong&gt;白宮國家網路總監辦公室（ONCD）&lt;/strong&gt; 發布罕見的聯合警告與資安建議，透露&lt;strong&gt;前沿 AI 企業向美國政府負責任地揭露了「可能影響部分現行加密系統安全性的最新發現」&lt;/strong&gt;，呼籲國家安全系統（NSS）與各大組織&lt;strong&gt;立即加速&lt;/strong&gt;導入後量子密碼標準。&lt;/p&gt;
+&lt;p&gt;隨後，&lt;strong&gt;Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle&lt;/strong&gt;（部分報導亦提及 Meta）等主要科技與 AI 企業共同發表聯合聲明，表態強烈支持美國政府指引，並協助全球組織與政府盡速導入 NIST PQC 標準。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;關鍵定調：目前加密系統並未被「一夜攻破」&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;美國政府機構、科技業者與獨立密碼學者皆明確強調，這些 AI 驅動的最新發現**「目前不構成立即且廣泛的威脅」（do not present an immediate and widespread threat）**。&lt;/li&gt;
+&lt;li&gt;現行廣泛用於網路傳輸與金融交易的 &lt;strong&gt;RSA-2048 與橢圓曲線加密（ECC）並未遭到實戰破解&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;此次緊急動員的核心原因，在於 &lt;strong&gt;AI 加速數學研究與密碼分析的速度遠超預期&lt;/strong&gt;，大幅壓縮了原本僅以量子電腦硬體進度估算的安全轉移視窗。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/blockquote&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;二事件時間軸2026-年-10-月--12-月&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e4%ba%8c%e4%ba%8b%e4%bb%b6%e6%99%82%e9%96%93%e8%bb%b82026-%e5%b9%b4-10-%e6%9c%88--12-%e6%9c%88&#34;&gt;
+        #
+    &lt;/a&gt;
+    二、事件時間軸（2026 年 10 月 – 12 月）
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;日期&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;單位 / 企業&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;關鍵事件&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;2026/10/27&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;NIST&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;正式定案發布 &lt;strong&gt;NIST IR 8547&lt;/strong&gt;（後量子密碼標準轉移指引），基準時程為 2030 年起棄用、2035 年全面禁用傳統易受量子威脅之公鑰演算法。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;2026/11/30&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Anthropic&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;公開 4 篇理論密碼學論文（主論文達 283 頁，題為 &lt;em&gt;Galactic quasi-polynomial quantum algorithms for integral and module lattices&lt;/em&gt;）及逾 500 頁 &lt;strong&gt;Lean 4&lt;/strong&gt; 形式化證明，揭露由內部未公開 Claude 模型協助發現針對結構化格問題（Module Lattices）的新理論量子演算法。專家評估屬「銀河級（Galactic）」演算法（對實際參數需超過 $2^{1000}$ 次量子運算），&lt;strong&gt;對現行 ML-KEM / ML-DSA 標準零實際威脅&lt;/strong&gt;。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;2026/12/01–02&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;NSA、CISA、ONCD&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;發布聯合聲明與 NSA 資安建議《&lt;em&gt;Immediate Actions to Push Toward Post-Quantum&lt;/em&gt;》，證實前沿 AI 實驗室已向美國政府揭露影響部分現行加密系統的新發現，敦促立即加速 PQC 轉移。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;2026/12/02–03&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;AI 與科技巨頭聯盟&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 等發表罕見聯合聲明，全力支持美國政府加速 PQC 轉移指引。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;2026/12/03&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;NIST&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;發布《&lt;em&gt;Statement on Implications of Recent Research on Cryptographic Security&lt;/em&gt;》，重申現行 PQC 標準安全無虞，但因應 AI 與量子研究加速，&lt;strong&gt;將重新評估並即將公布更激進的傳統加密提前汰換時程&lt;/strong&gt;。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;2026/12/03&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Cloudflare&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;宣布啟動 &lt;strong&gt;Project Quantum Leap&lt;/strong&gt;，將全網全面後量子化目標從 2029 年大幅提前至 &lt;strong&gt;2027 年&lt;/strong&gt;，並預計於 2027 年初核發首批 PQC 憑證。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;2026/12/03&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;英國 NCSC、德國 BSI&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;國際主要資安機構同步回應事件，確認現行 PQC 標準安全無虞，同時敦促企業立即盤點加密資產並加速轉移。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;三幕後脈絡與媒體揭露&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e4%b8%89%e5%b9%95%e5%be%8c%e8%84%88%e7%b5%a1%e8%88%87%e5%aa%92%e9%ab%94%e6%8f%ad%e9%9c%b2&#34;&gt;
+        #
+    &lt;/a&gt;
+    三、幕後脈絡與媒體揭露
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;h3 id=&#34;1-私下揭露與政府介入&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#1-%e7%a7%81%e4%b8%8b%e6%8f%ad%e9%9c%b2%e8%88%87%e6%94%bf%e5%ba%9c%e4%bb%8b%e5%85%a5&#34;&gt;
+        ##
+    &lt;/a&gt;
+    1. 私下揭露與政府介入
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;據《金融時報》（&lt;em&gt;Financial Times&lt;/em&gt;）與《紐約時報》（&lt;em&gt;The New York Times&lt;/em&gt;）報導，觸發 NSA 緊急公告的主因，來自 &lt;strong&gt;OpenAI 與 Anthropic 私下向美國政府揭露的敏感密碼分析突破&lt;/strong&gt;（不同於 Anthropic 11 月 30 日公開發表的格密碼論文）。&lt;/li&gt;
+&lt;li&gt;《紐約時報》指出，NSA 已要求 OpenAI 與 Anthropic &lt;strong&gt;暫停部分內部密碼學研究&lt;/strong&gt;，並要求未來相關研究限縮於小型專責團隊，且須與政府密切協調。&lt;/li&gt;
+&lt;li&gt;知情人士向《金融時報》證實，這些私下揭露的發現&lt;strong&gt;並未攻破 RSA-2048&lt;/strong&gt;。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;2-社群恐慌與業界澄清&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#2-%e7%a4%be%e7%be%a4%e6%81%90%e6%85%8c%e8%88%87%e6%a5%ad%e7%95%8c%e6%be%84%e6%b8%85&#34;&gt;
+        ##
+    &lt;/a&gt;
+    2. 社群恐慌與業界澄清
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;消息公布初期，社群與市場一度傳出「AI 已破解 RSA 或加密貨幣演算法」等謠言並引發恐慌。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cloudflare 執行長 Matthew Prince&lt;/strong&gt; 公開發文呼籲：
+&lt;blockquote&gt;
+&lt;p&gt;「不要忽視、不要低估（Do not ignore this. Do not underestimate it.）。我們確實聽取了簡報，這是一件大事，目前無法透露所有細節，但迫切需要將加密系統轉移至後量子（或許更貼切地說是後 AI）標準。」&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li&gt;他同時澄清目前並非加密系統一夜崩潰，但強調「這不再只是演習（this is no longer a drill）」，企業不能再拖延升級。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;3-兩大結構性威脅疊加&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#3-%e5%85%a9%e5%a4%a7%e7%b5%90%e6%a7%8b%e6%80%a7%e5%a8%81%e8%84%85%e7%96%8a%e5%8a%a0&#34;&gt;
+        ##
+    &lt;/a&gt;
+    3. 兩大結構性威脅疊加
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;AI 加速數學與密碼分析&lt;/strong&gt;：前沿 AI 模型展現出推進困難數學問題與輔助發現演算法的能力，使既有加密演算法的安全邊際與壽命更難預測。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;「先竊取、後解密」（Harvest Now, Decrypt Later, HNDL）&lt;/strong&gt;：攻擊者今日即可攔截並儲存加密流量，等待未來量子運算或進階分析工具成熟後再解密，對具長期機密性的資料構成實質威脅。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;四各方立場與時程變化&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e5%90%84%e6%96%b9%e7%ab%8b%e5%a0%b4%e8%88%87%e6%99%82%e7%a8%8b%e8%ae%8a%e5%8c%96&#34;&gt;
+        #
+    &lt;/a&gt;
+    四、各方立場與時程變化
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;h3 id=&#34;1-科技與-ai-企業聯合聲明重點&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#1-%e7%a7%91%e6%8a%80%e8%88%87-ai-%e4%bc%81%e6%a5%ad%e8%81%af%e5%90%88%e8%81%b2%e6%98%8e%e9%87%8d%e9%bb%9e&#34;&gt;
+        ##
+    &lt;/a&gt;
+    1. 科技與 AI 企業聯合聲明重點
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;參與聯署企業包含 &lt;strong&gt;Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle&lt;/strong&gt;（部分媒體報導亦納入 Meta），聲明核心內容如下：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;「我們強烈支持美國政府發布的指引，敦促各組織轉向美國國家標準暨技術研究院（NIST）的後量子密碼（PQC）標準演算法，並盡可能加速轉移進程。我們正致力於協助全球組織與政府在網際網路上落實這項變革。」&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&#34;2-主要企業與國際機構動態&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#2-%e4%b8%bb%e8%a6%81%e4%bc%81%e6%a5%ad%e8%88%87%e5%9c%8b%e9%9a%9b%e6%a9%9f%e6%a7%8b%e5%8b%95%e6%85%8b&#34;&gt;
+        ##
+    &lt;/a&gt;
+    2. 主要企業與國際機構動態
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;機構 / 企業&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;最新立場與時程調整&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;NIST（美國）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;維持對已定案標準（FIPS 203 &lt;code&gt;ML-KEM&lt;/code&gt;、FIPS 204 &lt;code&gt;ML-DSA&lt;/code&gt;、&lt;code&gt;SLH-DSA&lt;/code&gt;）的信心，但預告將&lt;strong&gt;收緊原 IR 8547 的「2030 棄用／2035 禁用」傳統演算法汰換時程&lt;/strong&gt;。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Cloudflare&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;推出 &lt;strong&gt;Project Quantum Leap&lt;/strong&gt;，全網 PQC 達標時間由 2029 年提前至 &lt;strong&gt;2027 年&lt;/strong&gt;。目前約 73% 人類對 Cloudflare 網頁流量已在傳輸層啟用 PQC，下一步將於 2027 年初起全面推進 PQC 憑證與源站驗證。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Google / Microsoft&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;兩大雲端巨頭先前已將內部與基礎設施 PQC 轉移目標提前至 &lt;strong&gt;2029 年&lt;/strong&gt;，此次聲明後再度重申加速推進立場。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Apple / Amazon&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;持續將 NIST PQC 標準整合至作業系統、開發框架與 AWS 雲端基礎設施，協助客戶提前對齊聯邦與業界合規里程碑。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;NCSC（英國）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;明確指出 Anthropic 論文對現行格密碼標準無實際威脅；維持既有高優先級系統於 &lt;strong&gt;2031 年 1 月 1 日&lt;/strong&gt;前完成核心轉移的時程，強調 TLS PQC 設定與密碼敏捷性。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;BSI（德國）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;呼應美方加速呼籲，警告 AI 數學能力進展可能壓縮原本只依量子電腦估算的轉移視窗，敦促政府與企業立即展開密碼資產盤點。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;五nsa-行動指南與-cnsa-20-規格&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e4%ba%94nsa-%e8%a1%8c%e5%8b%95%e6%8c%87%e5%8d%97%e8%88%87-cnsa-20-%e8%a6%8f%e6%a0%bc&#34;&gt;
+        #
+    &lt;/a&gt;
+    五、NSA 行動指南與 CNSA 2.0 規格
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;h3 id=&#34;1-美國國家安全系統nsscnsa-20-關鍵期限&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#1-%e7%be%8e%e5%9c%8b%e5%9c%8b%e5%ae%b6%e5%ae%89%e5%85%a8%e7%b3%bb%e7%b5%b1nsscnsa-20-%e9%97%9c%e9%8d%b5%e6%9c%9f%e9%99%90&#34;&gt;
+        ##
+    &lt;/a&gt;
+    1. 美國國家安全系統（NSS）CNSA 2.0 關鍵期限
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;2027 年 1 月 1 日&lt;/strong&gt;：所有&lt;strong&gt;新採購&lt;/strong&gt;之國安系統與設備必須原生支援 CNSA 2.0。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;2030 年 12 月 31 日&lt;/strong&gt;：無法支援 CNSA 2.0 的舊有設備與服務全面汰除；聯邦高價值資產完成關鍵金鑰建立之 PQC 轉移。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;2031 年 12 月 31 日&lt;/strong&gt;：聯邦指定系統架構全面完成 PQC 數位簽章導入。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;2-cnsa-20-核心演算法標準&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#2-cnsa-20-%e6%a0%b8%e5%bf%83%e6%bc%94%e7%ae%97%e6%b3%95%e6%a8%99%e6%ba%96&#34;&gt;
+        ##
+    &lt;/a&gt;
+    2. CNSA 2.0 核心演算法標準
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;用途&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;CNSA 2.0 核准演算法&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;對應標準&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;金鑰封裝（Key Establishment）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;code&gt;ML-KEM-1024&lt;/code&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;NIST FIPS 203&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;數位簽章（Digital Signatures）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;code&gt;ML-DSA-87&lt;/code&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;NIST FIPS 204&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;軟體／韌體簽章&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;code&gt;LMS&lt;/code&gt;、&lt;code&gt;XMSS&lt;/code&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;NIST SP 800-208&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;對稱加密與雜湊&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;code&gt;AES-256&lt;/code&gt;、&lt;code&gt;SHA-384&lt;/code&gt; / &lt;code&gt;SHA-512&lt;/code&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;目前評估仍具抗量子安全性&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&#34;3-nsaimmediate-actions-to-push-toward-post-quantum建議的-6-大立即步驟&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#3-nsaimmediate-actions-to-push-toward-post-quantum%e5%bb%ba%e8%ad%b0%e7%9a%84-6-%e5%a4%a7%e7%ab%8b%e5%8d%b3%e6%ad%a5%e9%a9%9f&#34;&gt;
+        ##
+    &lt;/a&gt;
+    3. NSA《Immediate Actions to Push Toward Post-Quantum》建議的 6 大立即步驟
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;盤點密碼資產（建立 CBOM）&lt;/strong&gt;&lt;br&gt;
+全面清查內部與對外暴露系統所使用的密碼依賴（包含 TLS、SSH、IPsec、PKI 憑證、程式碼簽章、Wi-Fi 與身分驗證），標記傳統演算法（RSA、ECC、DH 等），並優先保護具長期保密需求的資料。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;升級傳輸層安全（TLS）&lt;/strong&gt;&lt;br&gt;
+全面升級至 &lt;strong&gt;TLS 1.3&lt;/strong&gt; 並搭配合規密碼設定檔；在端到端純 PQC 普及前，立即部署&lt;strong&gt;混合金鑰交換（Hybrid Key Exchange，結合傳統與 PQC 演算法）&lt;/strong&gt;，即時防範 HNDL 攻擊。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;轉換憑證授權單位（CA）與信任根&lt;/strong&gt;&lt;br&gt;
+規劃並導入支援 PQC 的 CA 架構與信任錨點（Trust Anchors），準備以抗量子演算法重新簽發數位憑證。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;優先強化硬體信任根與韌體／軟體簽章&lt;/strong&gt;&lt;br&gt;
+硬體信任根與韌體驗證機制在設備部署後極難動態修補，NSA 特別強調應優先盤點並以抗量子簽章取代，避免日後付出高昂的硬體汰換成本。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;移除舊版弱加密套件並落實密碼敏捷性（Crypto-Agility）&lt;/strong&gt;&lt;br&gt;
+透過軟體與系統組態更新停用不合規的舊版加密套件，同時設計具備「密碼敏捷性」的系統架構，以便未來能快速因應新威脅切換演算法。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;將 PQC 納入採購與供應鏈合約&lt;/strong&gt;&lt;br&gt;
+在所有新硬體、軟體、雲端服務與供應商合約中，明確訂定符合 NIST PQC / CNSA 2.0 規格的強制要求。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;六參考資訊來源&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e5%85%ad%e5%8f%83%e8%80%83%e8%b3%87%e8%a8%8a%e4%be%86%e6%ba%90&#34;&gt;
+        #
+    &lt;/a&gt;
+    六、參考資訊來源
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;h3 id=&#34;美國政府與標準機構&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e7%be%8e%e5%9c%8b%e6%94%bf%e5%ba%9c%e8%88%87%e6%a8%99%e6%ba%96%e6%a9%9f%e6%a7%8b&#34;&gt;
+        ##
+    &lt;/a&gt;
+    美國政府與標準機構
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;NSA 新聞稿&lt;/strong&gt;：&lt;a href=&#34;https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/&#34;&gt;NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;NSA 資安建議原文（PDF）&lt;/strong&gt;：&lt;a href=&#34;https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF&#34;&gt;Immediate Actions to Push Toward Post-Quantum (CSA)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CISA 聯合聲明&lt;/strong&gt;：&lt;a href=&#34;https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities&#34;&gt;Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;白宮 ONCD 官方聲明（PDF）&lt;/strong&gt;：&lt;a href=&#34;https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf&#34;&gt;White House Encryption Statement (2026/12)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;NIST 2026/12/03 聲明&lt;/strong&gt;：&lt;a href=&#34;https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security&#34;&gt;NIST Statement on Implications of Recent Research on Cryptographic Security&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;NIST IR 8547 正式文件&lt;/strong&gt;：&lt;a href=&#34;https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf&#34;&gt;NIST IR 8547: Transition to Post-Quantum Cryptography Standards (PDF)&lt;/a&gt;（&lt;a href=&#34;https://csrc.nist.gov/pubs/ir/8547/final&#34;&gt;CSRC 官方頁面&lt;/a&gt;）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;ai-與科技企業官方聲明及技術研究&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#ai-%e8%88%87%e7%a7%91%e6%8a%80%e4%bc%81%e6%a5%ad%e5%ae%98%e6%96%b9%e8%81%b2%e6%98%8e%e5%8f%8a%e6%8a%80%e8%a1%93%e7%a0%94%e7%a9%b6&#34;&gt;
+        ##
+    &lt;/a&gt;
+    AI 與科技企業官方聲明及技術研究
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;OpenAI 聯合聲明&lt;/strong&gt;：&lt;a href=&#34;https://openai.com/index/joint-statement-post-quantum-cryptography/&#34;&gt;Joint Statement on Post-Quantum Cryptography&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Anthropic 聯合聲明&lt;/strong&gt;：&lt;a href=&#34;https://www.anthropic.com/news/joint-statement-post-quantum-cryptography&#34;&gt;Joint Statement on Post-Quantum Cryptography&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Google 官方聲明&lt;/strong&gt;：&lt;a href=&#34;https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/&#34;&gt;Google Post-Quantum Cryptography Statement&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Anthropic 11/30 論文與 Lean 4 形式化證明&lt;/strong&gt;：&lt;a href=&#34;https://github.com/anthropics/formal-math&#34;&gt;anthropics/formal-math (GitHub)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cloudflare 加速計畫公告&lt;/strong&gt;：&lt;a href=&#34;https://blog.cloudflare.com/project-quantum-leap/&#34;&gt;Project Quantum Leap: Cloudflare will be fully post-quantum in 2027&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cloudflare 技術評估&lt;/strong&gt;：&lt;a href=&#34;https://blog.cloudflare.com/pq-is-still-safe/&#34;&gt;Post-quantum cryptography is still safe&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;PQShield 技術解析&lt;/strong&gt;：&lt;a href=&#34;https://pqshield.com/publications/did-anthropic-break-pqc-no-far-from-it-and-here-is-why/&#34;&gt;Did Anthropic break PQC? No, far from it, and here is why&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;國際資安機構回應&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e5%9c%8b%e9%9a%9b%e8%b3%87%e5%ae%89%e6%a9%9f%e6%a7%8b%e5%9b%9e%e6%87%89&#34;&gt;
+        ##
+    &lt;/a&gt;
+    國際資安機構回應
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;英國 NCSC（針對近期 PQC 研究）&lt;/strong&gt;：&lt;a href=&#34;https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research&#34;&gt;NCSC statement on recent post-quantum cryptography research&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;英國 NCSC（加速轉移建議）&lt;/strong&gt;：&lt;a href=&#34;https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography&#34;&gt;NCSC advises urgent action on migration to post-quantum cryptography&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;德國 BSI 新聞稿&lt;/strong&gt;：&lt;a href=&#34;https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html&#34;&gt;BSI: Umstieg auf quantensichere Kryptografie (2026/12/03)&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;媒體報導與彙整&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e5%aa%92%e9%ab%94%e5%a0%b1%e5%b0%8e%e8%88%87%e5%bd%99%e6%95%b4&#34;&gt;
+        ##
+    &lt;/a&gt;
+    媒體報導與彙整
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The Guardian&lt;/strong&gt;：&lt;a href=&#34;https://www.theguardian.com/technology/2026/dec/03/microsoft-google-apple-anthropic-open-ai-joint-statement-urge-to-switch-to-advanced-encryption&#34;&gt;Microsoft, Google, Apple, Anthropic and OpenAI joint statement urge to switch to advanced encryption&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The Washington Post&lt;/strong&gt;：&lt;a href=&#34;https://www.washingtonpost.com/technology/2026/12/03/tech-giants-issue-urgent-warning-over-encryption-security/&#34;&gt;Tech giants issue urgent warning over encryption security&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CNN&lt;/strong&gt;：&lt;a href=&#34;https://www.cnn.com/2026/12/03/business/encryption-threat-post-quantum-computing-intl&#34;&gt;Encryption threat &amp;amp; post-quantum computing&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The Record&lt;/strong&gt;：&lt;a href=&#34;https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance&#34;&gt;CISA, ONCD, NSA cryptography warnings and quantum-resistance guidance&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;NYT / FT 相關報導摘要&lt;/strong&gt;：&lt;a href=&#34;https://mlq.ai/news/nsa-asked-openai-and-anthropic-to-pause-cryptography-research-nyt-reports/&#34;&gt;NSA asked OpenAI and Anthropic to pause cryptography research (MLQ.ai)&lt;/a&gt;、&lt;a href=&#34;https://cryptobriefing.com/openai-anthropic-rsa-2048-encryption-secure/&#34;&gt;OpenAI &amp;amp; Anthropic findings and RSA-2048 status (CryptoBriefing)&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;七白話總結為什麼會有公告為什麼會有問題為什麼現在要行動&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e4%b8%83%e7%99%bd%e8%a9%b1%e7%b8%bd%e7%b5%90%e7%82%ba%e4%bb%80%e9%ba%bc%e6%9c%83%e6%9c%89%e5%85%ac%e5%91%8a%e7%82%ba%e4%bb%80%e9%ba%bc%e6%9c%83%e6%9c%89%e5%95%8f%e9%a1%8c%e7%82%ba%e4%bb%80%e9%ba%bc%e7%8f%be%e5%9c%a8%e8%a6%81%e8%a1%8c%e5%8b%95&#34;&gt;
+        #
+    &lt;/a&gt;
+    七、白話總結：為什麼會有公告？為什麼會有問題？為什麼現在要行動？
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;h3 id=&#34;1-為什麼會有這個公告&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#1-%e7%82%ba%e4%bb%80%e9%ba%bc%e6%9c%83%e6%9c%89%e9%80%99%e5%80%8b%e5%85%ac%e5%91%8a&#34;&gt;
+        ##
+    &lt;/a&gt;
+    1. 為什麼會有這個公告？
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;過去業界普遍認為，傳統加密被破解是「等大型量子電腦做出來（約 2030 年代中期以後）」才需要擔心的事。但近期 &lt;strong&gt;OpenAI 與 Anthropic 等前沿 AI 實驗室向美國政府私下揭露&lt;/strong&gt;，新一代 AI 模型在數學推導與密碼分析上取得了超乎預期的進展。雖然現行主流加密（如 RSA-2048）&lt;strong&gt;還沒被直接破解&lt;/strong&gt;，但這讓美國政府（NSA、CISA、ONCD）與科技巨頭意識到「安全緩衝期正在快速縮水」，因此罕見聯手發出緊急提醒，要求各界提前啟動防禦。&lt;/p&gt;
+&lt;h3 id=&#34;2-現行加密為什麼會有問題&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#2-%e7%8f%be%e8%a1%8c%e5%8a%a0%e5%af%86%e7%82%ba%e4%bb%80%e9%ba%bc%e6%9c%83%e6%9c%89%e5%95%8f%e9%a1%8c&#34;&gt;
+        ##
+    &lt;/a&gt;
+    2. 現行加密為什麼會有問題？
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;目前網際網路上的安全連線（HTTPS、VPN、網銀交易、數位簽章等）大多依賴 &lt;strong&gt;RSA&lt;/strong&gt; 與 &lt;strong&gt;ECC（橢圓曲線）&lt;/strong&gt; 這類傳統公鑰加密，它們靠的是「大質數因數分解、離散對數等數學題，傳統電腦得算上億年才解得開」。現在面臨雙重夾擊：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;量子電腦的結構性威脅&lt;/strong&gt;：量子電腦（搭配 Shor 演算法）天生擅長破解這類數學題，一旦硬體成熟，傳統公鑰加密將直接失效。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;AI 加速演算法突破&lt;/strong&gt;：AI 正在大幅加快人類發現新數學解法與優化攻擊演算法的速度，這可能讓破解所需的硬體門檻下降、時間點提前，使原本安全的演算法壽命變得難以預測。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;3-為什麼現在就要開始行動不能等真的被破解再換嗎&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#3-%e7%82%ba%e4%bb%80%e9%ba%bc%e7%8f%be%e5%9c%a8%e5%b0%b1%e8%a6%81%e9%96%8b%e5%a7%8b%e8%a1%8c%e5%8b%95%e4%b8%8d%e8%83%bd%e7%ad%89%e7%9c%9f%e7%9a%84%e8%a2%ab%e7%a0%b4%e8%a7%a3%e5%86%8d%e6%8f%9b%e5%97%8e&#34;&gt;
+        ##
+    &lt;/a&gt;
+    3. 為什麼現在就要開始行動？（不能等真的被破解再換嗎？）
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;「先竊取、後解密」（HNDL）現在就在發生&lt;/strong&gt;：攻擊者今天就能攔截並儲存你的加密通訊，等幾年後技術成熟再一次解開。只要資料需要保密超過數年（如商業機密、金融紀錄、個資、國安資訊），&lt;strong&gt;拖到未來才換加密就已經來不及了&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;系統全面更換需要數年時間&lt;/strong&gt;：加密技術深植於伺服器、憑證、第三方套件，甚至寫死在設備裡的&lt;strong&gt;硬體信任根與韌體&lt;/strong&gt;。企業從「盤點哪裡用到舊加密」到「全部替換完成」往往耗時多年，臨時抱佛腳必然措手不及。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;法規與網路生態系已提前收緊&lt;/strong&gt;：美國聯邦新採購案自 &lt;strong&gt;2027 年&lt;/strong&gt;起強制要求支援 PQC、Cloudflare 將全網升級提前至 &lt;strong&gt;2027 年&lt;/strong&gt;、NIST 也預告將縮短傳統加密的汰換期限。現在先做好盤點、升級至 TLS 1.3 並導入混合加密，才能以最低成本平順過渡。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;4-白話圖解什麼是非對稱加密機密傳遞如何依賴它破口在哪裡&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#4-%e7%99%bd%e8%a9%b1%e5%9c%96%e8%a7%a3%e4%bb%80%e9%ba%bc%e6%98%af%e9%9d%9e%e5%b0%8d%e7%a8%b1%e5%8a%a0%e5%af%86%e6%a9%9f%e5%af%86%e5%82%b3%e9%81%9e%e5%a6%82%e4%bd%95%e4%be%9d%e8%b3%b4%e5%ae%83%e7%a0%b4%e5%8f%a3%e5%9c%a8%e5%93%aa%e8%a3%a1&#34;&gt;
+        ##
+    &lt;/a&gt;
+    4. 白話圖解：什麼是非對稱加密？機密傳遞如何依賴它？（破口在哪裡）
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;非對稱加密其實不是「電腦專用術語」，而是一個很直覺的&lt;strong&gt;密碼學（鎖與鑰匙）概念&lt;/strong&gt;。要看懂為什麼要升級，先分清楚生活裡兩種不同的上鎖方式：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;對稱加密（同一把鑰匙開與關）&lt;/strong&gt;：就像家裡的大門或保險箱，&lt;strong&gt;上鎖和開鎖用同一把鑰匙&lt;/strong&gt;。優點是非常堅固、使用方便；但有個致命麻煩——如果想寄機密文件給遠方的朋友，**你該怎麼先把鑰匙安全交給對方？**如果直接寄鑰匙，半路被郵差偷偷複製一把，之後所有機密都會被看光。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;非對稱加密（把「鎖上」和「打開」拆開）&lt;/strong&gt;：就像一組特殊的**「公開掛鎖」＋「唯一私密鑰匙」**。
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;公開掛鎖（公鑰）&lt;/strong&gt;：可以無限複製、隨便發給任何人；&lt;strong&gt;任何人都能拿它把盒子扣起來鎖住，但一旦扣上，連自己也打不開&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;私密鑰匙（私鑰）&lt;/strong&gt;：只留在主人自己身上，絕不交給任何人；&lt;strong&gt;全世界只有這把鑰匙能打開那款掛鎖&lt;/strong&gt;。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;在真實世界（不論是實體信件還是現代通訊）中，為了兼顧「安全」與「效率」，人們會把這兩種鎖搭配使用，完整流程分成這 &lt;strong&gt;3 個步驟&lt;/strong&gt;：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;一句話先看懂完整分工：非對稱（① 驗身分 ＋ ② 產出對稱鑰匙） ➔ 對稱（③ 傳送大量資料）&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;非對稱加密&lt;/strong&gt;：&lt;strong&gt;驗證身分&lt;/strong&gt;（確認對方真的是本人）&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;非對稱加密&lt;/strong&gt;：&lt;strong&gt;安全交接／隔空算出「同一把對稱鑰匙」&lt;/strong&gt;（讓雙方手上都有這把鑰匙，郵差卻拿不到）&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;對稱加密&lt;/strong&gt;：&lt;strong&gt;拿著這把對稱鑰匙，高速加密傳輸所有資料&lt;/strong&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;想像&lt;strong&gt;小明&lt;/strong&gt;要透過一個&lt;strong&gt;不值得信任的郵差&lt;/strong&gt;，把一大批機密文件寄給遠方的&lt;strong&gt;小美&lt;/strong&gt;：&lt;/p&gt;
+&lt;pre class=&#34;mermaid&#34;&gt;sequenceDiagram
+    autonumber
+    participant A as 寄件人（小明）
+    participant M as 路上的郵差（偷窺者）
+    participant B as 收件人（小美）
+
+    Note over A,B: 前提：小美在自己家造好「公開掛鎖（公鑰）」與「私密鑰匙（私鑰）」，私鑰永遠不出門
+
+    Note over A,B: 第一步：確認掛鎖真的是小美本人發的（非對稱加密：驗證身分）
+    B-&gt;&gt;A: 用私鑰蓋上獨一無二的專屬印記，寄出自己的「公開掛鎖」
+    A-&gt;&gt;A: 用公開掛鎖核對印記，確認對方確實是小美本人
+
+    Note over A,B: 第二步：現場產出「保險箱鑰匙」並安全交接（非對稱加密：交接對稱鑰匙）
+    A-&gt;&gt;A: 小明當下隨機現造一把「臨時保險箱鑰匙」（並不是藏在公鑰裡）
+    A-&gt;&gt;B: 把這把臨時鑰匙放進小盒，扣上小美的公開掛鎖寄出
+    M--&gt;&gt;M: 郵差現在打不開，但把這個小盒子偷複製一份藏起來
+    B-&gt;&gt;B: 小美用自己身上唯一的私鑰打開小盒，取出同一把保險箱鑰匙
+
+    Note over A,B: 第三步：雙方各自持有「同一把保險箱鑰匙」，開始對稱加密與解密
+    A-&gt;&gt;A: 【加密】小明把原始文件放進大保險箱，用這把鑰匙鎖上
+    A-&gt;&gt;B: 寄出「鎖住的大保險箱」
+    M--&gt;&gt;M: 郵差沒鑰匙打不開，把整個鎖住的大保險箱偷複製一份藏起來
+    B-&gt;&gt;B: 【解密】小美用自己手上「同一把鑰匙」打開保險箱，讀出原始文件
+    B-&gt;&gt;A: 小美回信也用「同一把鑰匙」鎖上寄回，小明再用「同一把鑰匙」打開
+
+    Note over M: 幾年後的破口（先偷藏、以後再撬開）
+    M--&gt;&gt;M: 未來靠量子電腦與 AI 看穿第二步的舊掛鎖 → 拿到裡面的保險箱鑰匙 → 打開當年藏起來的所有大保險箱
+&lt;/pre&gt;
+
+&lt;p&gt;&lt;strong&gt;第三步細節補充：小明和小美如何進行「對稱加密與解密」？&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;經過第二步的交接後，&lt;strong&gt;小明手上有一把保險箱鑰匙，小美手上也有一模一樣的同一把鑰匙&lt;/strong&gt;（全世界只有他們兩人有）。之後雙方來回傳遞的所有機密文件，都會透過以下四個動作完成：&lt;/p&gt;
+&lt;pre class=&#34;mermaid&#34;&gt;flowchart LR
+    P1[&#34;原始機密文件（明文）&#34;] --&gt; E[&#34;小明用『保險箱鑰匙』上鎖（加密）&#34;]
+    E --&gt; C[&#34;鎖住的保險箱（密文／郵差打不開也看不懂）&#34;]
+    C --&gt; D[&#34;小美用『同一把鑰匙』開鎖（解密）&#34;]
+    D --&gt; P2[&#34;讀出原始機密文件（明文）&#34;]
+&lt;/pre&gt;
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;為什麼叫做「對稱」？&lt;/strong&gt; 因為&lt;strong&gt;鎖上（加密）&lt;strong&gt;和&lt;/strong&gt;打開（解密）&lt;strong&gt;使用的是&lt;/strong&gt;完全相同的同一把鑰匙&lt;/strong&gt;（就像同一本專屬密碼本，照規則把字打亂叫加密、照同一套規則反推還原叫解密）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;小明寄給小美&lt;/strong&gt;：小明用這把鑰匙把文件鎖進保險箱（加密）寄出；小美收到後，用自己手上的同一把鑰匙開鎖（解密）閱讀。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;小美回信給小明&lt;/strong&gt;：做法完全對稱——小美用同一把鑰匙把回信鎖起來（加密）寄回；小明收到後，再用同一把鑰匙打開（解密）閱讀。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;郵差看到了什麼？&lt;/strong&gt; 因為郵差沒有這把鑰匙，半路看到的全是打不開的堅固保險箱（看不懂的亂碼），當下無法窺探內容，只能先偷偷複製藏起來，賭未來能從「第二步的舊掛鎖」下手偷到鑰匙。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;快速釐清 4 個最容易混淆的觀念：&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;公鑰與私鑰到底誰鎖、誰開？私鑰要交給對方嗎？&lt;/strong&gt;&lt;br&gt;
+&lt;strong&gt;私鑰是在自己家造出來的，永遠不出門、絕不交給對方&lt;/strong&gt;；公鑰和私鑰都只是「工具」，裡面沒有藏著對稱鑰匙或文件。兩者的使用方向依目的不同：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;目的&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;誰來「上鎖 / 蓋章」？&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;誰來「解開 / 驗證」？&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;生活比喻&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;保密（交接鑰匙／機密）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;公鑰&lt;/strong&gt;（任何人都能鎖）&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;私鑰&lt;/strong&gt;（只有主人能解開）&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;路邊郵筒：人人都能投信（公鑰），只有主人有鑰匙（私鑰）能開箱&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;驗身分（防冒充簽章）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;私鑰&lt;/strong&gt;（只有主人能簽）&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;公鑰&lt;/strong&gt;（任何人都能核對）&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;專屬印章＋驗鈔機：只有本人能蓋章（私鑰），誰都能驗真偽（公鑰）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;對稱鑰匙是怎麼產出來的？&lt;/strong&gt;&lt;br&gt;
+對稱鑰匙&lt;strong&gt;不是放在公鑰裡&lt;/strong&gt;，而是每次通訊時&lt;strong&gt;臨時現造&lt;/strong&gt;、用完即丟的。主要有兩種方式：一是小明現場隨機產生原始秘密，用小美的公鑰鎖住寄過去（新一代 PQC &lt;code&gt;ML-KEM&lt;/code&gt; 即採此封裝機制）；二是雙方隔空各自混入自己的秘密材料（像「混顏料」一樣，公開底色＋各自秘密色互換後再混合），各自算出同一份秘密。最後兩邊再一起透過同一套公開攪拌公式，洗出長度整齊的最終對稱鑰匙。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;為什麼要「非對稱＋對稱」混著用，不乾脆全部只用一種？&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;全部只用對稱加密&lt;/strong&gt;：素未謀面時，無法在不被偷看的前提下交接第一把鑰匙（除非派人親自見面），且無法證明是誰簽的名。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;全部只用非對稱加密&lt;/strong&gt;：運算慢數百至上千倍、體積龐大，根本載不動影片或大量資料。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;黃金分工&lt;/strong&gt;：&lt;strong&gt;非對稱（① 驗身分 ＋ ② 產出對稱鑰匙） ➔ 對稱（③ 高速加密傳輸所有資料）&lt;/strong&gt;。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;為什麼對稱加密（&lt;code&gt;AES-256&lt;/code&gt;）連量子電腦都解不開？&lt;/strong&gt;&lt;br&gt;
+非對稱加密為了讓公鑰能公開，必須保留具規律的數學結構，讓量子電腦的 &lt;strong&gt;Shor 演算法&lt;/strong&gt;可以抄捷徑直接看穿；對稱加密則刻意消滅所有規律，把資料攪成完全隨機的亂碼，量子電腦沒有捷徑可走，只能靠 &lt;strong&gt;Grover 演算法&lt;/strong&gt;硬試（頂多把有效強度開根號砍半）。&lt;code&gt;AES-256&lt;/code&gt; 砍半後依然剩下約 $2^{128}$ 種組合，是實務上試不完的天文數字。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;這套機制到底哪裡出問題？&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;過去為什麼安全？&lt;/strong&gt;&lt;br&gt;
+因為舊型「公開掛鎖」的鎖芯設計極其複雜，只看掛鎖本身，靠現有工具要花上億年才仿造得出小美身上那把私密鑰匙，所以郵差拿它毫無辦法。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;現在為什麼拉警報？&lt;/strong&gt;&lt;br&gt;
+&lt;strong&gt;量子電腦&lt;/strong&gt;天生擅長破解舊型掛鎖的結構，而最新的 &lt;strong&gt;AI 進展&lt;/strong&gt;就像讓造鎖／開鎖研究大幅提速，使得「看穿舊掛鎖構造、直接仿造出私密鑰匙」的時間比原本想像得更近。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;為什麼「保險箱本身很堅固」卻還是不安全？&lt;/strong&gt;&lt;br&gt;
+第三步用來裝大量文件的「大保險箱」（對稱加密）本身確實連量子電腦都很難硬撬開。但&lt;strong&gt;只要郵差今天先把「第二步裝鑰匙的小盒子」和「第三步的大保險箱」全部偷複製一份藏起來&lt;/strong&gt;，等未來工具能撬開當年那顆舊掛鎖、取出裡面的保險箱鑰匙，過去藏起來的所有大保險箱就會瞬間全部曝光——這就是所謂的**「先竊取、後解密」**。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;升級成 PQC（後量子密碼）白話來說在做什麼？&lt;/strong&gt;&lt;br&gt;
+就是趕快把**「第二步用的舊型掛鎖」換成連未來量子電腦也看穿不了的新型掛鎖**，讓郵差就算今天把所有東西複製藏起來，未來也永遠偷不到裡面的保險箱鑰匙；接著再把**「第一步防冒充的專屬印記」**也一起升級。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;八常見疑問開發與維運實務-faq&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e5%85%ab%e5%b8%b8%e8%a6%8b%e7%96%91%e5%95%8f%e9%96%8b%e7%99%bc%e8%88%87%e7%b6%ad%e9%81%8b%e5%af%a6%e5%8b%99-faq&#34;&gt;
+        #
+    &lt;/a&gt;
+    八、常見疑問（開發與維運實務 FAQ）
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;h3 id=&#34;1-pqc-是什麼和-dsarsa-10242048-還有-ed25519-的差異是什麼&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#1-pqc-%e6%98%af%e4%bb%80%e9%ba%bc%e5%92%8c-dsarsa-10242048-%e9%82%84%e6%9c%89-ed25519-%e7%9a%84%e5%b7%ae%e7%95%b0%e6%98%af%e4%bb%80%e9%ba%bc&#34;&gt;
+        ##
+    &lt;/a&gt;
+    1. PQC 是什麼？和 DSA、RSA-1024/2048 還有 Ed25519 的差異是什麼？
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;PQC（Post-Quantum Cryptography，後量子密碼學／抗量子密碼）&lt;/strong&gt;，是指&lt;strong&gt;執行在現有一般電腦上（不需要量子電腦）&lt;/strong&gt;，但就連&lt;strong&gt;未來大型量子電腦也難以破解&lt;/strong&gt;的新一代公鑰密碼演算法。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;核心差異在於「底層數學難題是否怕量子電腦」：&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;RSA-1024 / RSA-2048&lt;/strong&gt; 靠的是「大質數因數分解」，&lt;strong&gt;DSA&lt;/strong&gt; 靠的是「有限體離散對數」，&lt;strong&gt;Ed25519&lt;/strong&gt; 靠的是「橢圓曲線離散對數（ECC）」。這些傳統公鑰演算法，在未來量子電腦搭配 &lt;strong&gt;Shor 演算法&lt;/strong&gt;面前都會直接失效。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;PQC（如 NIST 標準化的 &lt;code&gt;ML-KEM&lt;/code&gt;、&lt;code&gt;ML-DSA&lt;/code&gt;、&lt;code&gt;SLH-DSA&lt;/code&gt;）&lt;/strong&gt; 改採「格密碼（Lattice）」或「雜湊（Hash）」等目前沒有已知高效量子解法的數學難題，因此能同時抵抗傳統電腦與量子電腦攻擊。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;演算法&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;底層數學難題&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;傳統電腦安全性&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;抗量子能力&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;特色與常見用途&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;DSA&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;有限體離散對數&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;❌ 已淘汰（應立即停用）&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;❌ 無&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;早期 SSH 簽章（&lt;code&gt;ssh-dss&lt;/code&gt;）；長度常僅 1024-bit 且對亂數極敏感，NIST 與 OpenSSH 皆已移除／棄用&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;RSA-1024&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;大整數質因數分解&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;❌ 已不安全（應立即淘汰）&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;❌ 無&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;過時演算法，現今算力已具破解風險&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;RSA-2048&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;大整數質因數分解&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;✅ 目前仍安全（安全期縮短）&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;❌ 無&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;傳統 HTTPS 憑證、SSH、簽章；金鑰較大、運算較慢&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Ed25519&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;橢圓曲線離散對數（Curve25519）&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;✅ 安全性高&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;❌ 無&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;現代 SSH 與數位簽章主流；速度極快、金鑰僅 32 bytes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;PQC（ML-KEM / ML-DSA）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;格問題（Module-LWE / SIS）&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;✅ 安全&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;✅ 具備抗量子能力&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;新一代金鑰交換與簽章；&lt;strong&gt;缺點是金鑰與簽章體積明顯較大&lt;/strong&gt;（約數百至數千 bytes）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;實務補充（為何現在常採用「混合模式 Hybrid」）&lt;/strong&gt;：&lt;br&gt;
+由於 &lt;code&gt;Ed25519&lt;/code&gt; / &lt;code&gt;X25519&lt;/code&gt; 經過長期實戰考驗，而 PQC 演算法相對年輕，目前 TLS 與 OpenSSH 普遍採用&lt;strong&gt;混合模式&lt;/strong&gt;（例如 &lt;code&gt;X25519MLKEM768&lt;/code&gt;、&lt;code&gt;ssh-mldsa44-ed25519&lt;/code&gt;），同時疊加傳統與 PQC 兩層保護——只要其中一層沒被攻破，通訊就依然安全。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&#34;2-使用-cloudflare--aws--gcp-等雲端服務會有影響嗎&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#2-%e4%bd%bf%e7%94%a8-cloudflare--aws--gcp-%e7%ad%89%e9%9b%b2%e7%ab%af%e6%9c%8d%e5%8b%99%e6%9c%83%e6%9c%89%e5%bd%b1%e9%9f%bf%e5%97%8e&#34;&gt;
+        ##
+    &lt;/a&gt;
+    2. 使用 Cloudflare / AWS / GCP 等雲端服務會有影響嗎？
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;短期內不會導致服務中斷，且主流雲端與 CDN 大廠在「邊緣端傳輸加密」大多已替用戶提前部署，但你仍須處理自己掌控的設定與源站。&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Cloudflare&lt;/strong&gt;：瀏覽器到 Cloudflare 邊緣節點已有超過 70% 人類流量預設啟用混合後量子金鑰交換（&lt;code&gt;X25519MLKEM768&lt;/code&gt;），並預計 2027 年全網完成後量子化。但 &lt;strong&gt;「Cloudflare 到你的後端源站（Origin）」這段連線&lt;/strong&gt;，需要你自行升級後端伺服器與 TLS 設定。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;AWS&lt;/strong&gt;：CloudFront 預設已支援對使用者的混合 ML-KEM；但 &lt;strong&gt;ALB、NLB、API Gateway&lt;/strong&gt; 依「共同責任模型」，多數需使用者&lt;strong&gt;手動切換至支援 PQ 的 TLS Security Policy&lt;/strong&gt;（AWS KMS 與 Secrets Manager 亦已支援 ML-KEM）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GCP&lt;/strong&gt;：核心 API 與各類 Load Balancer 已逐步預設啟用 TLS 1.3 + &lt;code&gt;X25519MLKEM768&lt;/code&gt;（可暫時選擇延後至 2027 年底，之後將強制啟用）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;維運注意&lt;/strong&gt;：升級後 PQC TLS Handshake 封包會變大（可能超過單一 TCP MTU），需留意舊型企業防火牆、WAF、Proxy 或老舊客戶端是否出現相容性／斷線問題。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;3-是不是所有用-openssh-建立的-key-都需要替換掉&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#3-%e6%98%af%e4%b8%8d%e6%98%af%e6%89%80%e6%9c%89%e7%94%a8-openssh-%e5%bb%ba%e7%ab%8b%e7%9a%84-key-%e9%83%bd%e9%9c%80%e8%a6%81%e6%9b%bf%e6%8f%9b%e6%8e%89&#34;&gt;
+        ##
+    &lt;/a&gt;
+    3. 是不是所有用 OpenSSH 建立的 Key 都需要替換掉？
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;現在不需要立刻全部刪除重產，但應該立刻升級 OpenSSH 版本，並規劃中長期輪換舊型金鑰。&lt;/strong&gt;
+SSH 安全分為兩層，急迫度不同：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;連線加密（金鑰交換 KEX）——最急迫，升級軟體即可防禦&lt;/strong&gt;：新版 OpenSSH（9.9+ 支援 &lt;code&gt;mlkem768x25519-sha256&lt;/code&gt;，9.0+ 亦有 &lt;code&gt;sntrup761x25519-sha512&lt;/code&gt;）已&lt;strong&gt;預設啟用混合後量子金鑰交換&lt;/strong&gt;，可直接防範「先竊取、後解密（HNDL）」。只要把伺服器與本機的 OpenSSH 更新到最新版即可（可用 &lt;code&gt;ssh -Q kex | grep -E &amp;quot;mlkem|sntrup&amp;quot;&lt;/code&gt; 檢查，並留意 &lt;code&gt;ssh_config&lt;/code&gt; / &lt;code&gt;sshd_config&lt;/code&gt; 是否覆寫了預設 KEX 導致跳出未啟用 PQC 的警告）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;身分驗證（你的 SSH User Key / Host Key，例如 Ed25519、RSA）——目前無立即破解風險&lt;/strong&gt;：這類金鑰用於「連線當下的身分簽章驗證」，不受「先竊取、後解密」影響（攻擊者無法靠錄下的歷史流量事後登入你的主機）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;建議做法&lt;/strong&gt;：
+&lt;ol&gt;
+&lt;li&gt;若仍在使用過時的 &lt;code&gt;DSA&lt;/code&gt; 或 &lt;code&gt;RSA-1024/2048&lt;/code&gt;，建議先改用 &lt;code&gt;Ed25519&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;針對高權限帳號與長期主機金鑰，規劃在團隊與伺服器全面升級至支援 &lt;code&gt;ML-DSA&lt;/code&gt; 混合簽章（如 &lt;code&gt;ssh-mldsa44-ed25519&lt;/code&gt;）的 OpenSSH 版本後逐步輪換。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;4-tls-需要升級嗎&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#4-tls-%e9%9c%80%e8%a6%81%e5%8d%87%e7%b4%9a%e5%97%8e&#34;&gt;
+        ##
+    &lt;/a&gt;
+    4. TLS 需要升級嗎？
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;需要，而且是目前最優先、效益最高的一步。&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;為何優先&lt;/strong&gt;：標準化的混合後量子金鑰交換（&lt;code&gt;X25519MLKEM768&lt;/code&gt;）建立在 &lt;strong&gt;TLS 1.3&lt;/strong&gt; 上；仍停留在 TLS 1.2 以下的服務無法使用標準混合 PQC 金鑰交換，會持續暴露在「先竊取、後解密」風險中。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;建議做法&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;確保網站、API、反向代理（Nginx / Envoy / HAProxy / Caddy）與內部服務全面啟用並優先使用 &lt;strong&gt;TLS 1.3&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;更新底層密碼函式庫（如 &lt;strong&gt;OpenSSL 3.5+&lt;/strong&gt;、BoringSSL、Go 1.24+ 等）並開啟混合 &lt;code&gt;X25519MLKEM768&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;汰除 TLS 1.0 / 1.1 與老舊弱加密套件。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;5-httpshttp憑證是不是需要重新產生&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#5-httpshttp%e6%86%91%e8%ad%89%e6%98%af%e4%b8%8d%e6%98%af%e9%9c%80%e8%a6%81%e9%87%8d%e6%96%b0%e7%94%a2%e7%94%9f&#34;&gt;
+        ##
+    &lt;/a&gt;
+    5. HTTPS（HTTP）憑證是不是需要重新產生？
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;目前不需要立刻手動重簽，但未來 1～2 年內會陸續過渡到 PQC 憑證；只要做好自動化即可無痛切換。&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;原因&lt;/strong&gt;：防範「先竊取、後解密」靠的是 TLS 金鑰交換（ML-KEM），與憑證本身的簽章（RSA / ECDSA）是分開的。網站憑證屬於「即時身分驗證」，目前尚未面臨實戰偽造威脅；且公開 CA 與瀏覽器生態系正處於導入 PQC 憑證（&lt;code&gt;ML-DSA&lt;/code&gt; 或 &lt;strong&gt;Merkle Tree Certificates, MTC&lt;/strong&gt;）的過渡期（例如 Cloudflare 預計 2027 年初開始核發首批 PQC 憑證）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;建議做法&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;全面導入自動化憑證管理&lt;/strong&gt;（如 ACME / Let&amp;rsquo;s Encrypt / 雲端託管憑證），未來 CA 正式支援 PQC 憑證時即可自動輪換。&lt;/li&gt;
+&lt;li&gt;若組織內部有**自建私有 CA（Private PKI）**或簽發 5～10 年長效憑證（例如企業內網、IoT 設備），現在就需要規劃 CA 升級與縮短憑證效期。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;6-app-開發ios--android--跨平台會有什麼影響&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#6-app-%e9%96%8b%e7%99%bcios--android--%e8%b7%a8%e5%b9%b3%e5%8f%b0%e6%9c%83%e6%9c%89%e4%bb%80%e9%ba%bc%e5%bd%b1%e9%9f%bf&#34;&gt;
+        ##
+    &lt;/a&gt;
+    6. App 開發（iOS / Android / 跨平台）會有什麼影響？
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;App 因受限於使用者更新版本的速度，比網站更難臨時補救，開發團隊應優先檢查以下 5 件事：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Certificate Pinning（憑證／公鑰綁定）——最大地雷&lt;/strong&gt;：如果 App 寫死了特定 RSA/ECDSA 憑證或公鑰，未來後端或 CDN（如 Cloudflare、AWS、GCP）切換成 PQC 憑證或短效憑證時，&lt;strong&gt;舊版 App 會直接連線失敗&lt;/strong&gt;。應盡早改為動態更新機制、保留備援金鑰，或重新評估是否移除硬編碼 Pinning。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;優先使用系統原生網路堆疊&lt;/strong&gt;：iOS（&lt;code&gt;URLSession&lt;/code&gt; / &lt;code&gt;Network.framework&lt;/code&gt;）與 Android（Conscrypt / BoringSSL）會隨作業系統更新自動支援 TLS 1.3 + 混合 ML-KEM。若 App 自行打包了老舊版 OpenSSL 或自訂網路層，需排程升級。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;測試較大的 TLS Handshake 封包&lt;/strong&gt;：混合 PQC 金鑰交換會使 &lt;code&gt;ClientHello&lt;/code&gt; 封包明顯變大（超過 1KB），建議在行動網路、高延遲環境及企業代理伺服器環境下提早測試相容性與連線延遲。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;盤點 App 內部的自訂加解密與簽章&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;對稱加密與雜湊（如 &lt;code&gt;AES-256&lt;/code&gt;、&lt;code&gt;SHA-256/384/512&lt;/code&gt;）&lt;/strong&gt;：本機資料加密目前仍安全，&lt;strong&gt;不需急著改寫&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;非對稱加密／端對端加密（E2EE）與離線驗簽&lt;/strong&gt;：若 App 用 RSA/ECC 保護長期機密（如聊天室 E2EE、醫療或金融離線資料），應開始評估混合 PQC 套件；JWT 等短期 Token 驗簽則建議做好**密碼敏捷性（Crypto-Agility）**設計，避免把單一演算法寫死。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;硬體／IoT 配對與韌體更新&lt;/strong&gt;：若 App 負責驗證硬體裝置身分或推送韌體，需與硬體團隊同步規劃抗量子簽章相容性。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;7-地端環境on-premise與網路硬體設備防火牆vpnwi-fi-routerload-balancerhsmiot會有什麼影響&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#7-%e5%9c%b0%e7%ab%af%e7%92%b0%e5%a2%83on-premise%e8%88%87%e7%b6%b2%e8%b7%af%e7%a1%ac%e9%ab%94%e8%a8%ad%e5%82%99%e9%98%b2%e7%81%ab%e7%89%86vpnwi-fi-routerload-balancerhsmiot%e6%9c%83%e6%9c%89%e4%bb%80%e9%ba%bc%e5%bd%b1%e9%9f%bf&#34;&gt;
+        ##
+    &lt;/a&gt;
+    7. 地端環境（On-Premise）與網路硬體設備（防火牆、VPN、Wi-Fi Router、Load Balancer、HSM、IoT）會有什麼影響？
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;相較於雲端平台多數會由廠商在邊緣端自動升級，&lt;strong&gt;地端機房與硬體設備因為汰換週期長、韌體更新受限，往往是企業導入 PQC 最花時間也最容易踩雷的區塊&lt;/strong&gt;：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;防火牆（NGFW）、WAF、Proxy 與硬體 Load Balancer（最大即時相容性風險）&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;封包變大導致斷線&lt;/strong&gt;：混合後量子金鑰交換（&lt;code&gt;X25519MLKEM768&lt;/code&gt;）會讓 TLS &lt;code&gt;ClientHello&lt;/code&gt; 超過 1.2 KB、拆分成多個 TCP 封包。許多老舊防火牆、深度封包檢測（DPI）或 SSL 解密代理設備因假設握手只在單一封包內，容易誤判異常直接斷線。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;設備升級責任在自己&lt;/strong&gt;：像 F5、NetScaler、A10 或地端 Nginx / HAProxy / Envoy，需自行向原廠確認支援 PQ-TLS 的版本並評估升級後的 CPU 效能開銷。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;企業 VPN 與跨點專線（IPsec / IKEv2、SSL VPN、WireGuard）&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;總部、分公司與雲端之間的 Site-to-Site VPN 及員工遠端連線是「先竊取、後解密」的高價值目標。&lt;/li&gt;
+&lt;li&gt;須清查 VPN 設備是否支援 &lt;strong&gt;IKEv2 混合後量子金鑰交換（RFC 9370）&lt;/strong&gt; 或 &lt;strong&gt;後量子預共享金鑰 PPK（RFC 8784）&lt;/strong&gt;（WireGuard 亦可先透過設定額外的 PSK 作為抗量子過渡緩衝）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;網通與無線網路設備（Wi-Fi Router、企業 AP、交換器 Switch）&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;一般家用／小型辦公室 Wi-Fi Router&lt;/strong&gt;：單純做網路轉發與 NAT 的路由器&lt;strong&gt;不會阻擋&lt;/strong&gt;終端裝置的 PQC 流量（除非開啟了老舊的深度封包過濾或 SSL 檢測功能）；傳輸層只要瀏覽器／App 自身啟用 HTTPS（PQ-TLS）即可獲得保護。Wi-Fi 本身的無線加密（WPA2/WPA3）資料段亦為對稱加密（AES），短期無須恐慌更換。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;企業無線網路（WPA2/WPA3-Enterprise、802.1X / EAP-TLS / RADIUS）&lt;/strong&gt;：企業 Wi-Fi 登入若仰賴內部憑證與 RADIUS 伺服器（如 FreeRADIUS、Windows NPS、Cisco ISE），則涉及 TLS 握手與私有 CA，未來需納入 TLS 1.3 與 PQC 憑證升級排程。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;設備管理介面與韌體簽章&lt;/strong&gt;：Router、Switch、企業 AP 服役期長，需留意其管理通道（HTTPS / SSH / SNMPv3）安全性，並在新採購世代逐步要求原廠支援抗量子韌體簽章驗證（Secure Boot）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;HSM（硬體安全模組）、TPM 與硬體信任根（汰換週期最長）&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;企業自建 CA、簽章伺服器與金融系統常用的 HSM，以及伺服器主板的 TPM／BMC 韌體驗證，演算法常綁定在硬體晶片或專用韌體中。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;舊世代硬體可能無法單靠軟體更新就支援 &lt;code&gt;ML-KEM&lt;/code&gt;、&lt;code&gt;ML-DSA&lt;/code&gt; 或 &lt;code&gt;LMS&lt;/code&gt;/&lt;code&gt;XMSS&lt;/code&gt;&lt;/strong&gt;，因此 NSA 特別警告必須提早納入硬體汰換預算，並在所有新設備採購規格書中明訂 PQC 支援需求。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;地端老舊伺服器、OS 與內網資料庫&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;地端常見跑在舊版 Linux（如已停止維護的 CentOS / 舊版 OpenSSL 1.1.1）或老舊 Windows Server 上的核心系統，無法原生支援 PQC。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;務實過渡做法&lt;/strong&gt;：短期可先在老舊系統前方架設&lt;strong&gt;支援 PQ-TLS 的新版邊界閘道／反向代理&lt;/strong&gt;負責對外加密，同時規劃 OS、資料庫驅動與內網 mTLS 的中長期升級排程。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;IoT 與 OT 工控設備（網路攝影機、工廠機台、醫療／門禁設備）&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;嵌入式裝置記憶體小、算力有限，不易直接承載體積較大的 PQC 金鑰與簽章，且服役年限動輒 10 年以上。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;對策&lt;/strong&gt;：新採購設備優先要求支援抗量子韌體簽章；既有無法升級的舊設備，則透過&lt;strong&gt;內網隔離（VLAN／零信任網段）＋ 支援 PQC 的邊界 VPN／閘道&lt;/strong&gt;包覆保護。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;九常見網路情境對照&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e4%b9%9d%e5%b8%b8%e8%a6%8b%e7%b6%b2%e8%b7%af%e6%83%85%e5%a2%83%e5%b0%8d%e7%85%a7&#34;&gt;
+        #
+    &lt;/a&gt;
+    九、常見網路情境對照
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;p&gt;把前面「非對稱開場 ➔ 對稱傳資料」的觀念對應到日常最常見的三種網路連線與認證情境，可以清楚看出每一段實際使用的加密機制與升級重點：&lt;/p&gt;
+&lt;h3 id=&#34;1-httpstls-13連線&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#1-httpstls-13%e9%80%a3%e7%b7%9a&#34;&gt;
+        ##
+    &lt;/a&gt;
+    1. HTTPS（TLS 1.3）連線
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;非對稱加密（開場的「TLS 握手」，僅佔連線前幾十毫秒）&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;驗證網站身分（數位憑證＋簽章）&lt;/strong&gt;：伺服器出示數位憑證並以私鑰簽章，讓瀏覽器確認不是假冒網站（現行多為 RSA / ECDSA，未來逐步升級 &lt;code&gt;ML-DSA&lt;/code&gt; 或 MTC）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;產出對稱鑰匙（金鑰交換）&lt;/strong&gt;：瀏覽器與伺服器透過傳統 &lt;code&gt;ECDHE&lt;/code&gt; 或混合後量子 &lt;code&gt;X25519MLKEM768&lt;/code&gt;，安全算出這次連線專用的臨時對稱鑰匙。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;對稱加密（正式資料傳輸，佔 99.9% 流量）&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;握手完成後，所有網頁內容、HTTP Header、Cookie、帳號密碼、表單與 API 回傳資料，&lt;strong&gt;全部改用剛剛算出來的對稱鑰匙進行高速對稱加密&lt;/strong&gt;（如 &lt;code&gt;AES-256-GCM&lt;/code&gt; 或 &lt;code&gt;ChaCha20-Poly1305&lt;/code&gt;）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;關於「HTTPS 憑證」的運作與 PQC 演進補充&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;憑證裡裝什麼？&lt;/strong&gt; 憑證就像憑證機構（CA，如 Let&amp;rsquo;s Encrypt、DigiCert）核發的官方身分證，內含「網域名稱與效期」、「&lt;strong&gt;網站的公鑰&lt;/strong&gt;」，以及「&lt;strong&gt;CA 用私鑰蓋上的數位簽章&lt;/strong&gt;」。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;瀏覽器怎麼驗證？（信任鏈）&lt;/strong&gt; 作業系統與瀏覽器預先內建了受信任的根 CA（Root CA）公鑰清單。連線時瀏覽器會一路往上核對「網站憑證 → 中繼 CA → 根 CA」的每一層簽章都有效，再驗證網站用自己私鑰對當次握手簽下的名，確認對方確實持有該憑證對應的私鑰（不是盜用別人的憑證）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;為何憑證升級比金鑰交換慢一步？&lt;/strong&gt; 憑證只負責「連線當下的身分驗證」，不受「先竊取、後解密」影響；此外，若將整條憑證鏈的所有簽章與公鑰直接換成 &lt;code&gt;ML-DSA&lt;/code&gt;，體積會從數 KB 暴增至十數 KB 以上而影響連線效能，因此業界（如 Chrome、Cloudflare）正積極推動更輕量的 &lt;strong&gt;Merkle Tree Certificates（MTC）&lt;/strong&gt; 架構來落地 PQC 憑證（預計 2027 年起陸續普及）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;PQC 升級重點&lt;/strong&gt;：最優先啟用 &lt;strong&gt;TLS 1.3 ＋ 混合 &lt;code&gt;X25519MLKEM768&lt;/code&gt;&lt;/strong&gt; 先堵住「先竊取、後解密」破口，同時確保憑證已導入自動化輪換（ACME／託管憑證），以利未來無痛切換 PQC 憑證。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;2-sshopenssh連線&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#2-sshopenssh%e9%80%a3%e7%b7%9a&#34;&gt;
+        ##
+    &lt;/a&gt;
+    2. SSH（OpenSSH）連線
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;架構與 HTTPS 幾乎相同，差別在於 SSH 多了「雙向驗身分」（驗證主機＋驗證登入者）：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;非對稱加密（開場的「握手與登入驗證」）&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;驗證主機身分（Host Key）&lt;/strong&gt;：伺服器以主機私鑰（如 Ed25519 / RSA）簽章，對照本機 &lt;code&gt;known_hosts&lt;/code&gt;，防止連到假主機。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;產出對稱鑰匙（金鑰交換 KEX）&lt;/strong&gt;：新版 OpenSSH（9.9+）預設已啟用混合後量子 &lt;code&gt;mlkem768x25519-sha256&lt;/code&gt;（9.0+ 為 &lt;code&gt;sntrup761x25519-sha512&lt;/code&gt;），產出這次連線專用的對稱鑰匙。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;驗證使用者身分（User Key）&lt;/strong&gt;：你用本機的 SSH 私鑰（如 &lt;code&gt;~/.ssh/id_ed25519&lt;/code&gt;）簽章回應伺服器挑戰，完成免密碼登入。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;對稱加密（正式操作與傳檔）&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;登入成功後，你在終端機輸入的每一行指令、看到的畫面輸出，以及 &lt;code&gt;scp&lt;/code&gt;、&lt;code&gt;sftp&lt;/code&gt;、&lt;code&gt;git push&lt;/code&gt; 傳送的所有程式碼與檔案，&lt;strong&gt;全部透過對稱加密傳輸&lt;/strong&gt;（如 &lt;code&gt;chacha20-poly1305&lt;/code&gt; 或 &lt;code&gt;aes256-gcm&lt;/code&gt;）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;PQC 升級重點&lt;/strong&gt;：立即&lt;strong&gt;更新伺服器與本機的 OpenSSH 版本&lt;/strong&gt;以啟用預設混合 PQC 金鑰交換；中長期再汰換舊型 &lt;code&gt;RSA&lt;/code&gt;/&lt;code&gt;DSA&lt;/code&gt; 金鑰並規劃過渡至 &lt;code&gt;ML-DSA&lt;/code&gt; 混合簽章金鑰。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;3-一般服務使用-api-key-認證例如-authorization-bearer-api_key-或-x-api-key&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#3-%e4%b8%80%e8%88%ac%e6%9c%8d%e5%8b%99%e4%bd%bf%e7%94%a8-api-key-%e8%aa%8d%e8%ad%89%e4%be%8b%e5%a6%82-authorization-bearer-api_key-%e6%88%96-x-api-key&#34;&gt;
+        ##
+    &lt;/a&gt;
+    3. 一般服務使用 API Key 認證（例如 &lt;code&gt;Authorization: Bearer &amp;lt;API_KEY&amp;gt;&lt;/code&gt; 或 &lt;code&gt;X-API-Key&lt;/code&gt;）
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;API Key 本身不是非對稱加密，也不是加密演算法&lt;/strong&gt;：它本質上只是一串高強度的&lt;strong&gt;隨機通行證字串（類似密碼）&lt;/strong&gt;，隨 HTTP 請求送給伺服器比對（或驗證雜湊值）來確認呼叫者身分。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;在 PQC 時代的真正風險在哪裡？&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;風險來自「外層的 HTTPS（TLS）連線」&lt;/strong&gt;：因為 API Key 放在 HTTP Header 中傳送，若外層 TLS 仍使用傳統非對稱金鑰交換，攻擊者今天偷錄整段 API 流量，未來解開外層 TLS 的對稱鑰匙後，&lt;strong&gt;就能直接看到你傳送的 API Key&lt;/strong&gt;。如果這把 API Key 是**「永不過期的長期靜態金鑰」**，幾年後被解出來時甚至仍能直接拿來呼叫你的服務！&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;若改採 HMAC 簽章認證（如 AWS SigV4、金流 Webhook 常用的 &lt;code&gt;HMAC-SHA256&lt;/code&gt;）&lt;/strong&gt;：屬於對稱式雜湊驗證，本身不含弱非對稱結構；只要 Secret Key 夠長（256-bit 以上）且使用 &lt;code&gt;SHA-256 / SHA-384 / SHA-512&lt;/code&gt;，即具備良好抗量子能力。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;若改採非對稱 JWT / OAuth Token（如 &lt;code&gt;RS256&lt;/code&gt; / &lt;code&gt;ES256&lt;/code&gt;）&lt;/strong&gt;：簽章驗證屬於非對稱加密，短期內不受「先竊取、後解密」影響（Token 本身效期短），但中長期須預留演算法切換彈性（密碼敏捷性）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;實務防護建議&lt;/strong&gt;：
+&lt;ol&gt;
+&lt;li&gt;確保 API 呼叫端與伺服器端全面啟用 &lt;strong&gt;TLS 1.3 ＋ 混合 PQC（&lt;code&gt;X25519MLKEM768&lt;/code&gt;）&lt;/strong&gt; 保護傳輸通道。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;避免使用永不過期的長期靜態 API Key&lt;/strong&gt;，導入定期輪換（Key Rotation）或改用短效 Token，讓歷史流量即使未來遭解密也無法再利用過期憑證。&lt;/li&gt;
+&lt;li&gt;確保 API Key 具備足夠隨機長度（至少 256-bit），後端僅儲存其雜湊值。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;4-app-開發中的-ca-憑證驗證ios--android&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#4-app-%e9%96%8b%e7%99%bc%e4%b8%ad%e7%9a%84-ca-%e6%86%91%e8%ad%89%e9%a9%97%e8%ad%89ios--android&#34;&gt;
+        ##
+    &lt;/a&gt;
+    4. App 開發中的 CA 憑證驗證（iOS / Android）
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;App 的連線底層同樣走 HTTPS（TLS），但因為 App 無法像網頁一樣隨時強制所有用戶同步更新，&lt;strong&gt;CA 憑證與信任鏈的管理在 PQC 過渡期特別容易踩雷&lt;/strong&gt;：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;預設模式（交給作業系統 Trust Store）—— 最省心&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;使用 iOS 原生 &lt;code&gt;URLSession&lt;/code&gt; 或 Android 原生網路堆疊（Conscrypt）時，App 會自動信任手機作業系統內建的 Root CA 清單。未來蘋果與 Google 隨系統更新納入新的 PQC Root CA 與 &lt;code&gt;X25519MLKEM768&lt;/code&gt;／MTC 支援時，App 可近乎無痛過渡。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;App 開發最須注意的 3 個 CA 憑證地雷&lt;/strong&gt;：
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Certificate / Public Key Pinning（憑證／公鑰綁定）—— 斷網高風險&lt;/strong&gt;：&lt;br&gt;
+若 App 為了防中間人抓包而在程式碼中寫死特定憑證或 RSA／ECDSA 公鑰雜湊，當後端或 CDN（Cloudflare / AWS / GCP）日後切換成 &lt;strong&gt;PQC 憑證（&lt;code&gt;ML-DSA&lt;/code&gt; / MTC）&lt;/strong&gt; 或縮短憑證效期時，&lt;strong&gt;舊版 App 會直接連線失敗&lt;/strong&gt;。建議重新評估是否改用 &lt;strong&gt;Certificate Transparency（CT）&lt;/strong&gt;，或至少保留多組備援 Pin 與遠端更新／強制更新機制。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;App 內建企業私有 CA（Private CA / mTLS）&lt;/strong&gt;：&lt;br&gt;
+企業內網或 IoT App 常透過 Android &lt;code&gt;network_security_config.xml&lt;/code&gt; 或 iOS &lt;code&gt;URLSessionDelegate&lt;/code&gt; 內嵌自家私有 Root CA。這類私有 CA &lt;strong&gt;不會隨系統更新&lt;/strong&gt;，未來從傳統 RSA 升級至 PQC CA 時，必須採取&lt;strong&gt;雙軌過渡&lt;/strong&gt;（先發布同時信任「舊 CA ＋ 新 PQC CA」的 App，待舊版淘汰後再切換伺服器憑證）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;跨平台框架／第三方 SDK 自帶 CA Bundle 與 TLS 引擎&lt;/strong&gt;：&lt;br&gt;
+部分跨平台框架（如自訂 C/C++ 網路層、Unity、老舊打包版 OpenSSL / &lt;code&gt;libcurl&lt;/code&gt; / &lt;code&gt;cacert.pem&lt;/code&gt;）不採用系統 Trust Store，也不會自動獲得 PQC 能力；開發團隊需盤點並定期更新內嵌的 TLS 函式庫與憑證包。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;常見情境總覽對照表&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e5%b8%b8%e8%a6%8b%e6%83%85%e5%a2%83%e7%b8%bd%e8%a6%bd%e5%b0%8d%e7%85%a7%e8%a1%a8&#34;&gt;
+        ##
+    &lt;/a&gt;
+    常見情境總覽對照表
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;情境&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;非對稱加密負責什麼？（PQC 升級主角）&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;對稱加密負責什麼？（&lt;code&gt;AES-256&lt;/code&gt; 仍安全）&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;最優先行動&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;HTTPS（TLS）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;驗證網站憑證（信任鏈）、產出本次連線的對稱鑰匙&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;加密所有網頁、Header、表單、API 內容與檔案&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;升級 &lt;strong&gt;TLS 1.3 ＋ 混合 &lt;code&gt;X25519MLKEM768&lt;/code&gt;&lt;/strong&gt;，憑證自動化輪換&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;SSH 連線&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;驗證主機與使用者身分、產出本次連線的對稱鑰匙&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;加密所有終端機指令、輸出與 &lt;code&gt;scp&lt;/code&gt;/&lt;code&gt;git&lt;/code&gt; 資料&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;升級 &lt;strong&gt;OpenSSH&lt;/strong&gt; 啟用預設混合 PQC 金鑰交換&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;API Key 認證&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;本身非加密演算法，但完全仰賴外層 HTTPS（TLS）防止被偷錄&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;外層由 TLS 對稱加密保護；若搭配 HMAC 簽章則本身即屬抗量子對稱機制&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;保護外層通道（&lt;strong&gt;PQ-TLS&lt;/strong&gt;）＋ &lt;strong&gt;定期輪換／縮短 API Key 效期&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;App 開發（CA 憑證）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;依系統 Trust Store 或自訂 CA／Pinning 驗證伺服器憑證鏈&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;驗證通過後，所有 App API 流量由 TLS 對稱加密保護&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;盤點並處理 &lt;strong&gt;Certificate Pinning&lt;/strong&gt;、私有 CA 雙軌升級與內嵌 TLS 函式庫&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+</description>
+    </item>
     
     <item>
       <title>claude code 操作發送信件</title>

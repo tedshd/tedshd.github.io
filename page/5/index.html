@@ -424,6 +424,70 @@ gtag('config', 'G-1NKP3D2ZGG');
             <article class="post-list h-feed post-card">
     <div class="post-header">
         <header>
+            <h1 class="p-name post-title"><a class="u-url" href="/posts/php_urlencode_rawurlencode_and_http_build_query/">PHP - 使用 urlencode rawurlencode 的差異和使用 http_build_query</a></h1>
+        </header>
+        
+
+    </div>
+
+    
+        <div class="content post-summary p-summary">
+            # 最近剛好遇到個問題就順便筆記一下(但是遇到的問題和要寫的內文無關就是了 XD) # 前言 基本上在 url query string 的 value 都要做 url encode
+URL encode 會用到以下標準
+RFC 1738
+RFC 2396
+RFC 3986
+主要會使用 % 字符來針對需要 escape 的字元做編碼
+ex: / -&gt; %2F, + -&gt; %2B 等
+但是主要又有幾個問題是基於 HTTP GET 和 POST 與 application/x-www-form-urlencoded 的問題
+基本上在使用 HTML form 表單使用時
+採用的會是把 空格轉成 +
+但這些都不算是大問題
+因為基於 CGI 和程式語言的實作
+會把 urldeode 回來
+所以在程式語言接到 query string 時都是 urldecode 回來的值
+問題是在於 browser 上發出到 server 的 URL(就是打開 server 的 access log 看到進來的 Path 拉)
+            ...
+        </div>
+    
+    
+
+    
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2021-01-14">2021-01-14</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/php_urlencode_rawurlencode_and_http_build_query/">/posts/php_urlencode_rawurlencode_and_http_build_query/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+            <ul class="post-categories">
+                
+                    
+                    <li><a href="/categories/php/">PHP</a></li>
+                
+            </ul>
+        
+        
+        
+    </div>
+</div>
+
+</article>
+
+        
+            <article class="post-list h-feed post-card">
+    <div class="post-header">
+        <header>
             <h1 class="p-name post-title"><a class="u-url" href="/posts/use_imap_and_smtp_handle_email/">使用 IMAP &amp; SMTP 來加強處理 Gmail</a></h1>
         </header>
         
@@ -1023,68 +1087,6 @@ https://www.youtube.com/watch?v=HIbZ5hH5XW4
 
 
     <div class="post-taxonomies">
-        
-        
-        
-    </div>
-</div>
-
-</article>
-
-        
-            <article class="post-list h-feed post-card">
-    <div class="post-header">
-        <header>
-            <h1 class="p-name post-title"><a class="u-url" href="/posts/php_load_font_to_image/">php - 載入文字轉成圖片</a></h1>
-        </header>
-        
-
-    </div>
-
-    
-        <div class="content post-summary p-summary">
-            # 需求 讀取一段文字後
-可以決定字型
-最後要轉成圖片
-# 使用的工具 php7.2
-freetype
-提前說明需要用到 GD(這通常預設就啟動了)
-freetype 通常會需要另外安裝
-如何先檢查有沒有 GD 和 freetype
-先用 phpinfo 檢查即可
--&gt; % php -a Interactive shell php &gt; 之後再打
-echo phpinfo(); 就會 output 資訊了
-在搜尋 gd
-gd GD Support =&gt; enabled GD Version =&gt; bundled (2.1.0 compatible) GIF Read Support =&gt; enabled GIF Create Support =&gt; enabled JPEG Support =&gt; enabled libJPEG Version =&gt; 9 compatible PNG Support =&gt; enabled libPNG Version =&gt; 1.
-            ...
-        </div>
-    
-    
-
-    
-
-
-
-<div class="post-info noselect">
-    
-        <div class="post-date dt-published">
-            <time datetime="2020-05-14">2020-05-14</time>
-            
-        </div>
-    
-
-    <a class="post-hidden-url u-url" href="/posts/php_load_font_to_image/">/posts/php_load_font_to_image/</a>
-    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
-
-
-    <div class="post-taxonomies">
-        
-            <ul class="post-categories">
-                
-                    
-                    <li><a href="/categories/php/">PHP</a></li>
-                
-            </ul>
         
         
         

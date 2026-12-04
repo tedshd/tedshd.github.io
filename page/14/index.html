@@ -424,6 +424,66 @@ gtag('config', 'G-1NKP3D2ZGG');
             <article class="post-list h-feed post-card">
     <div class="post-header">
         <header>
+            <h1 class="p-name post-title"><a class="u-url" href="/posts/2015-09-28-google-cloud-platform-study-log/">Google Cloud Platform - Study Log</a></h1>
+        </header>
+        
+
+    </div>
+
+    
+        <div class="content post-summary p-summary">
+            # Google Cloud Platform - Study Log ## Intro 之前有幸參加亞太區 Google Cloud Platform 發表會, 聽完後就有點心動(因為價錢低於 AWS), 但ㄧ直沒時間研究怎麼用就這樣拖了很久&hellip;
+加上之前用的網路空間不穩又常常換硬體主機, 換完就要重建帳號很麻煩(雖然是免費的, 但去常常在假日跟我一起休息&hellip;)
+所以打算把 demo code 和一些小東西丟到 GCP 試試, 改用 GCP(開始要花錢了&hellip;)
+## Service type ### Compute Engine Google Compute Engine
+簡單說就是 AWS 的 EC2
+就是在上面 run VM 開 web service 的服務
+## Usage for me f1-micro (vCPUs: shared, RAM: 0.60 GB) * does not support local SSD - 10GB storage
+這樣 USD 5, 不含流量
+            ...
+        </div>
+    
+    
+
+    
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2015-09-28">2015-09-28</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/2015-09-28-google-cloud-platform-study-log/">/posts/2015-09-28-google-cloud-platform-study-log/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+            <ul class="post-categories">
+                
+                    
+                    <li><a href="/categories/google-cloud-platform/">Google Cloud Platform</a></li>
+                
+                    
+                    <li><a href="/categories/google/">Google</a></li>
+                
+            </ul>
+        
+        
+        
+    </div>
+</div>
+
+</article>
+
+        
+            <article class="post-list h-feed post-card">
+    <div class="post-header">
+        <header>
             <h1 class="p-name post-title"><a class="u-url" href="/posts/2015-08-28-javascript-something-about-childnodes-and-nextsibling-why-they-get-dom-is-not-as-you-imagine/">JavaScript - something about childNodes and nextSibling why they get DOM is not as you imagine</a></h1>
         </header>
         
@@ -923,61 +983,6 @@ Refer - object-fit Refer - object-fit
                 
                     
                     <li><a href="/categories/css/">Css</a></li>
-                
-            </ul>
-        
-        
-        
-    </div>
-</div>
-
-</article>
-
-        
-            <article class="post-list h-feed post-card">
-    <div class="post-header">
-        <header>
-            <h1 class="p-name post-title"><a class="u-url" href="/posts/2015-06-27-javascript-insertbefore/">JavaScript - insertBefore &amp; insertAfter</a></h1>
-        </header>
-        
-
-    </div>
-
-    
-        <div class="content post-summary p-summary">
-            # JavaScript - insertBefore &amp; insertAfter ## insertBefore This is native JavaScript api
-var insertedElement = parentElement.insertBefore(newElement, referenceElement);
-var vDom = document.createElement(&#39;div&#39;), dom = document.querySelector(&#39;#list&#39;); dom.insertBefore(vDom, dom.childNodes[1]); // or var vDom = document.createElement(&#39;div&#39;), dom = document.querySelector(&#39;#target&#39;); dom.parentNode.insertBefore(vDom, dom); Refer - Node.insertBefore()
-## insertAfter JavaScript doesn&rsquo;t have any api handle insert DOM after reference DOM
-We can use this way
-function insertAfter(newNode, referenceNode) { referenceNode.parentNode.insertBefore(newNode, referenceNode.nextSibling); } Refer - How to do insert After() in JavaScript without using a library?
-            ...
-        </div>
-    
-    
-
-    
-
-
-
-<div class="post-info noselect">
-    
-        <div class="post-date dt-published">
-            <time datetime="2015-06-27">2015-06-27</time>
-            
-        </div>
-    
-
-    <a class="post-hidden-url u-url" href="/posts/2015-06-27-javascript-insertbefore/">/posts/2015-06-27-javascript-insertbefore/</a>
-    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
-
-
-    <div class="post-taxonomies">
-        
-            <ul class="post-categories">
-                
-                    
-                    <li><a href="/categories/javascript/">JavaScript</a></li>
                 
             </ul>
         

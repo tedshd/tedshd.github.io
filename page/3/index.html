@@ -424,6 +424,66 @@ gtag('config', 'G-1NKP3D2ZGG');
             <article class="post-list h-feed post-card">
     <div class="post-header">
         <header>
+            <h1 class="p-name post-title"><a class="u-url" href="/posts/node_pm2_usage/">Node PM2 使用紀錄</a></h1>
+        </header>
+        
+
+    </div>
+
+    
+        <div class="content post-summary p-summary">
+            # 介紹 PM2 是一個可以方便處理 node process 的工具
+大多用於線上環境
+這邊主要紀錄 PM2 的一些用法與指令
+# 基本使用 可以參考官方文件 PM2 Process Management Quick Start
+安裝
+npm install pm2 -g 啟動
+pm2 start &lt;要啟動的 js&gt; 通常建議啟動時的指令搭配以下參數(更多參數請詳閱文件)
+# Specify an app name --name &lt;app_name&gt; # Watch and Restart app when files change --watch # Set memory threshold for app reload --max-memory-restart &lt;200MB&gt; # Specify log file --log &lt;log_path&gt; # 重新載入 pm2 reload &lt;要重啟的 app&gt; 大多用於程式部署更新後, 有較好的體驗(和 restart 相比)
+            ...
+        </div>
+    
+    
+
+    
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2022-11-18">2022-11-18</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/node_pm2_usage/">/posts/node_pm2_usage/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+            <ul class="post-categories">
+                
+                    
+                    <li><a href="/categories/nodejs/">Nodejs</a></li>
+                
+                    
+                    <li><a href="/categories/pm2/">Pm2</a></li>
+                
+            </ul>
+        
+        
+        
+    </div>
+</div>
+
+</article>
+
+        
+            <article class="post-list h-feed post-card">
+    <div class="post-header">
+        <header>
             <h1 class="p-name post-title"><a class="u-url" href="/posts/firebase_app_check/">Firebase app check 使用紀錄</a></h1>
         </header>
         
@@ -984,66 +1044,6 @@ docker buildx build --platform=linux/amd64,linux/arm64 .
                 
                     
                     <li><a href="/categories/safari/">Safari</a></li>
-                
-            </ul>
-        
-        
-        
-    </div>
-</div>
-
-</article>
-
-        
-            <article class="post-list h-feed post-card">
-    <div class="post-header">
-        <header>
-            <h1 class="p-name post-title"><a class="u-url" href="/posts/mysql_in_docker/">Mac M1 run MySQL in local docker</a></h1>
-        </header>
-        
-
-    </div>
-
-    
-        <div class="content post-summary p-summary">
-             # Usage docker hub
-In Apple M1
-no-official image
-amd64/mysql
-MySQL 5.7
-docker pull amd64/mysql:5.7 # Run docker in local Sample for M1(different of image name)
-docker run --name mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=password -d amd64/mysql:latest Container run in 0.0.0.0
-mysql --default-character-set=utf8mb4 -u root -h 0.0.0.0 -P 3306 -p -A 
-            ...
-        </div>
-    
-    
-
-    
-
-
-
-<div class="post-info noselect">
-    
-        <div class="post-date dt-published">
-            <time datetime="2022-05-03">2022-05-03</time>
-            
-        </div>
-    
-
-    <a class="post-hidden-url u-url" href="/posts/mysql_in_docker/">/posts/mysql_in_docker/</a>
-    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
-
-
-    <div class="post-taxonomies">
-        
-            <ul class="post-categories">
-                
-                    
-                    <li><a href="/categories/docker/">Docker</a></li>
-                
-                    
-                    <li><a href="/categories/mysql/">Mysql</a></li>
                 
             </ul>
         

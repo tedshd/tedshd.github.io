@@ -424,6 +424,62 @@ gtag('config', 'G-1NKP3D2ZGG');
             <article class="post-list h-feed post-card">
     <div class="post-header">
         <header>
+            <h1 class="p-name post-title"><a class="u-url" href="/posts/2015-01-12-ajax-rest/">AJAX - REST</a></h1>
+        </header>
+        
+
+    </div>
+
+    
+        <div class="content post-summary p-summary">
+            # AJAX - REST 在 REST 當道的現在, 不得不了解一下如何實作 CRUD(create, read, update, delete) 本文 server side 以 php 為例子
+var xhr = new XMLHttpRequest(); xhr.open(&#39;GET&#39;, &#39;example.html&#39;, true); xhr.onreadystatechange = function() { if (xhr.readyState === 4 &amp;&amp; xhr.status === 200) { document.getElementById(&#39;myDiv&#39;).innerHTML = xhr.responseText; } }; xhr.send(); 上面為一個簡單的 AJAX 行為
+在此之前須了解在做 AJAX 行為時, 資料是如何跟 request 一起帶到 server side 大致上有 3 種
+FormData application/x-www-form-urlencoded payload 前面 2 種是用傳統的 form 包起來一起帶到 server side 再經由 php 解析 GET / POST 由於 php 只有 $_GET &amp; $POST 這無法達到真正的 rest(不過有人硬幹出來 tronice/epv) 所以必須由其他方式實作 最簡單的實作就是使用 $_SERVER['REQUEST_METHOD'] 來捕捉 4 種 request 的 method
+            ...
+        </div>
+    
+    
+
+    
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2015-01-12">2015-01-12</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/2015-01-12-ajax-rest/">/posts/2015-01-12-ajax-rest/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+            <ul class="post-categories">
+                
+                    
+                    <li><a href="/categories/javascript/">JavaScript</a></li>
+                
+                    
+                    <li><a href="/categories/ajax/">Ajax</a></li>
+                
+            </ul>
+        
+        
+        
+    </div>
+</div>
+
+</article>
+
+        
+            <article class="post-list h-feed post-card">
+    <div class="post-header">
+        <header>
             <h1 class="p-name post-title"><a class="u-url" href="/posts/2015-01-10-ajax-xmlhttprequest-introduction/">AJAX - XMLHttpRequest Introduction</a></h1>
         </header>
         
@@ -915,58 +971,6 @@ I provide a idea may be a good way. Content less browser view height, footer fix
                 
                     
                     <li><a href="/categories/css/">Css</a></li>
-                
-            </ul>
-        
-        
-        
-    </div>
-</div>
-
-</article>
-
-        
-            <article class="post-list h-feed post-card">
-    <div class="post-header">
-        <header>
-            <h1 class="p-name post-title"><a class="u-url" href="/posts/2014-08-21-mac-sshfs/">Mac - SSHFS</a></h1>
-        </header>
-        
-
-    </div>
-
-    
-        <div class="content post-summary p-summary">
-             # Mac - SSHFS SSHFS can help Mac user mount remote support SSH protocol. Intro
-Usage
-## It has problem in oh-my-zsh! 
-            ...
-        </div>
-    
-    
-
-    
-
-
-
-<div class="post-info noselect">
-    
-        <div class="post-date dt-published">
-            <time datetime="2014-08-21">2014-08-21</time>
-            
-        </div>
-    
-
-    <a class="post-hidden-url u-url" href="/posts/2014-08-21-mac-sshfs/">/posts/2014-08-21-mac-sshfs/</a>
-    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
-
-
-    <div class="post-taxonomies">
-        
-            <ul class="post-categories">
-                
-                    
-                    <li><a href="/categories/mac/">Mac</a></li>
                 
             </ul>
         
