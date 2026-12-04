@@ -983,7 +983,8 @@ gtag('config', 'G-1NKP3D2ZGG');
 <li><strong>對稱加密</strong>：<strong>拿著這把對稱鑰匙，高速加密傳輸所有資料</strong></li>
 </ol>
 </blockquote>
-<p>想像<strong>小明</strong>要透過一個<strong>不值得信任的郵差</strong>，把一大批機密文件寄給遠方的<strong>小美</strong>：</p>
+<p>想像<strong>小明</strong>要透過一個<strong>不值得信任的郵差</strong>，把一大批機密文件寄給遠方的<strong>小美</strong>：
+<img src="/images/pqc-encryption-analogy.png" alt="為什麼要升級 PQC？用「掛鎖與保險箱」一次看懂"></p>
 <pre class="mermaid">sequenceDiagram
     autonumber
     participant A as 寄件人（小明）
@@ -1014,7 +1015,8 @@ gtag('config', 'G-1NKP3D2ZGG');
 </pre>
 
 <p><strong>第三步細節補充：小明和小美如何進行「對稱加密與解密」？</strong></p>
-<p>經過第二步的交接後，<strong>小明手上有一把保險箱鑰匙，小美手上也有一模一樣的同一把鑰匙</strong>（全世界只有他們兩人有）。之後雙方來回傳遞的所有機密文件，都會透過以下四個動作完成：</p>
+<p>經過第二步的交接後，<strong>小明手上有一把保險箱鑰匙，小美手上也有一模一樣的同一把鑰匙</strong>（全世界只有他們兩人有）。之後雙方來回傳遞的所有機密文件，都會透過以下四個動作完成：
+<img src="/images/pqc-symmetric-encryption.png" alt="對稱加密與解密怎麼運作？用「同一把鑰匙」一次看懂"></p>
 <pre class="mermaid">flowchart LR
     P1["原始機密文件（明文）"] --> E["小明用『保險箱鑰匙』上鎖（加密）"]
     E --> C["鎖住的保險箱（密文／郵差打不開也看不懂）"]
