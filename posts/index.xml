@@ -6,10 +6,529 @@
     <description>Tedshd&#39;s Dev note (Posts)</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 04 Dec 2026 22:16:22 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 06:09:59 +0800</lastBuildDate>
     
     <atom:link href="/posts/index.xml" rel="self" type="application/rss+xml" />
     
+    
+    <item>
+      <title>Anthropic 出現信任危機? Claude 無法使用時開發者的開發流程如何不受影響?</title>
+      <link>/posts/claude_outage_dev_workflow/</link>
+      <pubDate>Mon, 21 Dec 2026 06:09:59 +0800</pubDate>
+      
+      <guid>/posts/claude_outage_dev_workflow/</guid>
+      <description>&lt;h1 id=&#34;anthropic-出現信任危機-claude-無法使用時開發者的開發流程如何不受影響&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#anthropic-%e5%87%ba%e7%8f%be%e4%bf%a1%e4%bb%bb%e5%8d%b1%e6%a9%9f-claude-%e7%84%a1%e6%b3%95%e4%bd%bf%e7%94%a8%e6%99%82%e9%96%8b%e7%99%bc%e8%80%85%e7%9a%84%e9%96%8b%e7%99%bc%e6%b5%81%e7%a8%8b%e5%a6%82%e4%bd%95%e4%b8%8d%e5%8f%97%e5%bd%b1%e9%9f%bf&#34;&gt;
+        ##
+    &lt;/a&gt;
+    Anthropic 出現信任危機? Claude 無法使用時開發者的開發流程如何不受影響?
+&lt;/div&gt;
+&lt;/h1&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;整理日期&lt;/strong&gt;：2026 年 12 月 21 日
+&lt;strong&gt;關鍵詞&lt;/strong&gt;：&lt;code&gt;#DeClaude&lt;/code&gt;、&lt;code&gt;MITNC-1.0&lt;/code&gt;、&lt;code&gt;Claude Code&lt;/code&gt;、&lt;code&gt;Antigravity (agy)&lt;/code&gt;、&lt;code&gt;Codex&lt;/code&gt;、&lt;code&gt;AGENTS.md&lt;/code&gt;、&lt;code&gt;SKILL.md&lt;/code&gt;、&lt;code&gt;MCP&lt;/code&gt;、&lt;code&gt;Harness-Agnostic Workflow&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;前言&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34;&gt;
+        #
+    &lt;/a&gt;
+    前言
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;p&gt;直到 2026 年 12 月中旬，過去一年在開發者社群中口碑極高、幾乎成為 AI 輔助程式開發代名詞的 &lt;strong&gt;Claude（Anthropic）&lt;/strong&gt;，在短短 48 小時內爆發罕見的大規模抵制潮。&lt;/p&gt;
+&lt;p&gt;X（原 Twitter）、Hacker News 與 Reddit 上迅速被 &lt;code&gt;#DeClaude&lt;/code&gt; 洗版；由圖靈獎得主 &lt;strong&gt;Yann LeCun（楊立昆）&lt;/strong&gt; 轉發呼應的「Time to declaude」引爆輿論；抗議退訂追蹤站 &lt;a href=&#34;https://dumpclaude.com&#34;&gt;dumpclaude.com&lt;/a&gt; 連夜上線；甚至開源社群罕見動用「授權條款級反擊」，推出專把 Anthropic 排除在外的 &lt;a href=&#34;https://github.com/the-shop/mitnc/blob/main/LICENSE&#34;&gt;MITNC-1.0（MIT + No Claude）&lt;/a&gt;，連擁有約九千顆星的熱門專案 &lt;a href=&#34;https://github.com/alesha-pro/llm.asm/blob/main/README.md&#34;&gt;llm.asm&lt;/a&gt;（純 x86-64 NASM 組語與手寫 SASS 裸機跑 LLM）也在第一時間宣布切換。&lt;/p&gt;
+&lt;p&gt;對第一線工程師而言，這場風波不只是吃瓜看戲的科技八卦，更是一記非常現實的警鐘：&lt;strong&gt;當你的日常開發高度綁定在單一 LLM 廠商（不論是 Claude Code、Google Antigravity &lt;code&gt;agy&lt;/code&gt; 還是 OpenAI Codex）時，一旦發生政策突變、帳號誤封、額度封鎖或服務中斷，你的產能會不會當場停擺？&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;本文將拆解四個核心問題：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;為什麼開發者開始抵制 Claude？&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;2026 年一整年累積下來的導火索有哪些？&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;當無法使用 Claude Code、&lt;code&gt;agy&lt;/code&gt;（Antigravity）或 Codex 時，開發者如何無痛切換？&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;如何不被任何 LLM 產品的 Agent 或 Harness 綁架，建立一套通用的 AI 協作開發流程？&lt;/strong&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;一為什麼開發者開始抵制-claude&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e4%b8%80%e7%82%ba%e4%bb%80%e9%ba%bc%e9%96%8b%e7%99%bc%e8%80%85%e9%96%8b%e5%a7%8b%e6%8a%b5%e5%88%b6-claude&#34;&gt;
+        #
+    &lt;/a&gt;
+    一、為什麼開發者開始抵制 Claude？
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;p&gt;表面上看似只是某條安全政策惹毛大家，但若把 2026 年的脈絡攤開，開發者真正反感的從來不是「AI 安全」本身，而是以下三個結構性信任裂痕同時引爆：&lt;/p&gt;
+&lt;h3 id=&#34;1-內外雙標的過河拆橋感&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#1-%e5%85%a7%e5%a4%96%e9%9b%99%e6%a8%99%e7%9a%84%e9%81%8e%e6%b2%b3%e6%8b%86%e6%a9%8b%e6%84%9f&#34;&gt;
+        ##
+    &lt;/a&gt;
+    1. 「內外雙標」的過河拆橋感
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;Anthropic 宣布下一代公開版 Claude Opus 將封鎖外部用戶進行大語言模型（LLM）預訓練研究，但同時明言&lt;strong&gt;自家內部研發模型完全不受限&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;對全球開源社群與學界來說，這等於是一邊靠著全網開源程式碼、公開論文與學術社群多年累積的成果爬上山頂，爬上去後卻反手把梯子抽走——&lt;strong&gt;「既當運動員、又當裁判，還只留給自己 VIP 通道」&lt;/strong&gt;。這讓許多開發者質疑，這究竟是出於全人類安全，還是披著安全外衣的技術壟斷與反競爭護城河。&lt;/p&gt;
+&lt;h3 id=&#34;2-欠缺透明度的暗箱降級與黑盒風控&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#2-%e6%ac%a0%e7%bc%ba%e9%80%8f%e6%98%8e%e5%ba%a6%e7%9a%84%e6%9a%97%e7%ae%b1%e9%99%8d%e7%b4%9a%e8%88%87%e9%bb%91%e7%9b%92%e9%a2%a8%e6%8e%a7&#34;&gt;
+        ##
+    &lt;/a&gt;
+    2. 欠缺透明度的「暗箱降級」與黑盒風控
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;信任一旦出現「廠商可以在背景偷偷改表現、無預警切斷連線」的疑慮，生產力工具就不再可靠。Anthropic 在 12 月 18 日由共同創辦人 Sam McCandlish 發布的官方公告《&lt;a href=&#34;https://www.anthropic.com/news/expanding-safeguards-ai-research&#34;&gt;Expanding our safeguards on AI research&lt;/a&gt;》中親口承認，曾於 &lt;strong&gt;2026 年 6 月&lt;/strong&gt;在未事先通知用戶的情況下，上線過會暗中「軟化／弱化（weakening）」模型回應的隱藏式護欄：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;em&gt;&amp;ldquo;in June, we launched a safeguard that weakened Claude&amp;rsquo;s responses without telling users when it affected their requests&amp;hellip; We quickly updated it to visibly fall back to an earlier model, but triggering the safeguard invisibly was the wrong choice.&amp;rdquo;&lt;/em&gt;&lt;br&gt;
+—— Sam McCandlish，&lt;a href=&#34;https://www.anthropic.com/news/expanding-safeguards-ai-research&#34;&gt;Anthropic 官方公告（2026/12/18）&lt;/a&gt;（另見 &lt;a href=&#34;https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/&#34;&gt;TechCrunch 報導&lt;/a&gt; 與 &lt;a href=&#34;https://news.ycombinator.com/item?id=50960304&#34;&gt;Hacker News 社群討論&lt;/a&gt;）&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;再加上 2026 年以來多起&lt;a href=&#34;https://venturebeat.com/technology/anthropic-reinstates-openclaw-and-third-party-agent-usage-on-claude-subscriptions-with-a-catch&#34;&gt;第三方訂閱連線封殺（如 OpenClaw OAuth 限制，見 VentureBeat 報導）&lt;/a&gt;以及自動化風控停權與誤判爭議（參見 &lt;a href=&#34;https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals&#34;&gt;Claude 官方風控警告與申訴說明&lt;/a&gt;、&lt;a href=&#34;https://www.pcworld.com/article/3257335/venting-at-claude-is-fine-but-extreme-abuse-will-be-banned-nov-12.html&#34;&gt;PCWorld 報導&lt;/a&gt; 與 &lt;a href=&#34;https://github.com/anthropics/claude-code/issues/63751&#34;&gt;Claude Code 社群帳號封禁回報 Issue #63751&lt;/a&gt;），證實了付費用戶最擔心的事：&lt;strong&gt;你花錢買的核心工具，隨時可能被廠商在後台靜悄悄擰小水龍頭，甚至直接拔掉電源。&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id=&#34;3-一刀切封殺正當防禦與基礎研究卻不給受控通道&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#3-%e4%b8%80%e5%88%80%e5%88%87%e5%b0%81%e6%ae%ba%e6%ad%a3%e7%95%b6%e9%98%b2%e7%a6%a6%e8%88%87%e5%9f%ba%e7%a4%8e%e7%a0%94%e7%a9%b6%e5%8d%bb%e4%b8%8d%e7%b5%a6%e5%8f%97%e6%8e%a7%e9%80%9a%e9%81%93&#34;&gt;
+        ##
+    &lt;/a&gt;
+    3. 「一刀切」封殺正當防禦與基礎研究，卻不給受控通道
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;無論是 12 月 8 日的密碼分析禁令，還是 12 月 18 日的預訓練研究禁令，Anthropic 採取的都是&lt;strong&gt;全面禁止且未同步提供可審計的認證研究員豁免通道&lt;/strong&gt;。在雙重用途（Dual-use）技術領域，限制公開防禦者與學界並無法阻止惡意勢力轉用不受限或開源／地下模型，反而讓防禦方失去對等工具。&lt;/p&gt;
+&lt;h3 id=&#34;客觀平衡anthropic-真的只是拿安全當藉口嗎&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e5%ae%a2%e8%a7%80%e5%b9%b3%e8%a1%a1anthropic-%e7%9c%9f%e7%9a%84%e5%8f%aa%e6%98%af%e6%8b%bf%e5%ae%89%e5%85%a8%e7%95%b6%e8%97%89%e5%8f%a3%e5%97%8e&#34;&gt;
+        ##
+    &lt;/a&gt;
+    客觀平衡：Anthropic 真的只是拿「安全」當藉口嗎？
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;平心而論，把 Anthropic 簡單貼上「純粹作惡」的標籤並不公允。回顧 2026 年稍早，Anthropic 為了堅守**「不用於全自主致命武器」&lt;strong&gt;與&lt;/strong&gt;「不用於美國境內大規模監控」**兩條紅線，與美國國防部（Pentagon）決裂，甚至罕見遭到美方列為國家安全「供應鏈風險（supply-chain risk）」並對簿公堂（見 &lt;a href=&#34;https://www.anthropic.com/news/statement-department-of-war&#34;&gt;Anthropic 官方聲明&lt;/a&gt; 與 &lt;a href=&#34;https://apnews.com/article/anthropic-supply-chain-risk-lawsuit-pentagon-95c3c9874989ad6f6f52f1744dbe2245&#34;&gt;AP News 報導&lt;/a&gt;）。&lt;/p&gt;
+&lt;p&gt;這證明 Anthropic 內部確實存在把前沿 AI 風險當真的安全派；前沿模型在數學、密碼分析與自動化 AI 研發上的「算力乘數（Compute Multipliers）」也確實是真實存在的雙重用途難題。&lt;strong&gt;真正讓社群翻臉的，不是他們在意安全，而是由一家商業公司關起門來單方面決定「誰有資格研究科學」，同時保留自身不受限的特權。&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;二導火索有哪些2026-年完整事件時間軸&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e4%ba%8c%e5%b0%8e%e7%81%ab%e7%b4%a2%e6%9c%89%e5%93%aa%e4%ba%9b2026-%e5%b9%b4%e5%ae%8c%e6%95%b4%e4%ba%8b%e4%bb%b6%e6%99%82%e9%96%93%e8%bb%b8&#34;&gt;
+        #
+    &lt;/a&gt;
+    二、導火索有哪些？（2026 年完整事件時間軸）
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;p&gt;這場 &lt;code&gt;#DeClaude&lt;/code&gt; 風波不是單一事件造成的，而是 2026 年一整年五個關鍵節點層層疊加的結果：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;時間&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;導火索事件&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;核心爭議與影響&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;2026/01 – 04&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;封殺第三方 Agent 使用訂閱 OAuth Token&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1/9 起先進行靜默伺服器端封鎖、2/20 更新合規條款、&lt;strong&gt;4/4 全面封鎖&lt;/strong&gt; Claude Free/Pro/Max 訂閱 OAuth Token 在 &lt;strong&gt;OpenClaw&lt;/strong&gt; 等第三方 Agent 工具中的調用，強制重度自動化轉向按量計費 API（後續雖曾因反彈反覆微調並附加條件，但已重創生態信任）。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;2026/06（12 月坦承）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;未告知用戶的「暗箱軟化回應」&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Anthropic 曾於 6 月在未通知用戶的情況下上線隱藏式護欄，暗中弱化部分高風險領域回應；直到 12/18 官方文章才正式承認「暗中觸發是錯誤決定」，側面坐實社群長期對「後台偷偷降智」的疑慮。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;2026/10 – 11&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;新版條款「反對 AI 虐待」與黑盒風控封號&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;10/8 公布、&lt;strong&gt;11/12 生效&lt;/strong&gt;的新版使用政策明文禁止對模型實施「持續且無必要的虐待或殘忍行為」，並結合 Claude 主動結束對話機制。儘管條款實則豁免一般挫折發洩、罵髒話與正常測試，但實務上自動化風控誤判、帳號突遭封鎖與申訴黑盒，讓重度依賴 Claude Code 的開發者深感隨時可能停擺。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;2026/12/08 – 11&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;密碼分析一刀切禁令 → 全球密碼學者公開信&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;繼 Anthropic 與 OpenAI 發布密碼學發現聯合聲明後，Anthropic 於 &lt;strong&gt;12/08&lt;/strong&gt; 更新安全護欄，全面禁止利用 Claude 研發破解主流加密的新方法或求解底層密碼學數學難題（連認證白帽與學界亦無豁免；OpenAI 亦於 12/17 跟進更新使用政策）。&lt;strong&gt;12/11&lt;/strong&gt; 超過 250 位密碼學者發表聯名公開信抗議。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;2026/12/18 – 19&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;預訓練研究禁令＋內部豁免 → 引爆 &lt;code&gt;#DeClaude&lt;/code&gt; 與 &lt;code&gt;MITNC-1.0&lt;/code&gt;&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;共同創辦人 &lt;strong&gt;Sam McCandlish&lt;/strong&gt; 公告下一代 Opus 起封鎖外部 LLM 預訓練研究（含資料、分詞器、架構、優化器、縮放定律）並揭露自 &lt;em&gt;Claude Fable 5.2&lt;/em&gt; 起放緩公開模型 AI 研發能力，但&lt;strong&gt;內部模型豁免&lt;/strong&gt;。48 小時內引爆 &lt;code&gt;#DeClaude&lt;/code&gt;、&lt;code&gt;dumpclaude.com&lt;/code&gt; 與 &lt;code&gt;MITNC-1.0&lt;/code&gt; 授權反擊。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&#34;關鍵事件補充查證&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e9%97%9c%e9%8d%b5%e4%ba%8b%e4%bb%b6%e8%a3%9c%e5%85%85%e6%9f%a5%e8%ad%89&#34;&gt;
+        ##
+    &lt;/a&gt;
+    關鍵事件補充查證
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;第三方 Agent 封鎖背後的經濟帳（2026 春）&lt;/strong&gt;
+平實來看，包月 20～200 美元的 Pro/Max 訂閱確實承受不了 24/7 無人值守循環的第三方 Agent（例如 OpenClaw 跑子任務與自動化爬蟲，單月可消耗數千美元等值算力）。但 Anthropic 採取先靜默封鎖、再強硬拔線的做法，讓許多圍繞 Claude 打造自動化工作流的開發者措手不及（參考 &lt;a href=&#34;https://venturebeat.com/technology/anthropic-reinstates-openclaw-and-third-party-agent-usage-on-claude-subscriptions-with-a-catch&#34;&gt;VentureBeat 報導&lt;/a&gt;）。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;11 月「反對 AI 虐待」條款的實際範圍與執行落差&lt;/strong&gt;
+依 Anthropic 2026 年 10 月 8 日發布、11 月 12 日生效的 &lt;a href=&#34;https://www.anthropic.com/news/2026-usage-policy-update&#34;&gt;2026 Usage Policy Update&lt;/a&gt; 與 &lt;a href=&#34;https://www.pcworld.com/article/3257335/venting-at-claude-is-fine-but-extreme-abuse-will-be-banned-nov-12.html&#34;&gt;PCWorld 查證報導&lt;/a&gt;，條款其實&lt;strong&gt;明確豁免&lt;/strong&gt;一般寫程式卡關時的抱怨、爆粗口、辯論、黑暗題材創作與合法紅隊測試，目標是極端重複的施虐情境。問題在於落到自動化風控與帳戶停權機制時，誤判案例與缺乏透明度的申訴體驗，直接放大了付費工程師的不安。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;12 月密碼學界大老罕見聯名反彈&lt;/strong&gt;
+2026 年 12 月初 Anthropic 與 OpenAI 發布 &lt;a href=&#34;https://www.anthropic.com/news/joint-statement-cryptography&#34;&gt;密碼學聯合聲明&lt;/a&gt;（這也與前一篇整理的 &lt;a href=&#34;https://blog.tedshd.io/posts/pqc_transition_2026/&#34;&gt;2026 年 12 月美國 NSA 與 AI 企業加速後量子密碼（PQC）轉移聲明&lt;/a&gt; 屬於同一波背景脈絡）。隨後 Anthropic 於 12 月 8 日推出 &lt;a href=&#34;https://claude.com/changelog/cyber-safeguards-cryptanalysis&#34;&gt;密碼分析護欄更新&lt;/a&gt;。
+12 月 11 日，包含圖靈獎得主暨公鑰密碼學共同發明人 &lt;strong&gt;Martin Hellman&lt;/strong&gt;、資安專家 &lt;strong&gt;Bruce Schneier&lt;/strong&gt;、史丹佛 &lt;strong&gt;Dan Boneh&lt;/strong&gt;、哈佛 &lt;strong&gt;Cynthia Dwork&lt;/strong&gt;，以及 AES 兩位設計者 &lt;strong&gt;Joan Daemen&lt;/strong&gt; 與 &lt;strong&gt;Vincent Rijmen&lt;/strong&gt; 在內的 250 餘位專家，在 &lt;a href=&#34;https://cryptography-letter.ai/&#34;&gt;cryptography-letter.ai&lt;/a&gt; 發表聯名信《&lt;em&gt;A Statement from Cryptography Researchers&lt;/em&gt;》，呼籲對可信賴研究者開放受控通道，而非一刀切封鎖防禦端。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;12 月 18 日預訓練禁令與 &lt;code&gt;MITNC-1.0&lt;/code&gt; 的現實意義&lt;/strong&gt;
+Sam McCandlish 在 &lt;a href=&#34;https://www.anthropic.com/news/expanding-safeguards-ai-research&#34;&gt;Expanding our safeguards on AI research&lt;/a&gt; 中明確表示，新護欄觸發時不再暗箱降級，而是跳出明顯通知並自動退回（fallback）至較舊版本模型；日常寫程式與非 LLM 機器學習原則上不在限制範圍內（但坦言難免出現誤判）。
+然而「內部豁免」徹底點燃社群怒火：EXO Labs 共同創辦人 Alex Cheema 與 Yann LeCun 等人公開抨擊後，開發團隊 The Shop 於 12 月 19 日在 GitHub 推出 &lt;a href=&#34;https://github.com/the-shop/mitnc/blob/main/LICENSE&#34;&gt;MITNC-1.0（MIT + No Claude）&lt;/a&gt;，允許除 Anthropic（含其爬蟲、訓練管線、產品與內部模型）之外的所有人免費使用。短時間內獲得數千星標與上千個專案響應（包含約九千星的 &lt;a href=&#34;https://github.com/alesha-pro/llm.asm/blob/main/README.md&#34;&gt;llm.asm&lt;/a&gt;）。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;法律與工程實務備註&lt;/strong&gt;：嚴格依開源促進會（OSI）定義，由於 &lt;code&gt;MITNC-1.0&lt;/code&gt; 歧視特定公司，它在分類上屬於 &lt;strong&gt;Source-Available（原始碼可用）&lt;/strong&gt; 而非嚴格意義的開源授權，且標準 SPDX 套件檢查器並不原生支援裸字串 &lt;code&gt;MITNC-1.0&lt;/code&gt;（需使用 &lt;code&gt;LicenseRef-MITNC-1.0&lt;/code&gt; 否則可能破壞 CI/CD 與套件發布）。但無論法律實務最終能擋下多少爬蟲，它已明確宣告：&lt;strong&gt;AI 巨頭單向免費收割開源社群的蜜月期已經結束。&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;三當無法使用-claude-codeagyantigravity或-codex-時如何無痛切換&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e4%b8%89%e7%95%b6%e7%84%a1%e6%b3%95%e4%bd%bf%e7%94%a8-claude-codeagyantigravity%e6%88%96-codex-%e6%99%82%e5%a6%82%e4%bd%95%e7%84%a1%e7%97%9b%e5%88%87%e6%8f%9b&#34;&gt;
+        #
+    &lt;/a&gt;
+    三、當無法使用 Claude Code、&lt;code&gt;agy&lt;/code&gt;（Antigravity）或 Codex 時，如何無痛切換？
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;p&gt;不管是因為帳號誤封、突如其來的政策收緊、月費額度耗盡（Rate Limit）、服務斷線（Outage），還是公司合規限制，只要你把工作流設計成**「三層解耦」**，任何一家工具掛掉時都能在 1～5 分鐘內無痛接手：&lt;/p&gt;
+&lt;pre class=&#34;mermaid&#34;&gt;flowchart TD
+    subgraph L1[&#34;1. 專案脈絡與資產層（永遠留在你的 Git Repo）&#34;]
+        direction LR
+        A1[&#34;AGENTS.md&#34;]
+        A2[&#34;.agents/skills/&#34;]
+        A3[&#34;docs/plans/&#34;]
+        A4[&#34;Makefile / 測試腳本&#34;]
+    end
+
+    subgraph L2[&#34;2. Agent Harness 執行外殼層（隨時可替換）&#34;]
+        direction LR
+        H1[&#34;Claude Code&#34;]
+        H2[&#34;Antigravity (agy)&#34;]
+        H3[&#34;Codex CLI&#34;]
+        H4[&#34;OpenCode / Aider&#34;]
+    end
+
+    subgraph L3[&#34;3. 模型供應商層（多雲 + 開源權重兜底）&#34;]
+        direction LR
+        M1[&#34;Anthropic&#34;]
+        M2[&#34;Google&#34;]
+        M3[&#34;OpenAI&#34;]
+        M4[&#34;OpenRouter / Bedrock / Local&#34;]
+    end
+
+    L1 --&gt;|&#34;透過開放標準橋接（MCP / CLI / Markdown）&#34;| L2
+    L2 --&gt;|&#34;透過 API Key / Router / Gateway 路由&#34;| L3
+&lt;/pre&gt;
+
+&lt;p&gt;以下是可直接落地的 3 個實戰步驟：&lt;/p&gt;
+&lt;h3 id=&#34;1-以-agentsmd-作為唯一入口與路由索引搭配按需載入的-sop-與-cli--mcp&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#1-%e4%bb%a5-agentsmd-%e4%bd%9c%e7%82%ba%e5%94%af%e4%b8%80%e5%85%a5%e5%8f%a3%e8%88%87%e8%b7%af%e7%94%b1%e7%b4%a2%e5%bc%95%e6%90%ad%e9%85%8d%e6%8c%89%e9%9c%80%e8%bc%89%e5%85%a5%e7%9a%84-sop-%e8%88%87-cli--mcp&#34;&gt;
+        ##
+    &lt;/a&gt;
+    1. 以 &lt;code&gt;AGENTS.md&lt;/code&gt; 作為唯一入口與路由索引（搭配按需載入的 SOP 與 CLI / MCP）
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;不要在 &lt;code&gt;CLAUDE.md&lt;/code&gt;、&lt;code&gt;GEMINI.md&lt;/code&gt;、&lt;code&gt;.cursorrules&lt;/code&gt; 各寫一份不同步的規則，也不要把常用工作流綁死在單一產品的私有 Slash Command 或外掛系統裡。請統一採用由 Linux Foundation / Agentic AI Foundation 推動的開放標準 &lt;strong&gt;&lt;a href=&#34;https://agents.md/&#34;&gt;AGENTS.md&lt;/a&gt;&lt;/strong&gt; 作為專案唯一入口（Single Source of Truth）：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Codex CLI / Google Antigravity (&lt;code&gt;agy&lt;/code&gt;) / OpenCode&lt;/strong&gt;：原生直接讀取 &lt;code&gt;AGENTS.md&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Claude Code&lt;/strong&gt;：建立極簡的 &lt;code&gt;CLAUDE.md&lt;/code&gt;（僅寫 &lt;code&gt;@AGENTS.md&lt;/code&gt;）或直接用 symlink 橋接：&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;ln -s AGENTS.md CLAUDE.md
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h4 id=&#34;設計取捨應該把所有工作流與-sop-都直接寫進-agentsmd-嗎&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e8%a8%ad%e8%a8%88%e5%8f%96%e6%8d%a8%e6%87%89%e8%a9%b2%e6%8a%8a%e6%89%80%e6%9c%89%e5%b7%a5%e4%bd%9c%e6%b5%81%e8%88%87-sop-%e9%83%bd%e7%9b%b4%e6%8e%a5%e5%af%ab%e9%80%b2-agentsmd-%e5%97%8e&#34;&gt;
+        ###
+    &lt;/a&gt;
+    設計取捨：應該把所有工作流與 SOP 都直接寫進 &lt;code&gt;AGENTS.md&lt;/code&gt; 嗎？
+&lt;/div&gt;
+&lt;/h4&gt;
+&lt;p&gt;這是一個常見的實務問題，原則是**「小型專案直接寫在一起；中大型專案則用 &lt;code&gt;AGENTS.md&lt;/code&gt; 當精簡總目錄，把低頻細節拆出去按需載入」**：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;為什麼不要把全部細節硬塞進 &lt;code&gt;AGENTS.md&lt;/code&gt;？&lt;/strong&gt;&lt;br&gt;
+&lt;code&gt;AGENTS.md&lt;/code&gt; 會在每一次對話啟動時全量載入。如果把發版 SOP、DB Migration 檢查表、PR Review、批次寄信等上千行細節全塞進去，哪怕今天只是修一個小 bug，模型每次都要吃進大量無關 Token，不僅浪費成本，還會引發&lt;strong&gt;注意力稀釋（Instruction Dilution）&lt;/strong&gt;，反而讓模型漏掉核心規範。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;為什麼外部整合不能只靠 &lt;code&gt;AGENTS.md&lt;/code&gt;？&lt;/strong&gt;&lt;br&gt;
+&lt;code&gt;AGENTS.md&lt;/code&gt; 提供的是「規則與知識」，而查資料庫、操作瀏覽器、呼叫內部系統需要的是「執行能力」——建議&lt;strong&gt;優先封裝成專案內的 CLI Script&lt;/strong&gt;（任何會跑 Bash 的 Agent 都能直接呼叫，完全不挑工具），遇到需要長連線、OAuth 認證或跨專案共用的整合時，再封裝為獨立的 &lt;strong&gt;&lt;a href=&#34;https://modelcontextprotocol.io&#34;&gt;MCP（Model Context Protocol）&lt;/a&gt;&lt;/strong&gt; Server。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id=&#34;最抗鎖定的黃金整合寫法agentsmd-索引表--獨立工作流檔skillmd-cli--mcp&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e6%9c%80%e6%8a%97%e9%8e%96%e5%ae%9a%e7%9a%84%e9%bb%83%e9%87%91%e6%95%b4%e5%90%88%e5%af%ab%e6%b3%95agentsmd-%e7%b4%a2%e5%bc%95%e8%a1%a8--%e7%8d%a8%e7%ab%8b%e5%b7%a5%e4%bd%9c%e6%b5%81%e6%aa%94skillmd-cli--mcp&#34;&gt;
+        ###
+    &lt;/a&gt;
+    最抗鎖定的黃金整合寫法：&lt;code&gt;AGENTS.md&lt;/code&gt; 索引表 ＋ 獨立工作流檔（&lt;code&gt;SKILL.md&lt;/code&gt;）＋ CLI / MCP
+&lt;/div&gt;
+&lt;/h4&gt;
+&lt;p&gt;讓 &lt;code&gt;AGENTS.md&lt;/code&gt; 保持在 &lt;strong&gt;150 行以內&lt;/strong&gt;，只放全域必看規則與一張「任務索引表」，詳細步驟則依 &lt;strong&gt;&lt;a href=&#34;https://agentskills.io/home&#34;&gt;Agent Skills（&lt;code&gt;SKILL.md&lt;/code&gt;）&lt;/a&gt;&lt;/strong&gt; 開放標準放在 &lt;code&gt;.agents/skills/&lt;/code&gt;（或一般 &lt;code&gt;docs/workflows/&lt;/code&gt;）：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-markdown&#34; data-lang=&#34;markdown&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#78787e&#34;&gt;&amp;lt;!-- AGENTS.md（保持精簡，每次對話全量載入） --&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;## 專案與常用指令
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;-&lt;/span&gt; 技術棧：Go + PostgreSQL
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;-&lt;/span&gt; 單元測試：`make test`
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;-&lt;/span&gt; 總驗收檢查：`make check`
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;-&lt;/span&gt; 安全紅線：禁止修改 &lt;span style=&#34;color:#5af78e&#34;&gt;`.env`&lt;/span&gt;、禁止跳過測試
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;## 進階工作流（僅在執行對應任務時再閱讀）
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;-&lt;/span&gt; 發版與產出 Release Notes：請先閱讀 &lt;span style=&#34;color:#5af78e&#34;&gt;`.agents/skills/release/SKILL.md`&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;-&lt;/span&gt; 資料庫 Migration：請先閱讀 &lt;span style=&#34;color:#5af78e&#34;&gt;`.agents/skills/db-migration/SKILL.md`&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;-&lt;/span&gt; 批次寄信作業：請先閱讀 &lt;span style=&#34;color:#5af78e&#34;&gt;`docs/workflows/send-mail.md`&lt;/span&gt; 並透過 &lt;span style=&#34;color:#5af78e&#34;&gt;`php scripts/send_mail.php`&lt;/span&gt; 執行
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;這套分層設計同時兼顧兩種生態：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;支援 Agent Skills 的主流工具自動觸發&lt;/strong&gt;：&lt;strong&gt;Codex&lt;/strong&gt; 與 &lt;strong&gt;Google Antigravity (&lt;code&gt;agy&lt;/code&gt;)&lt;/strong&gt; 原生掃描 &lt;code&gt;.agents/skills/&lt;/code&gt;，&lt;strong&gt;OpenCode&lt;/strong&gt; 亦原生支援 &lt;code&gt;.agents/skills/&lt;/code&gt; 與 &lt;code&gt;.claude/skills/&lt;/code&gt; 回退掃描（參考 &lt;a href=&#34;https://opencode.ai/docs/skills/&#34;&gt;OpenCode Skills 文件&lt;/a&gt;），&lt;strong&gt;Claude Code&lt;/strong&gt; 只需將 &lt;code&gt;.claude/skills&lt;/code&gt; symlink 指向 &lt;code&gt;.agents/skills&lt;/code&gt; 即可共用。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;不支援 &lt;code&gt;SKILL.md&lt;/code&gt; 規格的陽春工具也能無痛運作&lt;/strong&gt;：就算臨時切到完全不認得 &lt;code&gt;SKILL.md&lt;/code&gt; 的輕量開源 Harness 或本機小模型，只要它讀了 &lt;code&gt;AGENTS.md&lt;/code&gt;，看到索引表一樣會自己去讀對應檔案並呼叫 CLI Script，達成真正的零綁定。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;2-建立四級備援矩陣別只靠單一消費級訂閱&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#2-%e5%bb%ba%e7%ab%8b%e5%9b%9b%e7%b4%9a%e5%82%99%e6%8f%b4%e7%9f%a9%e9%99%a3%e5%88%a5%e5%8f%aa%e9%9d%a0%e5%96%ae%e4%b8%80%e6%b6%88%e8%b2%bb%e7%b4%9a%e8%a8%82%e9%96%b1&#34;&gt;
+        ##
+    &lt;/a&gt;
+    2. 建立「四級備援矩陣」，別只靠單一消費級訂閱
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;建議每個重度 AI 開發者平時就準備好至少兩層備援，避免出事當天才手忙腳亂申請帳號與綁信用卡：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;備援層級&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;工具 / Harness&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;底層模型來源&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;適用情境與切換耗時&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;L1：雙主力商業 CLI&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Claude Code&lt;/strong&gt; / &lt;strong&gt;Antigravity (&lt;code&gt;agy&lt;/code&gt;)&lt;/strong&gt; / &lt;strong&gt;Codex CLI&lt;/strong&gt; 任選兩套並存&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;官方 Pro/Max/Plus 訂閱或企業授權&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;單一廠商限流、當機或政策受阻時，直接改開另一個終端機指令繼續跑（&lt;strong&gt;&amp;lt; 30 秒&lt;/strong&gt;）。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;L2：開源模型無關 Harness&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;OpenCode&lt;/strong&gt; / &lt;strong&gt;Aider&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;透過 &lt;strong&gt;OpenRouter&lt;/strong&gt; 或 &lt;strong&gt;LiteLLM Proxy&lt;/strong&gt; 串接多廠 API（Gemini / GPT / Claude / DeepSeek / Qwen）&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;不綁定任何官方客戶端；某家訂閱被封時，改一行設定即可換模型繼續工作（&lt;strong&gt;&amp;lt; 1 分鐘&lt;/strong&gt;）。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;L3：企業雲端託管通道&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;OpenCode / Claude Code（支援 Bedrock/Vertex）/ 自建 Gateway&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;AWS Bedrock&lt;/strong&gt;、&lt;strong&gt;Google Vertex AI&lt;/strong&gt;、&lt;strong&gt;Azure AI Foundry&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;避開消費級帳號風控誤封與 OAuth 限制，享企業級 SLA 與資料不入訓練保障。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;L4：本機／內網開源權重&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;OpenCode / Aider + &lt;strong&gt;Ollama / vLLM / llama.cpp&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;開源編程權重模型（如 Qwen Coder、DeepSeek、Gemma 系列）&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;完全斷網、處理極高機密程式碼，或雲端供應商全面異常時的最後防線。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&#34;3-任務做到一半突然斷線用-tbdmd-秒切續跑&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#3-%e4%bb%bb%e5%8b%99%e5%81%9a%e5%88%b0%e4%b8%80%e5%8d%8a%e7%aa%81%e7%84%b6%e6%96%b7%e7%b7%9a%e7%94%a8-tbdmd-%e7%a7%92%e5%88%87%e7%ba%8c%e8%b7%91&#34;&gt;
+        ##
+    &lt;/a&gt;
+    3. 任務做到一半突然斷線？用 &lt;code&gt;TBD.md&lt;/code&gt; 秒切續跑
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;最崩潰的情境往往不是還沒開始寫，而是&lt;strong&gt;改到一半突然遇到限流、斷線或帳號被鎖，前一個工具裡的對話紀錄全都帶不走&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;解法非常簡單：&lt;strong&gt;養成把「進行中狀態」寫進檔案的習慣，而不是只存在聊天視窗裡。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;可以在專案內維護一個暫存的待辦與交接檔 &lt;strong&gt;&lt;code&gt;TBD.md&lt;/code&gt;&lt;/strong&gt;（不進正式主支，或直接加入 &lt;code&gt;.gitignore&lt;/code&gt;），每次完成一個小階段就請 Agent 更新進度與待決事項：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-markdown&#34; data-lang=&#34;markdown&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#78787e&#34;&gt;&amp;lt;!-- TBD.md --&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;# TBD: 導入付款 Webhook 冪等檢查
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;## 目標
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;避免重複 Webhook 造成訂單重複入帳。
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;## 已完成
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;- [x]&lt;/span&gt; 新增 &lt;span style=&#34;color:#5af78e&#34;&gt;`webhook_events`&lt;/span&gt; 資料表 migration（`migrations/20261221_webhook.sql`）
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;- [x]&lt;/span&gt; 實作 &lt;span style=&#34;color:#5af78e&#34;&gt;`verifySignature`&lt;/span&gt; 與基本單元測試
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;## 待辦 / 未完成
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;- [ ]&lt;/span&gt; 在 &lt;span style=&#34;color:#5af78e&#34;&gt;`handlePaymentWebhook`&lt;/span&gt; 加上 Redis/DB 冪等鎖
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;- [ ]&lt;/span&gt; 補齊並發重送整合測試
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;## 驗證指令
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#5af78e&#34;&gt;`make test-payment`&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;## 注意事項
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;font-weight:bold&#34;&gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;不要改動既有的 &lt;span style=&#34;color:#5af78e&#34;&gt;`legacy_billing.go`&lt;/span&gt;，僅處理 v2 路由。
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;當主力工具突然中斷時，直接切到 &lt;code&gt;agy&lt;/code&gt;、Codex 或 OpenCode，貼上一句標準交接提示詞就能無縫續跑：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;請先閱讀 AGENTS.md 與 TBD.md，並執行 `git status` 與 `git diff` 了解目前改動進度，接著從 TBD.md 尚未完成的第一項繼續實作，完成後執行驗證指令確認全數通過並更新 TBD.md。
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;hr&gt;
+&lt;h2 id=&#34;四如何不受各家-agent--harness-綁定建立通用的-ai-協作開發流程&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e5%a6%82%e4%bd%95%e4%b8%8d%e5%8f%97%e5%90%84%e5%ae%b6-agent--harness-%e7%b6%81%e5%ae%9a%e5%bb%ba%e7%ab%8b%e9%80%9a%e7%94%a8%e7%9a%84-ai-%e5%8d%94%e4%bd%9c%e9%96%8b%e7%99%bc%e6%b5%81%e7%a8%8b&#34;&gt;
+        #
+    &lt;/a&gt;
+    四、如何不受各家 Agent / Harness 綁定，建立通用的 AI 協作開發流程？
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;p&gt;工具每隔三個月就會大洗牌：昨天大家愛用 IDE 外掛，今天流行終端機 CLI Agent，明天可能又是雲端背景 Agent。如果你想讓自己的團隊和個人開發流程「不管換哪套 LLM 或 Harness 都能穩定輸出高品質程式碼」，核心心法只有一句話：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;把 Agent / Harness 當成「可隨時插拔的算力引擎（Stateless Worker）」，把 Git 倉庫與自動化驗證系統當成「永遠屬於你的作業系統（Stateful OS）」。&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;具體可透過以下 &lt;strong&gt;5 大工程支柱&lt;/strong&gt; 落實：&lt;/p&gt;
+&lt;h3 id=&#34;支柱一狀態檔案化state-in-git-not-in-chat&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e6%94%af%e6%9f%b1%e4%b8%80%e7%8b%80%e6%85%8b%e6%aa%94%e6%a1%88%e5%8c%96state-in-git-not-in-chat&#34;&gt;
+        ##
+    &lt;/a&gt;
+    支柱一：狀態檔案化（State in Git, Not in Chat）
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;所有具長期價值的資訊都應該落盤成純文字 Markdown 並受 Git 管理，絕不留在特定 AI 產品的雲端對話紀錄或私有 Memory 裡：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;需求與邊界&lt;/strong&gt;：&lt;code&gt;docs/specs/&amp;lt;feature&amp;gt;.md&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;架構決策紀錄&lt;/strong&gt;：&lt;code&gt;docs/adr/001-xxx.md&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;實作計畫與進度&lt;/strong&gt;：&lt;code&gt;docs/plans/&amp;lt;feature&amp;gt;.md&lt;/code&gt; 或 &lt;code&gt;TBD.md&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;專案規則與紅線&lt;/strong&gt;：&lt;code&gt;AGENTS.md&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;只要上下文全在檔案裡，任何一個新模型進場都能在幾秒內讀懂整個脈絡，真正實現「鐵打的 Repo，流水的模型」。&lt;/p&gt;
+&lt;h3 id=&#34;支柱二把流程邏輯下沉到確定性工具而非依賴特定-agent-魔法&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e6%94%af%e6%9f%b1%e4%ba%8c%e6%8a%8a%e6%b5%81%e7%a8%8b%e9%82%8f%e8%bc%af%e4%b8%8b%e6%b2%89%e5%88%b0%e7%a2%ba%e5%ae%9a%e6%80%a7%e5%b7%a5%e5%85%b7%e8%80%8c%e9%9d%9e%e4%be%9d%e8%b3%b4%e7%89%b9%e5%ae%9a-agent-%e9%ad%94%e6%b3%95&#34;&gt;
+        ##
+    &lt;/a&gt;
+    支柱二：把流程邏輯下沉到「確定性工具」，而非依賴特定 Agent 魔法
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;許多人太依賴某個工具特有的 Hook、自動修復迴圈或專屬外掛，結果換一個工具就全毀。正確做法是&lt;strong&gt;把關鍵流程封裝成標準指令（&lt;code&gt;Makefile&lt;/code&gt; / &lt;code&gt;justfile&lt;/code&gt; / &lt;code&gt;package.json scripts&lt;/code&gt;）與標準 CLI&lt;/strong&gt;：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-makefile&#34; data-lang=&#34;makefile&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#57c7ff&#34;&gt;.PHONY&lt;/span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;:&lt;/span&gt; lint typecheck test check
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#57c7ff&#34;&gt;lint&lt;/span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	golangci-lint run ./...
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#57c7ff&#34;&gt;typecheck&lt;/span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	npm run typecheck
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#57c7ff&#34;&gt;test&lt;/span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	go &lt;span style=&#34;color:#ff5c57&#34;&gt;test&lt;/span&gt; -race ./...
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#78787e&#34;&gt;# 任何 AI Agent 改完程式碼，唯一必須跑過的總驗收關卡
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#78787e&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#57c7ff&#34;&gt;check&lt;/span&gt;&lt;span style=&#34;color:#ff6ac1&#34;&gt;:&lt;/span&gt; lint typecheck test
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;為什麼這招最防鎖定？&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Bash 是全宇宙最通用的 Agent 介面&lt;/strong&gt;：不管是 Claude Code、&lt;code&gt;agy&lt;/code&gt;、Codex、OpenCode 還是本機模型，每一個 Agent 都會跑終端機指令。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;確定性驗證可拉平模型落差&lt;/strong&gt;：當你的專案有嚴格的型別系統（TypeScript / Go / Rust）、完整的單元測試、Linter 與 &lt;code&gt;pre-commit&lt;/code&gt; hook，即使被迫從頂級旗艦模型降級到次一級或開源模型，只要跑完 &lt;code&gt;make check&lt;/code&gt; 看到明確錯誤訊息，模型依然能自我修正到合格水準。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;支柱三建立與工具無關的-5-步協作節奏&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e6%94%af%e6%9f%b1%e4%b8%89%e5%bb%ba%e7%ab%8b%e8%88%87%e5%b7%a5%e5%85%b7%e7%84%a1%e9%97%9c%e7%9a%84-5-%e6%ad%a5%e5%8d%94%e4%bd%9c%e7%af%80%e5%a5%8f&#34;&gt;
+        ##
+    &lt;/a&gt;
+    支柱三：建立與工具無關的 5 步協作節奏
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;不要依賴特定 UI 才有的「Plan Mode 按鈕」或專有工作流，而是把紀律變成自己的標準協作迴圈：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Spec（定規格）&lt;/strong&gt;：先寫出 10 行以內的目標、非目標（Non-goals）與驗收條件。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plan（先規劃再寫碼）&lt;/strong&gt;：要求 Agent 先列出「會動到哪些檔案、修改策略與風險」，人類審核通過才准動手改檔。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Isolate &amp;amp; Small Diff（隔離分支＋小步提交）&lt;/strong&gt;：善用 &lt;code&gt;git branch&lt;/code&gt; 或 &lt;code&gt;git worktree&lt;/code&gt; 讓 Agent 在隔離區工作，每完成一個子步驟就 &lt;code&gt;git diff&lt;/code&gt; 檢視並 commit，避免一次改爆幾十個檔案。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Verify（機器驗證優先）&lt;/strong&gt;：永遠以 &lt;code&gt;make check&lt;/code&gt;、整合測試與實際執行結果為準，不輕信模型的口頭保證。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cross-Model Review（交叉模型審查）&lt;/strong&gt;：把多工具備援從「被動防災」升級成「主動品管」——例如用 A 工具實作功能，再用 B 工具針對 &lt;code&gt;git diff&lt;/code&gt; 進行安全性與邊界條件審查，往往能抓出單一模型盲區。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;支柱四統一-api-路由與成本稽核治理團隊必備&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e6%94%af%e6%9f%b1%e5%9b%9b%e7%b5%b1%e4%b8%80-api-%e8%b7%af%e7%94%b1%e8%88%87%e6%88%90%e6%9c%ac%e7%a8%bd%e6%a0%b8%e6%b2%bb%e7%90%86%e5%9c%98%e9%9a%8a%e5%bf%85%e5%82%99&#34;&gt;
+        ##
+    &lt;/a&gt;
+    支柱四：統一 API 路由與成本／稽核治理（團隊必備）
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;對團隊或公司而言，若讓每個工程師各自綁定個人訂閱帳號，不僅有合規與資料外洩風險，一旦廠商改條款就會集體停擺。建議在團隊層級導入：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;統一模型閘道（Model Gateway）&lt;/strong&gt;：例如自架 &lt;strong&gt;LiteLLM Proxy&lt;/strong&gt; 或使用企業級雲端入口，將所有 Agent 工具指向同一組內部 Endpoint，由後端統一配置主模型、備援模型（Fallback Routing）、速率限制與 Token 成本分攤。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;沙盒與最小權限原則&lt;/strong&gt;：在 DevContainer 或受限環境中運行 CLI Agent，絕不把正式環境金鑰與高權限雲端憑證直接裸露給任何 Agent（無論多信任該廠商）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;支柱五定期做無痛切換演習chaos-drill&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e6%94%af%e6%9f%b1%e4%ba%94%e5%ae%9a%e6%9c%9f%e5%81%9a%e7%84%a1%e7%97%9b%e5%88%87%e6%8f%9b%e6%bc%94%e7%bf%92chaos-drill&#34;&gt;
+        ##
+    &lt;/a&gt;
+    支柱五：定期做「無痛切換演習（Chaos Drill）」
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;備援方案如果從來沒測過，出事那天通常都跑不動。建議每個月至少刻意做一次「切換演習」：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;拿一個真實的日常 Ticket，刻意關掉你最習慣的主力工具，改用備援工具（例如平常寫 Claude Code 的人改用 &lt;code&gt;agy&lt;/code&gt;、Codex 或 OpenCode + 開源模型）完整跑完一次「讀 &lt;code&gt;AGENTS.md&lt;/code&gt; → 規劃 → 實作 → &lt;code&gt;make check&lt;/code&gt; → 發 PR」。&lt;/li&gt;
+&lt;li&gt;只要這趟測試卡在哪裡（例如某個腳本寫死了工具路徑、某條規則沒寫進 &lt;code&gt;AGENTS.md&lt;/code&gt;），立刻把它修成工具無關的設計。久而久之，你就真正擁有了**「任何一家 AI 廠商明天倒閉或封號，都不影響你準時交付」**的底氣。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;結語&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34;&gt;
+        #
+    &lt;/a&gt;
+    結語
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;p&gt;2026 年底的 &lt;code&gt;#DeClaude&lt;/code&gt; 風波，本質上是一堂昂貴但及時的架構課。無論 Anthropic 後續是否因社群壓力調整政策、建立透明的外部研究豁免通道，開發者都應該清醒地認識到一件事：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;閉源模型與商業 Agent 產品可以極大化你的開發效率，但它們永遠應該是「可替換的加速器」，而不是你的「單點故障（Single Point of Failure）」。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;把知識與規則沉澱在 &lt;code&gt;AGENTS.md&lt;/code&gt; 與 &lt;code&gt;SKILL.md&lt;/code&gt;，把狀態留在 Git，把品質交給確定性的測試與自動化工具，並保留至少一條跨廠商與開源權重的備援路線——唯有把開發流程的主導權握在自己手裡，不論下一場 AI 信任危機發生在哪一家巨頭身上，你的開發節奏都能穩如泰山。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;參考資料與查證連結&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e5%8f%83%e8%80%83%e8%b3%87%e6%96%99%e8%88%87%e6%9f%a5%e8%ad%89%e9%80%a3%e7%b5%90&#34;&gt;
+        #
+    &lt;/a&gt;
+    參考資料與查證連結
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;h3 id=&#34;官方公告與政策文件&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e5%ae%98%e6%96%b9%e5%85%ac%e5%91%8a%e8%88%87%e6%94%bf%e7%ad%96%e6%96%87%e4%bb%b6&#34;&gt;
+        ##
+    &lt;/a&gt;
+    官方公告與政策文件
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Anthropic (Sam McCandlish, 2026-12-18) — &lt;a href=&#34;https://www.anthropic.com/news/expanding-safeguards-ai-research&#34;&gt;Expanding our safeguards on AI research&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Anthropic &amp;amp; OpenAI (2026-12) — &lt;a href=&#34;https://www.anthropic.com/news/joint-statement-cryptography&#34;&gt;Joint statement on cryptography&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Claude Changelog (2026-12-08) — &lt;a href=&#34;https://claude.com/changelog/cyber-safeguards-cryptanalysis&#34;&gt;Cyber safeguards: Cryptanalysis&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;OpenAI (2026-12-17 更新) — &lt;a href=&#34;https://openai.com/policies/usage-policies/&#34;&gt;Usage Policies&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Anthropic (2026-10-08 發布 / 11-12 生效) — &lt;a href=&#34;https://www.anthropic.com/news/2026-usage-policy-update&#34;&gt;2026 Usage Policy Update&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Anthropic — &lt;a href=&#34;https://www.anthropic.com/news/statement-department-of-war&#34;&gt;Statement on the Department of War / Department of Defense&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Claude Help Center — &lt;a href=&#34;https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals&#34;&gt;Safeguards warnings and appeals&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;學界公開信社群行動與媒體報導&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e5%ad%b8%e7%95%8c%e5%85%ac%e9%96%8b%e4%bf%a1%e7%a4%be%e7%be%a4%e8%a1%8c%e5%8b%95%e8%88%87%e5%aa%92%e9%ab%94%e5%a0%b1%e5%b0%8e&#34;&gt;
+        ##
+    &lt;/a&gt;
+    學界公開信、社群行動與媒體報導
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ol start=&#34;8&#34;&gt;
+&lt;li&gt;全球密碼學家聯名公開信 (2026-12-11) — &lt;a href=&#34;https://cryptography-letter.ai/&#34;&gt;A Statement from Cryptography Researchers (cryptography-letter.ai)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;開發者退訂抗議追蹤網站 — &lt;a href=&#34;https://dumpclaude.com&#34;&gt;dumpclaude.com&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;MIT + No Claude 授權條款原文 — &lt;a href=&#34;https://github.com/the-shop/mitnc/blob/main/LICENSE&#34;&gt;the-shop/mitnc (&lt;code&gt;MITNC-1.0&lt;/code&gt;)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;響應切換授權之代表專案 — &lt;a href=&#34;https://github.com/alesha-pro/llm.asm/blob/main/README.md&#34;&gt;alesha-pro/llm.asm&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;TechCrunch (2026-12-19) — &lt;a href=&#34;https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/&#34;&gt;Is Anthropic restricting AI research for safety, or to kneecap its competitors?&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Hacker News 討論串 — &lt;a href=&#34;https://news.ycombinator.com/item?id=50960304&#34;&gt;Expanding our safeguards on AI research&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;THE DECODER — &lt;a href=&#34;https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs/&#34;&gt;Anthropic to block Claude users from AI pretraining research while exempting its own labs&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Business Insider (2026-12) — &lt;a href=&#34;https://www.businessinsider.com/anthropic-cryptography-research-ban-open-letter-academics-encryption-cybersecurity-2026-12&#34;&gt;Anthropic cryptography research ban &amp;amp; open letter from academics&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;VentureBeat — &lt;a href=&#34;https://venturebeat.com/technology/anthropic-reinstates-openclaw-and-third-party-agent-usage-on-claude-subscriptions-with-a-catch&#34;&gt;Anthropic reinstates OpenClaw and third-party agent usage on Claude subscriptions — with a catch&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;PCWorld — &lt;a href=&#34;https://www.pcworld.com/article/3257335/venting-at-claude-is-fine-but-extreme-abuse-will-be-banned-nov-12.html&#34;&gt;Venting at Claude is fine, but extreme abuse will be banned Nov. 12&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Claude Code GitHub Issue — &lt;a href=&#34;https://github.com/anthropics/claude-code/issues/63751&#34;&gt;Automated safeguards / account ban discussion (#63751)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;AP News — &lt;a href=&#34;https://apnews.com/article/anthropic-supply-chain-risk-lawsuit-pentagon-95c3c9874989ad6f6f52f1744dbe2245&#34;&gt;Anthropic supply-chain risk lawsuit against the Pentagon&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;跨工具標準與開源協作生態&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e8%b7%a8%e5%b7%a5%e5%85%b7%e6%a8%99%e6%ba%96%e8%88%87%e9%96%8b%e6%ba%90%e5%8d%94%e4%bd%9c%e7%94%9f%e6%85%8b&#34;&gt;
+        ##
+    &lt;/a&gt;
+    跨工具標準與開源協作生態
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ol start=&#34;20&#34;&gt;
+&lt;li&gt;&lt;code&gt;AGENTS.md&lt;/code&gt; 開放標準 — &lt;a href=&#34;https://agents.md/&#34;&gt;agents.md&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Agent Skills (SKILL.md)&lt;/code&gt; 開放標準 — &lt;a href=&#34;https://agentskills.io/home&#34;&gt;agentskills.io&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Model Context Protocol — &lt;a href=&#34;https://modelcontextprotocol.io&#34;&gt;modelcontextprotocol.io&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;OpenCode 開源 Agent Harness（Skills 互通文件）— &lt;a href=&#34;https://opencode.ai/docs/skills/&#34;&gt;opencode.ai/docs/skills&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+</description>
+    </item>
     
     <item>
       <title>2026 年 12 月美國 NSA 與 AI 企業加速後量子密碼（PQC）轉移聲明整理</title>

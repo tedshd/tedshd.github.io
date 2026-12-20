@@ -424,6 +424,63 @@ gtag('config', 'G-1NKP3D2ZGG');
             <article class="post-list h-feed post-card">
     <div class="post-header">
         <header>
+            <h1 class="p-name post-title"><a class="u-url" href="/posts/2016-08-31-gulp-one-problem-i-found-when-i-use-css-minify-with-some-css-library/">gulp - One problem i found when i use CSS minify with some CSS library</a></h1>
+        </header>
+        
+
+    </div>
+
+    
+        <div class="content post-summary p-summary">
+            # gulp - One problem i found when i use CSS minify with some CSS library When i use pure.
+And i use gulp as my front-end build tool.
+I used cssmin as my CSS minify tool.
+By default it can extreme compress CSS file.
+The one problem happen!
+display not match
+Because use CSS minify can remove inherited CSS property.
+So in webkit browser doesn&rsquo;t has display: -webkit-flex; and layout will be an error.
+            ...
+        </div>
+    
+    
+
+    
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2016-08-31">2016-08-31</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/2016-08-31-gulp-one-problem-i-found-when-i-use-css-minify-with-some-css-library/">/posts/2016-08-31-gulp-one-problem-i-found-when-i-use-css-minify-with-some-css-library/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+            <ul class="post-categories">
+                
+                    
+                    <li><a href="/categories/gulp-javascript-css/">Gulp JavaScript CSS</a></li>
+                
+            </ul>
+        
+        
+        
+    </div>
+</div>
+
+</article>
+
+        
+            <article class="post-list h-feed post-card">
+    <div class="post-header">
+        <header>
             <h1 class="p-name post-title"><a class="u-url" href="/posts/2016-08-03-linux-install-gogole-chrome-in-debian-linux/">Linux - install gogole chrome in debian Linux</a></h1>
         </header>
         
@@ -941,61 +998,6 @@ If you build facebook application and you can get this code
                 
                     
                     <li><a href="/categories/ad/">Ad</a></li>
-                
-            </ul>
-        
-        
-        
-    </div>
-</div>
-
-</article>
-
-        
-            <article class="post-list h-feed post-card">
-    <div class="post-header">
-        <header>
-            <h1 class="p-name post-title"><a class="u-url" href="/posts/2016-03-22-667492/">JavaScript - DOM object check array &amp; isArray polyfill</a></h1>
-        </header>
-        
-
-    </div>
-
-    
-        <div class="content post-summary p-summary">
-             # JavaScript - DOM object check array &amp; isArray polyfill One day my colleague find a question.
-ECMA script isArray is not work when object is DOM element
-Array.isArray(document.querySelectorAll(&#39;div&#39;)); // false And polyfill for old browser
-Object.prototype.toString.call(arg) === &#39;[object Array]&#39;; Still fail
-Object.prototype.toString.call(document.getElementsByClassName(&#39;product-img&#39;)); // [object HTMLCollection] Object.prototype.toString.call(document.querySelectorAll(&#39;div&#39;)); // [object NodeList] So i try to make a polyfill
-Array.isArray = function(arg) { var type = Object.prototype.toString.call(arg); if (type === &#39;[object Array]&#39; || type === &#39;[object HTMLCollection]&#39; || type === &#39;[object NodeList]&#39;) { return true; } return false; }; 
-            ...
-        </div>
-    
-    
-
-    
-
-
-
-<div class="post-info noselect">
-    
-        <div class="post-date dt-published">
-            <time datetime="2016-03-22">2016-03-22</time>
-            
-        </div>
-    
-
-    <a class="post-hidden-url u-url" href="/posts/2016-03-22-667492/">/posts/2016-03-22-667492/</a>
-    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
-
-
-    <div class="post-taxonomies">
-        
-            <ul class="post-categories">
-                
-                    
-                    <li><a href="/categories/javascript/">JavaScript</a></li>
                 
             </ul>
         

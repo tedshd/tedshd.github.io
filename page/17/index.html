@@ -424,6 +424,62 @@ gtag('config', 'G-1NKP3D2ZGG');
             <article class="post-list h-feed post-card">
     <div class="post-header">
         <header>
+            <h1 class="p-name post-title"><a class="u-url" href="/posts/2014-08-27-web-develop-flexible-footer/">Web Develop - Flexible Footer</a></h1>
+        </header>
+        
+
+    </div>
+
+    
+        <div class="content post-summary p-summary">
+            # Web Develop - Flexible Footer Sometimes we think footer must fixed in website bottom or put it in last of content.
+I provide a idea may be a good way. Content less browser view height, footer fixed in bottom. When content too much over browser view height, footer be put last of content.
+## Feature flexible only use CSS ## Usage min-height: calc(100% - &lt;footer height&gt;);
+#hd { height: 50px; background: #aaa; /*display: none;*/ } #bd { text-align: center; min-height: calc(100% - 50px); /* important */ background: #ccc; } #content { padding-bottom: 60px; } #footer { position: relative; bottom: 50px; text-align: center; height: 50px; background: #999; } 50px is footer height
+            ...
+        </div>
+    
+    
+
+    
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2014-08-27">2014-08-27</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/2014-08-27-web-develop-flexible-footer/">/posts/2014-08-27-web-develop-flexible-footer/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+            <ul class="post-categories">
+                
+                    
+                    <li><a href="/categories/html/">HTML</a></li>
+                
+                    
+                    <li><a href="/categories/css/">Css</a></li>
+                
+            </ul>
+        
+        
+        
+    </div>
+</div>
+
+</article>
+
+        
+            <article class="post-list h-feed post-card">
+    <div class="post-header">
+        <header>
             <h1 class="p-name post-title"><a class="u-url" href="/posts/2014-08-21-mac-sshfs/">Mac - SSHFS</a></h1>
         </header>
         
@@ -886,58 +942,6 @@ git reflog # show # df4bb25 HEAD@{0}: checkout: moving from master to dev # df4b
                 
                     
                     <li><a href="/categories/git/">Git</a></li>
-                
-            </ul>
-        
-        
-        
-    </div>
-</div>
-
-</article>
-
-        
-            <article class="post-list h-feed post-card">
-    <div class="post-header">
-        <header>
-            <h1 class="p-name post-title"><a class="u-url" href="/posts/2014-07-01-javascript-handle-load-img-fail/">JavaScript - handle load img fail</a></h1>
-        </header>
-        
-
-    </div>
-
-    
-        <div class="content post-summary p-summary">
-             # JavaScript - handle load img fail Sometime load image from server or other place fail(404 not found), we must prepare default image.
-A simple way
-&lt;img src=&#34;avatar.svg&#34; onerror=&#34;this.src=&#39;/static/ico_default_avatar.png&#39;;this.onerror=null;&#34;&gt; 
-            ...
-        </div>
-    
-    
-
-    
-
-
-
-<div class="post-info noselect">
-    
-        <div class="post-date dt-published">
-            <time datetime="2014-07-01">2014-07-01</time>
-            
-        </div>
-    
-
-    <a class="post-hidden-url u-url" href="/posts/2014-07-01-javascript-handle-load-img-fail/">/posts/2014-07-01-javascript-handle-load-img-fail/</a>
-    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
-
-
-    <div class="post-taxonomies">
-        
-            <ul class="post-categories">
-                
-                    
-                    <li><a href="/categories/javascript/">JavaScript</a></li>
                 
             </ul>
         

@@ -424,6 +424,71 @@ gtag('config', 'G-1NKP3D2ZGG');
             <article class="post-list h-feed post-card">
     <div class="post-header">
         <header>
+            <h1 class="p-name post-title"><a class="u-url" href="/posts/gcp_artifact_registry_compute_engine/">Google Cloud 使用 artifact registry 和 compute engine</a></h1>
+        </header>
+        
+
+    </div>
+
+    
+        <div class="content post-summary p-summary">
+            # 前言 基於公司之前的架構設計
+使用 GCP 重現一個簡化版的部署架構
+基本是使用 artifact registry 和 compute engine
+GCP 官方也有 artifact registry + compute engine 的部署設計
+但是因為是 side project, 不想搞得太複雜, 所以沒有採用官方的方式(官方的方式再搭配其他的服務比較建議用在正式專案上面, 會是比較有彈性且可以進行高承載的設計, 不過主要還是看預算和承載量的考量)
+# 架構 side project 是一個單純的 web service
+目前也不考慮高流量的問題
+前後端分離, 主要會有前端的服務和 api 的服務
+## google cloud Compute Engine(1 instance) Cloud SQL(1 sql, 沒有開 HA, 需要注意的是有開 HA, sql 費用會是兩倍計算) Artifact Registry ## code Vue(nuxt SSR) CodeIgniter 4(當作 API server) 因為會有前端和後端的部分, 會有兩個 service
+node PHP 所以最簡單的方式就是兩個分開開發
+            ...
+        </div>
+    
+    
+
+    
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2022-12-01">2022-12-01</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/gcp_artifact_registry_compute_engine/">/posts/gcp_artifact_registry_compute_engine/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+            <ul class="post-categories">
+                
+                    
+                    <li><a href="/categories/gcp/">Gcp</a></li>
+                
+                    
+                    <li><a href="/categories/artifact-registry/">Artifact Registry</a></li>
+                
+                    
+                    <li><a href="/categories/compute-engine/">Compute Engine</a></li>
+                
+            </ul>
+        
+        
+        
+    </div>
+</div>
+
+</article>
+
+        
+            <article class="post-list h-feed post-card">
+    <div class="post-header">
+        <header>
             <h1 class="p-name post-title"><a class="u-url" href="/posts/node_pm2_usage/">Node PM2 使用紀錄</a></h1>
         </header>
         
@@ -979,71 +1044,6 @@ docker buildx build --platform=linux/amd64,linux/arm64 .
                 
                     
                     <li><a href="/categories/docker/">Docker</a></li>
-                
-            </ul>
-        
-        
-        
-    </div>
-</div>
-
-</article>
-
-        
-            <article class="post-list h-feed post-card">
-    <div class="post-header">
-        <header>
-            <h1 class="p-name post-title"><a class="u-url" href="/posts/safari_100vh_show_scroll/">Safari 設定 100vh 還是出現卷軸(scroll bar)</a></h1>
-        </header>
-        
-
-    </div>
-
-    
-        <div class="content post-summary p-summary">
-            # 前言 最近注意到 Safari 設定 100vh
-在未滿內容的情況還是出現滑動的卷軸
-這導致了體驗不佳
-研究了一下發現是因為在 Safari 上有 url bar 的關係(iOS 15 以下還有 function bar)
-100vh 的大小其實是這些 bar 隱藏時的大小(iOS Safari 滑動時這些 bar 會隱藏起來)
-這邊試了幾種方式
-# 改成 100% 可以改成用 100% 來取代 100vh
-不過這得依情況來使用
-# 使用 -webkit-fill-available -webkit-fill-available 目前只有 iOS 支援
-所以可以用 useragent 來處理樣式來對應使用這個 CSS 屬性
-範例
-# 結論 我自己測試了一下會偏好使用 100%
-個人會希望能夠簡單處理方式就用簡單的方式處理
-            ...
-        </div>
-    
-    
-
-    
-
-
-
-<div class="post-info noselect">
-    
-        <div class="post-date dt-published">
-            <time datetime="2022-06-20">2022-06-20</time>
-            
-        </div>
-    
-
-    <a class="post-hidden-url u-url" href="/posts/safari_100vh_show_scroll/">/posts/safari_100vh_show_scroll/</a>
-    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
-
-
-    <div class="post-taxonomies">
-        
-            <ul class="post-categories">
-                
-                    
-                    <li><a href="/categories/ios/">Ios</a></li>
-                
-                    
-                    <li><a href="/categories/safari/">Safari</a></li>
                 
             </ul>
         

@@ -424,6 +424,71 @@ gtag('config', 'G-1NKP3D2ZGG');
             <article class="post-list h-feed post-card">
     <div class="post-header">
         <header>
+            <h1 class="p-name post-title"><a class="u-url" href="/posts/safari_100vh_show_scroll/">Safari 設定 100vh 還是出現卷軸(scroll bar)</a></h1>
+        </header>
+        
+
+    </div>
+
+    
+        <div class="content post-summary p-summary">
+            # 前言 最近注意到 Safari 設定 100vh
+在未滿內容的情況還是出現滑動的卷軸
+這導致了體驗不佳
+研究了一下發現是因為在 Safari 上有 url bar 的關係(iOS 15 以下還有 function bar)
+100vh 的大小其實是這些 bar 隱藏時的大小(iOS Safari 滑動時這些 bar 會隱藏起來)
+這邊試了幾種方式
+# 改成 100% 可以改成用 100% 來取代 100vh
+不過這得依情況來使用
+# 使用 -webkit-fill-available -webkit-fill-available 目前只有 iOS 支援
+所以可以用 useragent 來處理樣式來對應使用這個 CSS 屬性
+範例
+# 結論 我自己測試了一下會偏好使用 100%
+個人會希望能夠簡單處理方式就用簡單的方式處理
+            ...
+        </div>
+    
+    
+
+    
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2022-06-20">2022-06-20</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/safari_100vh_show_scroll/">/posts/safari_100vh_show_scroll/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+            <ul class="post-categories">
+                
+                    
+                    <li><a href="/categories/ios/">Ios</a></li>
+                
+                    
+                    <li><a href="/categories/safari/">Safari</a></li>
+                
+            </ul>
+        
+        
+        
+    </div>
+</div>
+
+</article>
+
+        
+            <article class="post-list h-feed post-card">
+    <div class="post-header">
+        <header>
             <h1 class="p-name post-title"><a class="u-url" href="/posts/mysql_in_docker/">Mac M1 run MySQL in local docker</a></h1>
         </header>
         
@@ -997,71 +1062,6 @@ Refer - Module ngx_http_referer_module
                 
                     
                     <li><a href="/categories/cors/">Cors</a></li>
-                
-            </ul>
-        
-        
-        
-    </div>
-</div>
-
-</article>
-
-        
-            <article class="post-list h-feed post-card">
-    <div class="post-header">
-        <header>
-            <h1 class="p-name post-title"><a class="u-url" href="/posts/ga4_research_list/">GA4 資料整理</a></h1>
-        </header>
-        
-
-    </div>
-
-    
-        <div class="content post-summary p-summary">
-            因為在 2020 年下半年 Google 更新的 GA4 的版本出來
-基本上就是全新版本的 GA 了
-和舊的 GA 使用方式與數據都不相容
-主要是因為因應現在 App 記錄和觀察數據的方式和以前單純在 Web 上面不一樣
-所以 Google 開發了新的 GA4 來對應這種情況
-應該也是會漸漸的都要使用新的 GA4 了
-舊的目前還可以繼續用, 開新的 GA 也可以使用通用型來切成開舊版的 GA
-但是建議是在使用中的先繼續使用(有餘力再轉換)
-新的話就開新的 GA4
-這邊主要是記錄新版的使用
-但大多也都是會參照其他網站的說明為主(因為很多網站介紹的很詳細)
-Refer - 【最全 GA 攻略】2021 最新版 GA4 教學，從新舊比較到自訂報表都 OK！
-這網站介紹的蠻詳細的
-            ...
-        </div>
-    
-    
-
-    
-
-
-
-<div class="post-info noselect">
-    
-        <div class="post-date dt-published">
-            <time datetime="2021-03-30">2021-03-30</time>
-            
-        </div>
-    
-
-    <a class="post-hidden-url u-url" href="/posts/ga4_research_list/">/posts/ga4_research_list/</a>
-    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
-
-
-    <div class="post-taxonomies">
-        
-            <ul class="post-categories">
-                
-                    
-                    <li><a href="/categories/ga4/">GA4</a></li>
-                
-                    
-                    <li><a href="/categories/google-analytics/">Google Analytics</a></li>
                 
             </ul>
         

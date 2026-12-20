@@ -424,6 +424,64 @@ gtag('config', 'G-1NKP3D2ZGG');
             <article class="post-list h-feed post-card">
     <div class="post-header">
         <header>
+            <h1 class="p-name post-title"><a class="u-url" href="/posts/claude_outage_dev_workflow/">Anthropic 出現信任危機? Claude 無法使用時開發者的開發流程如何不受影響?</a></h1>
+        </header>
+        
+
+    </div>
+
+    
+        <div class="content post-summary p-summary">
+            ## Anthropic 出現信任危機? Claude 無法使用時開發者的開發流程如何不受影響? 整理日期：2026 年 12 月 21 日 關鍵詞：#DeClaude、MITNC-1.0、Claude Code、Antigravity (agy)、Codex、AGENTS.md、SKILL.md、MCP、Harness-Agnostic Workflow
+# 前言 直到 2026 年 12 月中旬，過去一年在開發者社群中口碑極高、幾乎成為 AI 輔助程式開發代名詞的 Claude（Anthropic），在短短 48 小時內爆發罕見的大規模抵制潮。
+X（原 Twitter）、Hacker News 與 Reddit 上迅速被 #DeClaude 洗版；由圖靈獎得主 Yann LeCun（楊立昆） 轉發呼應的「Time to declaude」引爆輿論；抗議退訂追蹤站 dumpclaude.com 連夜上線；甚至開源社群罕見動用「授權條款級反擊」，推出專把 Anthropic 排除在外的 MITNC-1.0（MIT + No Claude），連擁有約九千顆星的熱門專案 llm.asm（純 x86-64 NASM 組語與手寫 SASS 裸機跑 LLM）也在第一時間宣布切換。
+對第一線工程師而言，這場風波不只是吃瓜看戲的科技八卦，更是一記非常現實的警鐘：當你的日常開發高度綁定在單一 LLM 廠商（不論是 Claude Code、Google Antigravity agy 還是 OpenAI Codex）時，一旦發生政策突變、帳號誤封、額度封鎖或服務中斷，你的產能會不會當場停擺？
+本文將拆解四個核心問題：
+為什麼開發者開始抵制 Claude？ 2026 年一整年累積下來的導火索有哪些？ 當無法使用 Claude Code、agy（Antigravity）或 Codex 時，開發者如何無痛切換？ 如何不被任何 LLM 產品的 Agent 或 Harness 綁架，建立一套通用的 AI 協作開發流程？ # 一、為什麼開發者開始抵制 Claude？ 表面上看似只是某條安全政策惹毛大家，但若把 2026 年的脈絡攤開，開發者真正反感的從來不是「AI 安全」本身，而是以下三個結構性信任裂痕同時引爆：
+            ...
+        </div>
+    
+    
+
+    
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2026-12-21">2026-12-21</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/claude_outage_dev_workflow/">/posts/claude_outage_dev_workflow/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+            <ul class="post-categories">
+                
+                    
+                    <li><a href="/categories/claude-code/">Claude Code</a></li>
+                
+                    
+                    <li><a href="/categories/ai/">Ai</a></li>
+                
+            </ul>
+        
+        
+        
+    </div>
+</div>
+
+</article>
+
+        
+            <article class="post-list h-feed post-card">
+    <div class="post-header">
+        <header>
             <h1 class="p-name post-title"><a class="u-url" href="/posts/pqc_transition_2026/">2026 年 12 月美國 NSA 與 AI 企業加速後量子密碼（PQC）轉移聲明整理</a></h1>
         </header>
         
@@ -953,72 +1011,6 @@ curl -L https://packagecloud.io/golang-migrate/migrate/gpgkey | sudo apt-key add
                 
                     
                     <li><a href="/categories/migrate/">Migrate</a></li>
-                
-            </ul>
-        
-        
-        
-    </div>
-</div>
-
-</article>
-
-        
-            <article class="post-list h-feed post-card">
-    <div class="post-header">
-        <header>
-            <h1 class="p-name post-title"><a class="u-url" href="/posts/firebase_dynamic_links_migrate/">Firebase dynamic links 遷移轉換</a></h1>
-        </header>
-        
-
-    </div>
-
-    
-        <div class="content post-summary p-summary">
-            # Intro 服務終有停止的一天
-firebase 動態連結將於 2025 年 8 月 25 日關閉。
-所以要提前做遷移轉換或是找其他替代方案
-# Firebase 建議 可以參考 Firebase 文件的建議自己搞
-從動態鏈接遷移到應用程式連結和應用程式鏈接通用連結
-自己搞的好處是能搞成符合自己需求的東西
-但是最大的麻煩點是要記錄的話就得自己搞數據
-很多時候都會需要紀錄點擊轉換
-這就得自己搞了
-# 第三方服務 其實除了自己搞以外
-還有很多第三方服務有在做這個東西
-目前有找到的有
-## Branch io https://www.branch.io/what-is-deep-linking/ branch io 還有個教學文
-How to migrate from Firebase Dynamic Links
-## Appsflyer https://www.appsflyer.com/products/customer-experience-deep-linking/ ## kochava https://www.kochava.com/product/deep-linking/links/?int-link=menu-links 上面列出來的是比較常見的幾個
-應該還有其他服務沒有列出來
-這個就評估下要用哪個服務
-            ...
-        </div>
-    
-    
-
-    
-
-
-
-<div class="post-info noselect">
-    
-        <div class="post-date dt-published">
-            <time datetime="2024-04-11">2024-04-11</time>
-            
-        </div>
-    
-
-    <a class="post-hidden-url u-url" href="/posts/firebase_dynamic_links_migrate/">/posts/firebase_dynamic_links_migrate/</a>
-    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
-
-
-    <div class="post-taxonomies">
-        
-            <ul class="post-categories">
-                
-                    
-                    <li><a href="/categories/firebase/">Firebase</a></li>
                 
             </ul>
         

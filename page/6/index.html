@@ -424,6 +424,70 @@ gtag('config', 'G-1NKP3D2ZGG');
             <article class="post-list h-feed post-card">
     <div class="post-header">
         <header>
+            <h1 class="p-name post-title"><a class="u-url" href="/posts/load_large_table_improve_performance/">如何在網頁載入比較大量的資料時增加效能?</a></h1>
+        </header>
+        
+
+    </div>
+
+    
+        <div class="content post-summary p-summary">
+            # 前言 在後台系統會常遇到的問題就是要呈現大量的資料(表單)
+通常在這情況下會有兩種方式呈現資料
+分頁
+無限滾動
+但是這都要在 model 額外做不少工
+例如: 處理分頁, 處理排序, 處理搜尋
+這些都是要再花時間處理的
+這邊將會介紹一下如何在不太改動 model 的情況下提升前端效能
+當然在真的是非常的大量的資料時還是真的要在 model 提供參數去 query DB
+# 現況 因為新的需求需要添加到不少的資料
+但是因為時程短加上再添加的資料量也不會大的誇張(約共 2000 左右的量
+所以還是一次全部載入
+# 問題點 首先會先遇到的問題就是
+一次載入 2000 多筆資料頁面就開始變很慢(因為還有圖片)
+打開 chrome developtool 就會發現 DOMContentLoaded 要到 13s 左右
+慢到爆炸
+這 13s 還不包含之後要執行的 JavaScript 與畫面渲染
+因為還有圖片
+所以 2000 多個圖片載完後
+整個頁面花了 1 分鐘多&hellip;
+# 解決方案 ## 先把圖片改成 lazyload 從瀏覽器一次載入 2000 多筆資料瞬間變成只載入頁面會呈現的圖片
+但是 DOMContentLoaded 還是要 12s 左右啊~~
+            ...
+        </div>
+    
+    
+
+    
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2020-05-21">2020-05-21</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/load_large_table_improve_performance/">/posts/load_large_table_improve_performance/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+        
+        
+    </div>
+</div>
+
+</article>
+
+        
+            <article class="post-list h-feed post-card">
+    <div class="post-header">
+        <header>
             <h1 class="p-name post-title"><a class="u-url" href="/posts/php_load_font_to_image/">php - 載入文字轉成圖片</a></h1>
         </header>
         
@@ -917,61 +981,6 @@ $protocol = (isset($_SERVER[&#39;HTTPS&#39;]) &amp;&amp; ($_SERVER[&#39;HTTPS&#3
                 
                     
                     <li><a href="/categories/php/">PHP</a></li>
-                
-            </ul>
-        
-        
-        
-    </div>
-</div>
-
-</article>
-
-        
-            <article class="post-list h-feed post-card">
-    <div class="post-header">
-        <header>
-            <h1 class="p-name post-title"><a class="u-url" href="/posts/2019-11-21-google-enhance-disonion-in-google-search-results/">Research - 加強在 Web 服務在搜尋引擎與部分社群的呈現</a></h1>
-        </header>
-        
-
-    </div>
-
-    
-        <div class="content post-summary p-summary">
-            # Research - 加強在 Web 服務在搜尋引擎與部分社群的呈現 這是一份紀錄著如何加強 SEO? 的筆記
-參考來源大部分會是 Google 文件或者是 blog 發佈的消息與部分試驗出來的結果
-僅供參考
-## 從 0 到 1 ### 建立 [Gogole search console](google search console) ### 瞭解 Sitemap ### social metag og schema.org &amp; json-ld The Open Graph protocol facebook og Sharing Debugger twitter card card validator Pinterest Rich Pins Rich Pins Validator ### 結構化資料格式 結構化資料測試工具
-### Google rich content 探索 Search Gallery
-### favicon web - favicon 使用筆記
-            ...
-        </div>
-    
-    
-
-    
-
-
-
-<div class="post-info noselect">
-    
-        <div class="post-date dt-published">
-            <time datetime="2019-11-21">2019-11-21</time>
-            
-        </div>
-    
-
-    <a class="post-hidden-url u-url" href="/posts/2019-11-21-google-enhance-disonion-in-google-search-results/">/posts/2019-11-21-google-enhance-disonion-in-google-search-results/</a>
-    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
-
-
-    <div class="post-taxonomies">
-        
-            <ul class="post-categories">
-                
-                    
-                    <li><a href="/categories/google/">Google</a></li>
                 
             </ul>
         

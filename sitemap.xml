@@ -2,29 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-        <loc>https://blog.tedshd.io/posts/pqc_transition_2026/</loc>
-        <lastmod>2026-12-04T22:16:22+08:00</lastmod>
+        <loc>https://blog.tedshd.io/categories/ai/</loc>
+        <lastmod>2026-12-21T06:09:59+08:00</lastmod>
+      </url><url>
+        <loc>https://blog.tedshd.io/posts/claude_outage_dev_workflow/</loc>
+        <lastmod>2026-12-21T06:09:59+08:00</lastmod>
       </url><url>
         <loc>https://blog.tedshd.io/categories/</loc>
+        <lastmod>2026-12-21T06:09:59+08:00</lastmod>
+      </url><url>
+        <loc>https://blog.tedshd.io/categories/claude-code/</loc>
+        <lastmod>2026-12-21T06:09:59+08:00</lastmod>
+      </url><url>
+        <loc>https://blog.tedshd.io/posts/</loc>
+        <lastmod>2026-12-21T06:09:59+08:00</lastmod>
+      </url><url>
+        <loc>https://blog.tedshd.io/</loc>
+        <lastmod>2026-12-21T06:09:59+08:00</lastmod>
+      </url><url>
+        <loc>https://blog.tedshd.io/posts/pqc_transition_2026/</loc>
         <lastmod>2026-12-04T22:16:22+08:00</lastmod>
       </url><url>
         <loc>https://blog.tedshd.io/categories/computer-science/</loc>
         <lastmod>2026-12-04T22:16:22+08:00</lastmod>
       </url><url>
-        <loc>https://blog.tedshd.io/posts/</loc>
-        <lastmod>2026-12-04T22:16:22+08:00</lastmod>
-      </url><url>
         <loc>https://blog.tedshd.io/categories/security/</loc>
         <lastmod>2026-12-04T22:16:22+08:00</lastmod>
-      </url><url>
-        <loc>https://blog.tedshd.io/</loc>
-        <lastmod>2026-12-04T22:16:22+08:00</lastmod>
-      </url><url>
-        <loc>https://blog.tedshd.io/categories/ai/</loc>
-        <lastmod>2026-09-20T19:56:16+08:00</lastmod>
-      </url><url>
-        <loc>https://blog.tedshd.io/categories/claude-code/</loc>
-        <lastmod>2026-09-20T19:56:16+08:00</lastmod>
       </url><url>
         <loc>https://blog.tedshd.io/posts/claude_code_send_mail/</loc>
         <lastmod>2026-09-20T19:56:16+08:00</lastmod>

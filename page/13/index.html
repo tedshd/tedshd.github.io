@@ -424,6 +424,61 @@ gtag('config', 'G-1NKP3D2ZGG');
             <article class="post-list h-feed post-card">
     <div class="post-header">
         <header>
+            <h1 class="p-name post-title"><a class="u-url" href="/posts/2016-03-22-667492/">JavaScript - DOM object check array &amp; isArray polyfill</a></h1>
+        </header>
+        
+
+    </div>
+
+    
+        <div class="content post-summary p-summary">
+             # JavaScript - DOM object check array &amp; isArray polyfill One day my colleague find a question.
+ECMA script isArray is not work when object is DOM element
+Array.isArray(document.querySelectorAll(&#39;div&#39;)); // false And polyfill for old browser
+Object.prototype.toString.call(arg) === &#39;[object Array]&#39;; Still fail
+Object.prototype.toString.call(document.getElementsByClassName(&#39;product-img&#39;)); // [object HTMLCollection] Object.prototype.toString.call(document.querySelectorAll(&#39;div&#39;)); // [object NodeList] So i try to make a polyfill
+Array.isArray = function(arg) { var type = Object.prototype.toString.call(arg); if (type === &#39;[object Array]&#39; || type === &#39;[object HTMLCollection]&#39; || type === &#39;[object NodeList]&#39;) { return true; } return false; }; 
+            ...
+        </div>
+    
+    
+
+    
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2016-03-22">2016-03-22</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/2016-03-22-667492/">/posts/2016-03-22-667492/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+            <ul class="post-categories">
+                
+                    
+                    <li><a href="/categories/javascript/">JavaScript</a></li>
+                
+            </ul>
+        
+        
+        
+    </div>
+</div>
+
+</article>
+
+        
+            <article class="post-list h-feed post-card">
+    <div class="post-header">
+        <header>
             <h1 class="p-name post-title"><a class="u-url" href="/posts/2016-03-08-vim-javascript-auto-complete/">Vim - JavaScript auto complete</a></h1>
         </header>
         
@@ -934,57 +989,6 @@ Ctrl + k: 清除一行字游標之後的所有文字
                 
                     
                     <li><a href="/categories/mac/">Mac</a></li>
-                
-            </ul>
-        
-        
-        
-    </div>
-</div>
-
-</article>
-
-        
-            <article class="post-list h-feed post-card">
-    <div class="post-header">
-        <header>
-            <h1 class="p-name post-title"><a class="u-url" href="/posts/2015-09-30-nginx-study-log/">nginx - study log</a></h1>
-        </header>
-        
-
-    </div>
-
-    
-        <div class="content post-summary p-summary">
-            # nginx - Study Log 半調子的紀錄&hellip;
-## Command Line sudo service nginx start sudo service nginx restart sudo service nginx stop # 測試 nginx 設定 sudo nginx -t ## config # document root root /usr/share/nginx/html; # set page show index index.html index.htm index.php; # 把 lib 目錄打開 location /lib { autoindex on; } refer - Can I hide all server / os info?
-            ...
-        </div>
-    
-    
-
-    
-
-
-
-<div class="post-info noselect">
-    
-        <div class="post-date dt-published">
-            <time datetime="2015-09-30">2015-09-30</time>
-            
-        </div>
-    
-
-    <a class="post-hidden-url u-url" href="/posts/2015-09-30-nginx-study-log/">/posts/2015-09-30-nginx-study-log/</a>
-    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
-
-
-    <div class="post-taxonomies">
-        
-            <ul class="post-categories">
-                
-                    
-                    <li><a href="/categories/nginx/">Nginx</a></li>
                 
             </ul>
         
