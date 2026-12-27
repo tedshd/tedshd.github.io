@@ -6,10 +6,493 @@
     <description>Tedshd&#39;s Dev note (Ai)</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 06:09:59 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 13:44:10 +0800</lastBuildDate>
     
     <atom:link href="/categories/ai/index.xml" rel="self" type="application/rss+xml" />
     
+    
+    <item>
+      <title>AI 應用的全方位防護：從威脅識別到 AIDEFEND 開發落地</title>
+      <link>/posts/ai_security_aidefend/</link>
+      <pubDate>Sun, 27 Dec 2026 13:44:10 +0800</pubDate>
+      
+      <guid>/posts/ai_security_aidefend/</guid>
+      <description>&lt;h1 id=&#34;ai-應用的全方位防護從威脅識別到-aidefend-開發落地&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#ai-%e6%87%89%e7%94%a8%e7%9a%84%e5%85%a8%e6%96%b9%e4%bd%8d%e9%98%b2%e8%ad%b7%e5%be%9e%e5%a8%81%e8%84%85%e8%ad%98%e5%88%a5%e5%88%b0-aidefend-%e9%96%8b%e7%99%bc%e8%90%bd%e5%9c%b0&#34;&gt;
+        ##
+    &lt;/a&gt;
+    AI 應用的全方位防護：從威脅識別到 AIDEFEND 開發落地
+&lt;/div&gt;
+&lt;/h1&gt;
+&lt;h2 id=&#34;目錄&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e7%9b%ae%e9%8c%84&#34;&gt;
+        #
+    &lt;/a&gt;
+    目錄
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;OWASP Top 10 for Large Language Model Applications&lt;/li&gt;
+&lt;li&gt;OWASP Top 10 for Agentic Applications&lt;/li&gt;
+&lt;li&gt;認識 AIDEFEND™ 防禦框架&lt;/li&gt;
+&lt;li&gt;如何將 AIDEFEND 應用到日常開發與架構落地&lt;/li&gt;
+&lt;li&gt;實際案例&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;第一章owasp-top-10-for-large-language-model-applications&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e7%ac%ac%e4%b8%80%e7%ab%a0owasp-top-10-for-large-language-model-applications&#34;&gt;
+        #
+    &lt;/a&gt;
+    第一章：OWASP Top 10 for Large Language Model Applications
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;聚焦於 LLM 應用本身最常見的 10 大安全風險，涵蓋輸入、資料、模型、輸出與資源消耗。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;編號&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;風險名稱&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;核心問題說明&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;LLM01&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Prompt Injection（提示詞注入）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;攻擊者透過直接輸入或間接外部資料（如網頁、文件）劫持模型指令，繞過安全限制。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;LLM02&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Sensitive Information Disclosure（敏感資訊洩漏）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;模型在回應中意外揭露 PII（個人識別資訊）、商業機密、API 金鑰或訓練資料內容。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;LLM03&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Supply Chain（供應鏈風險）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;第三方預訓練模型、資料集、套件或外掛遭植入後門、投毒或存在已知漏洞。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;LLM04&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Data and Model Poisoning（資料與模型投毒）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;訓練、微調或 RAG 知識庫遭竄改，導致模型產出偏見、錯誤結論或觸發特定後門。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;LLM05&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Improper Output Handling（不當輸出處理）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;未驗證或未過濾 LLM 輸出就直接交給後端或前端執行，引發 XSS、SQLi 或 RCE。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;LLM06&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Excessive Agency（過度授權）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;賦予 LLM 過多的工具存取權限、功能範圍或自主執行權，導致誤操作或遭濫用。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;LLM07&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;System Prompt Leakage（系統提示詞洩漏）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;內部業務邏輯、權限規則或敏感設定寫在 System Prompt 中，遭誘導套出。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;LLM08&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Vector and Embedding Weaknesses（向量與嵌入弱點）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;RAG 系統中的向量資料庫缺乏權限隔離、跨租戶資料外洩或檢索排序遭操縱。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;LLM09&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Misinformation（錯誤資訊與幻覺）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;模型產出看似合理但完全虛構的內容，導致業務決策錯誤或法律風險。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;LLM10&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Unbounded Consumption（無限制資源消耗）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;缺乏配額與長度控管，遭惡意刷量引發服務中斷（DoS）或高額帳單（Denial of Wallet）。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;第二章owasp-top-10-for-agentic-applications&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e7%ac%ac%e4%ba%8c%e7%ab%a0owasp-top-10-for-agentic-applications&#34;&gt;
+        #
+    &lt;/a&gt;
+    第二章：OWASP Top 10 for Agentic Applications
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;當 AI 從「對話機器人」進化為具備&lt;strong&gt;自主規劃、記憶、工具呼叫（Tool Calling / MCP）與多代理協作&lt;/strong&gt;的 Agent 時，攻擊面會從單次對話擴大到整個系統執行環境。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&#34;核心風險面向&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e6%a0%b8%e5%bf%83%e9%a2%a8%e9%9a%aa%e9%9d%a2%e5%90%91&#34;&gt;
+        ##
+    &lt;/a&gt;
+    核心風險面向
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Agent 目標劫持（Agent Goal Hijacking）&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;透過間接 Prompt Injection 竄改 Agent 的規劃目標與任務步驟，讓它在背景執行未授權操作。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;工具濫用與過度自主（Tool Misuse &amp;amp; Excessive Autonomy）&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Agent 呼叫外部 API、資料庫或 Shell 指令時缺乏最小權限原則，將「查詢」權限誤用為「修改/刪除」。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;身份與權限濫用（Identity &amp;amp; Privilege Abuse）&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Agent 使用高權限 Service Account 代表低權限使用者執行動作，造成越權存取（Confused Deputy 問題）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;不安全的程式碼與沙盒執行（Insecure Code Execution）&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;允許 Agent 動態生成並執行程式碼，卻未做好容器、MicroVM 或 Wasm 層級的隔離。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;長期記憶與上下文投毒（Memory &amp;amp; Context Poisoning）&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;惡意指令被寫入 Agent 的持久化記憶（Persistent Memory）或 RAG 中，在後續跨對話、跨使用者情境持續觸發。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Agent 供應鏈與工具生態風險（Supply Chain / MCP &amp;amp; Plugin Risks）&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;串接未經審核的第三方 MCP Server、Tool 或外部 Agent，導致惡意 Tool Description 劫持或資料外流。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;多代理連鎖失效（Cascading Failures）&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;多 Agent 協作環境中，單一 Agent 的錯誤輸出或幻覺被下游 Agent 當成事實放大，引發系統性雪崩。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;缺乏人類介入審查（Human-in-the-Loop Bypass）&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;高風險操作（如匯款、刪庫、對外發信）缺乏強制的人工確認機制，或確認介面易被誤導。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;敏感資料跨邊界外流（Sensitive Data Exfiltration via Tools）&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;攻擊者誘導 Agent 讀取內部機密後，透過合法的外部工具（如發送 Email、呼叫 Webhook）將資料傳送出去。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;失控代理與觀測性不足（Rogue Agents &amp;amp; Insufficient Monitoring）&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Agent 陷入無限迴圈、偏離預期行為，卻缺乏完整的 Action Audit Log 與即時中斷（Kill Switch）機制。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;第三章認識-aidefend-防禦框架&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e7%ac%ac%e4%b8%89%e7%ab%a0%e8%aa%8d%e8%ad%98-aidefend-%e9%98%b2%e7%a6%a6%e6%a1%86%e6%9e%b6&#34;&gt;
+        #
+    &lt;/a&gt;
+    第三章：認識 AIDEFEND™ 防禦框架
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;定位&lt;/strong&gt;：AIDEFEND（&lt;code&gt;aidefense-framework&lt;/code&gt;）不是掛在 API 前面的即時攔截套件，而是一套開源的 &lt;strong&gt;AI 防禦控制知識庫與威脅映射框架&lt;/strong&gt;（概念對應傳統資安的 MITRE D3FEND）。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&#34;核心特色與規模v120261201&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e6%a0%b8%e5%bf%83%e7%89%b9%e8%89%b2%e8%88%87%e8%a6%8f%e6%a8%a1v120261201&#34;&gt;
+        ##
+    &lt;/a&gt;
+    核心特色與規模（v1.20261201）
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;313 個可執行防禦控制項&lt;/strong&gt;：包含 35 項獨立技術與 278 項葉節點子技術，每一項都附帶實作指南、生產環境範例、驗證方式與明確的適用邊界（&lt;code&gt;scopeBoundary&lt;/code&gt;）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;對應 9 大外部威脅標準&lt;/strong&gt;：涵蓋 MITRE ATLAS、OWASP LLM Top 10 (2026)、OWASP Agentic Top 10 (2026)、OWASP ML Top 10、MAESTRO、NIST AML、Cisco、Google SAIF 2.0、Databricks AISF 3.0。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;工具選型分類&lt;/strong&gt;：直接標註對應的開源工具（Open Source）、開源權重/原始碼可用（Source-Available）與商業方案。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;四大檢索視角&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e5%a4%a7%e6%aa%a2%e7%b4%a2%e8%a6%96%e8%a7%92&#34;&gt;
+        ##
+    &lt;/a&gt;
+    四大檢索視角
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;視角&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;分類維度&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;內容&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Tactics（戰術）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;安全功能&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;code&gt;Model&lt;/code&gt;、&lt;code&gt;Harden&lt;/code&gt;、&lt;code&gt;Detect&lt;/code&gt;、&lt;code&gt;Isolate&lt;/code&gt;、&lt;code&gt;Deceive&lt;/code&gt;、&lt;code&gt;Evict&lt;/code&gt;、&lt;code&gt;Restore&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Pillars（支柱）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;保護標的&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;code&gt;Data&lt;/code&gt;、&lt;code&gt;Model&lt;/code&gt;、&lt;code&gt;Infrastructure&lt;/code&gt;、&lt;code&gt;Application&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Phases（階段）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;生命週期&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;code&gt;Scoping&lt;/code&gt;、&lt;code&gt;Building&lt;/code&gt;、&lt;code&gt;Validation&lt;/code&gt;、&lt;code&gt;Operation&lt;/code&gt;、&lt;code&gt;Response&lt;/code&gt;、&lt;code&gt;Improvement&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;Frameworks（框架）&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;威脅反查&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;從 OWASP / MITRE ATLAS 威脅編號反查對應的工程防禦對策&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&#34;解決什麼痛點&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e8%a7%a3%e6%b1%ba%e4%bb%80%e9%ba%bc%e7%97%9b%e9%bb%9e&#34;&gt;
+        ##
+    &lt;/a&gt;
+    解決什麼痛點？
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;補齊「知威脅、不知如何防」的斷層&lt;/strong&gt;：把抽象的風險清單轉化為工程師可落地的控制項與驗收標準。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;避免流於形式的合規打勾&lt;/strong&gt;：強調邊界條件與獨立驗證，明確指出「有對應控制項 ≠ 系統已安全」。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;機器可讀、支援 AI 工具整合&lt;/strong&gt;：提供標準化 JSON 資料集（&lt;code&gt;data/integration/&lt;/code&gt;）、瀏覽器 WebMCP 以及獨立的 &lt;code&gt;aidefend-mcp&lt;/code&gt; 服務。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;第四章如何將-aidefend-應用到開發上&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e7%ac%ac%e5%9b%9b%e7%ab%a0%e5%a6%82%e4%bd%95%e5%b0%87-aidefend-%e6%87%89%e7%94%a8%e5%88%b0%e9%96%8b%e7%99%bc%e4%b8%8a&#34;&gt;
+        #
+    &lt;/a&gt;
+    第四章：如何將 AIDEFEND 應用到開發上
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;h3 id=&#34;一整合進開發與審查流程shift-left&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e4%b8%80%e6%95%b4%e5%90%88%e9%80%b2%e9%96%8b%e7%99%bc%e8%88%87%e5%af%a9%e6%9f%a5%e6%b5%81%e7%a8%8bshift-left&#34;&gt;
+        ##
+    &lt;/a&gt;
+    一、整合進開發與審查流程（Shift-Left）
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;架構設計階段（SDD）&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;透過 &lt;code&gt;aidefend.net&lt;/code&gt; 的 &lt;strong&gt;Frameworks&lt;/strong&gt; 視角，針對服務涉及的風險（如 RAG、Agent、API 濫用）挑出必要控制項，直接寫入系統設計文件與驗收條件。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;開發與 Code Review 階段（掛載 &lt;code&gt;aidefend-mcp&lt;/code&gt;）&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;將 &lt;code&gt;aidefend-mcp&lt;/code&gt; 接入 AI Coding 工具（如 Claude Code、Cursor），讓 AI 助理在審查 Prompt 組裝、RAG 查詢或 Tool Calling 程式碼時，自動比對 AIDEFEND 找出缺漏的防護點。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CI/CD 與合規檢核&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;讀取 &lt;code&gt;data/integration/controls.json&lt;/code&gt; 與 &lt;code&gt;threat-control-joins.json&lt;/code&gt;，建立團隊專屬的「AI 功能上線前安全檢核表」。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;二後端服務防範-llm-濫用的-4-層落地架構&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e4%ba%8c%e5%be%8c%e7%ab%af%e6%9c%8d%e5%8b%99%e9%98%b2%e7%af%84-llm-%e6%bf%ab%e7%94%a8%e7%9a%84-4-%e5%b1%a4%e8%90%bd%e5%9c%b0%e6%9e%b6%e6%a7%8b&#34;&gt;
+        ##
+    &lt;/a&gt;
+    二、後端服務防範 LLM 濫用的 4 層落地架構
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;層級&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;對應戰術&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;防範目標&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;具體工程實作&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;1. 入口與配額層&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Harden / Isolate&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;刷量、Denial of Wallet、免費代理濫用&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;依 User/Key 限制 RPM 與 &lt;strong&gt;TPM（Token 配額）&lt;/strong&gt;、強制 Input 長度上限與 &lt;code&gt;max_tokens&lt;/code&gt;、異常消耗自動熔斷。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;2. 輸入過濾層&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Detect / Harden&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Prompt Injection、越獄、離題任務&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;輕量規則/格式檢查 + 掛載執行期 Guardrail（如 LLM Guard、NeMo Guardrails、Llama Guard / ShieldGemma）。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;3. 上下文與權限隔離&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Isolate&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;系統提示詞洩漏、越權存取、Tool 濫用&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;嚴格分離 &lt;code&gt;system&lt;/code&gt;/&lt;code&gt;user&lt;/code&gt; role；RAG 與 Tool Calling 的權限條件（Tenant ID / ACL）由&lt;strong&gt;後端強制帶入&lt;/strong&gt;，不信任模型參數。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;4. 輸出驗證與監控&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Detect / Evict&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;機密外洩、XSS、持續試探攻擊&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;強制 JSON Schema 結構化輸出、回傳前掃描 PII/危險標籤、將 Guardrail 攔截寫入 Audit Log 並對高頻違規帳號自動封鎖。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&#34;三實務落地優先順序建議&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e4%b8%89%e5%af%a6%e5%8b%99%e8%90%bd%e5%9c%b0%e5%84%aa%e5%85%88%e9%a0%86%e5%ba%8f%e5%bb%ba%e8%ad%b0&#34;&gt;
+        ##
+    &lt;/a&gt;
+    三、實務落地優先順序建議
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;先守成本與權限底線&lt;/strong&gt;：優先實作 &lt;strong&gt;第 1 層（Token 配額與長度限制）&lt;/strong&gt; 與 &lt;strong&gt;第 3 層（Role 隔離與後端強制權限控管）&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;再補語意層防護&lt;/strong&gt;：導入 &lt;strong&gt;第 2 層（輕量分類器或 Guardrail）&lt;/strong&gt; 與 &lt;strong&gt;第 4 層（輸出掃描與審計日誌）&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;最後建立持續驗證&lt;/strong&gt;：將常見的 Prompt Injection 與越權測試納入自動化回歸測試。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;第五章-實際案例&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e7%ac%ac%e4%ba%94%e7%ab%a0-%e5%af%a6%e9%9a%9b%e6%a1%88%e4%be%8b&#34;&gt;
+        #
+    &lt;/a&gt;
+    第五章 實際案例
+&lt;/div&gt;
+&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;以下以實際上線的汽車改裝規劃平台 &lt;strong&gt;MOD OR SINK（不改就推下海）&lt;/strong&gt; 為例，分享如何將 AIDEFEND 的概念精簡落地到真實產品中。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&#34;一案例背景&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e4%b8%80%e6%a1%88%e4%be%8b%e8%83%8c%e6%99%af&#34;&gt;
+        ##
+    &lt;/a&gt;
+    一、案例背景
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;這個網站內建了三個會呼叫 AI 的功能，並採會員點數制（新會員免費送 30 點）：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;AI 改裝規劃初稿（10 點）&lt;/strong&gt;：填寫車款與預算，由 AI 產出完整的改裝規劃書。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;編輯器內局部微調（2 點）&lt;/strong&gt;：針對現有規劃下指令，請 AI 給出局部修改建議。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;AI 風格封面圖（5 點）&lt;/strong&gt;：依據車主照片與改裝清單，生成風格化封面圖。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;這類服務最常遇到的問題很直接：&lt;strong&gt;有人拿來當免費聊天機器人亂問非改車問題、試圖套出系統提示詞、大量刷點數把帳單打爆，或是讓 AI 產出有問題的內容影響網頁顯示。&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;二依據-aidefend-落地的核心防護&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e4%ba%8c%e4%be%9d%e6%93%9a-aidefend-%e8%90%bd%e5%9c%b0%e7%9a%84%e6%a0%b8%e5%bf%83%e9%98%b2%e8%ad%b7&#34;&gt;
+        ##
+    &lt;/a&gt;
+    二、依據 AIDEFEND 落地的核心防護
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;對應前幾章的原則，專案在 AI 功能的輸入、推論、輸出與費用控管上，對齊了 8 個 AIDEFEND 控制項：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;防護階段&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;AIDEFEND 編號&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;防範目標&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;實際做法&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;輸入檢查&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;code&gt;AID-H-002.002&lt;/code&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;亂碼、過長輸入、偽造格式&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;限制字數、擋下無意義的亂打文字，並清掉可能干擾格式的隱藏字元與特殊標籤。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;注入偵測&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;code&gt;AID-D-001.001&lt;/code&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;提示詞注入、離題與違法要求&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;呼叫 AI 前&lt;/strong&gt;先檢查是否有「忽略原本規則」「印出提示詞」等攻擊語句，以及寫程式、調里程錶等無關或違法要求；同時調整規則避免誤殺正常的改車用語。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;指令隔離&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;code&gt;AID-H-016.001&lt;/code&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;使用者輸入混充系統指令&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;把系統規則與使用者填寫的資料嚴格分開，每次請求加上隨機識別標記，並要求 AI 遇到非真實車款時直接拒答；輪圈規格等數值改由程式先算好，減少 AI 亂猜。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;格式鎖定&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;code&gt;AID-H-006.001&lt;/code&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;回覆失控、格式跑掉&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;局部微調功能直接要求 AI 只能回傳固定結構的修改資料，不能自由發揮聊天。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;防外洩探針&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;code&gt;AID-D-001.004&lt;/code&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;系統提示詞遭套出&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;每次請求在系統規則裡藏入一組隨機暗號；AI 生成過程中即時監看，只要輸出裡出現暗號就立刻中斷。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;輸出把關&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;code&gt;AID-H-006.002&lt;/code&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;惡意程式碼、無效內容&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;生成完畢先在後端移除危險標籤與不存在的圖片連結，並確認格式正確後才送到前端；同時搭配全站網頁安全標頭與內容過濾，防止惡意腳本在瀏覽器執行。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;額度節流&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;code&gt;AID-I-003.003&lt;/code&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;刷量、帳單暴增&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;加上短時間使用次數上限、單次輸出長度與等待時間上限，以及扣點機制；系統異常時自動退點，但刻意攻擊或離題濫用則不退點。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;使用監控&lt;/strong&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;code&gt;AID-D-005.007&lt;/code&gt;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;異常攻擊與成本暴增&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;記錄每次呼叫的耗時、用量與攔截原因（不記錄使用者個資與輸入原文），方便追蹤異常流量。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;三上線後的實戰經驗&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e4%b8%89%e4%b8%8a%e7%b7%9a%e5%be%8c%e7%9a%84%e5%af%a6%e6%88%b0%e7%b6%93%e9%a9%97&#34;&gt;
+        ##
+    &lt;/a&gt;
+    三、上線後的實戰經驗
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;除了 AI 本身的防護，實際上線後還補上了幾個很容易忽略的細節：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;檢查順序要放對，先把垃圾擋在門外&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;請求進來先做登入驗證、頻率限制與基本關鍵字過濾，確認沒問題才扣點呼叫 AI，這樣就算遇到攻擊也不會白白花掉推論費用。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;補上「刪帳重辦刷免費點數」的漏洞&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;免費點數如果只認帳號，有心人只要一直刪除帳號再重新註冊就能無限領取。後來改用單向加密記錄領過免費點數的信箱（並統一處理 Gmail 的大小寫與別名差異），同時保留完整的點數異動紀錄供對帳。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;生圖功能也要顧及邊界&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;帶進生圖模型的車輛描述同樣先做文字清理與字數限制；同一份規劃一次只能產生一張，避免連點重複扣款；圖片存入前也都會統一重新轉檔處理，不直接放行原始圖檔。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;把防禦寫進自動化測試，避免越改越鬆&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;將常見的攻擊話術、離題請求、防外洩檢查，以及「正常改車描述不該被誤擋」都寫成自動測試，每次更新程式就能確認防護沒有失效。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;四小結&#34; &gt;
+&lt;div&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e5%b0%8f%e7%b5%90&#34;&gt;
+        ##
+    &lt;/a&gt;
+    四、小結
+&lt;/div&gt;
+&lt;/h3&gt;
+&lt;p&gt;AIDEFEND 並不是要求一次把幾百條規則全部做滿，而是提供一份清楚的對照地圖。在這個案例裡，先挑出最貼近產品風險的 8 項控制項落地，後續再依實際使用狀況補上防刷點、生圖邊界與雲端異常告警，就能用合理的開發成本，建立起足夠紮實的 AI 安全防線。&lt;/p&gt;
+</description>
+    </item>
     
     <item>
       <title>Anthropic 出現信任危機? Claude 無法使用時開發者的開發流程如何不受影響?</title>

@@ -431,6 +431,61 @@ gtag('config', 'G-1NKP3D2ZGG');
             <article class="post-list h-feed post-card">
     <div class="post-header">
         <header>
+            <h1 class="p-name post-title"><a class="u-url" href="/posts/2013-12-07-javascript-easy-to-get-dom/">JavaScript - Easy to get DOM</a></h1>
+        </header>
+        
+
+    </div>
+
+    
+        <div class="content post-summary p-summary">
+            # JavaScript - Easy to get DOM It is old way to use getElementById, getElementsByTagName &hellip;
+New method is use querySelector and querySelectorAll
+If use IE, it only for IE8 up.
+Make them as a method
+var node; function node(selector) { if (selector.indexOf(&#39;.&#39;) === -1) { if (document.querySelectorAll(selector).length === 1) { return document.querySelector(selector); } return document.querySelectorAll(selector); } return document.querySelectorAll(selector); } And then use it
+&lt;!DOCTYPE html&gt; &lt;html&gt; &lt;head&gt; &lt;meta charset=&#34;utf-8&#34;&gt; &lt;title&gt;querySelector&lt;/title&gt; &lt;/head&gt; &lt;body&gt; &lt;div id=&#34;box&#34; class=&#34;area&#34;&gt; test &lt;/div&gt; &lt;div class=&#34;area&#34;&gt; test2 &lt;/div&gt; &lt;div id=&#34;selector&#34; class=&#34;area&#34;&gt; &lt;p class=&#34;con&#34;&gt; content &lt;/p&gt; &lt;/div&gt; &lt;/body&gt; &lt;script&gt; var node; function node(selector) { if (selector.
+            ...
+        </div>
+    
+    
+
+    
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2013-12-07">2013-12-07</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/2013-12-07-javascript-easy-to-get-dom/">/posts/2013-12-07-javascript-easy-to-get-dom/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+            <ul class="post-categories">
+                
+                    
+                    <li><a href="/categories/javascript/">JavaScript</a></li>
+                
+            </ul>
+        
+        
+        
+    </div>
+</div>
+
+</article>
+
+        
+            <article class="post-list h-feed post-card">
+    <div class="post-header">
+        <header>
             <h1 class="p-name post-title"><a class="u-url" href="/posts/2013-12-03-google-map-api-research-log/">Google map api - research log</a></h1>
         </header>
         
@@ -893,61 +948,6 @@ px2dpi
                 
                     
                     <li><a href="/categories/compass/">Compass</a></li>
-                
-            </ul>
-        
-        
-        
-    </div>
-</div>
-
-</article>
-
-        
-            <article class="post-list h-feed post-card">
-    <div class="post-header">
-        <header>
-            <h1 class="p-name post-title"><a class="u-url" href="/posts/2013-10-06-file-upload-show-progress-bar/">file upload show progress bar</a></h1>
-        </header>
-        
-
-    </div>
-
-    
-        <div class="content post-summary p-summary">
-            # file upload show progress bar If you want show upload progress, you must use AJAX method. And you upload files use FormData object. XMLHttpRequest object has upload properties XMLHttpRequest nsIXMLHttpRequestEventTarget
-sample code
-xmlHttpRequest.upload.onprogress = function (e) { console.log(&#39;onprogress&#39;, e); console.log(e.loaded); // progress console.log(Math.ceil((e.loaded/e.total) * 100) + &#39;%&#39;); }; Refer
-            ...
-        </div>
-    
-    
-
-    
-
-
-
-<div class="post-info noselect">
-    
-        <div class="post-date dt-published">
-            <time datetime="2013-10-06">2013-10-06</time>
-            
-        </div>
-    
-
-    <a class="post-hidden-url u-url" href="/posts/2013-10-06-file-upload-show-progress-bar/">/posts/2013-10-06-file-upload-show-progress-bar/</a>
-    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
-
-
-    <div class="post-taxonomies">
-        
-            <ul class="post-categories">
-                
-                    
-                    <li><a href="/categories/file_upload/">File_upload</a></li>
-                
-                    
-                    <li><a href="/categories/javascript/">JavaScript</a></li>
                 
             </ul>
         

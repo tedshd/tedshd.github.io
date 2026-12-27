@@ -431,6 +431,69 @@ gtag('config', 'G-1NKP3D2ZGG');
             <article class="post-list h-feed post-card">
     <div class="post-header">
         <header>
+            <h1 class="p-name post-title"><a class="u-url" href="/posts/nginx_add_refer_handle_cors/">Nginx 使用 refer 處理 CORS header</a></h1>
+        </header>
+        
+
+    </div>
+
+    
+        <div class="content post-summary p-summary">
+            處理 CORS 算是許多 Web 開發者會處理的情況
+其中要又有一個比較重要的部分就是要設定 Access-Control-Allow-Origin 這個允許來源的 header
+通常為了安全性問題, 都是只會設定允許的 host 上去
+但是常常設定而且在不同環境設定也是有點麻煩
+所以這邊就用了直接在 server 設定的方式來處理
+這樣直接看 server 的 rule 設定即可
+也可以快速的條列不同環境的 host
+# 用法 if ($http_referer ~* example.com) { add_header &#39;Access-Control-Allow-Origin&#39; &#39;https://example.com&#39;; } if ($http_referer ~* dev.example.com) { add_header &#39;Access-Control-Allow-Origin&#39; &#39;https://dev.example.com&#39;; } 這個判斷沒有固定的寫法
+可以參考底下 Nginx 對 http_referer 的介紹來針對需要判斷 host 的方式進行修改
+Refer - 跨來源資源共用（CORS）
+Refer - Module ngx_http_referer_module
+            ...
+        </div>
+    
+    
+
+    
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2021-04-30">2021-04-30</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/nginx_add_refer_handle_cors/">/posts/nginx_add_refer_handle_cors/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+            <ul class="post-categories">
+                
+                    
+                    <li><a href="/categories/nginx/">Nginx</a></li>
+                
+                    
+                    <li><a href="/categories/cors/">Cors</a></li>
+                
+            </ul>
+        
+        
+        
+    </div>
+</div>
+
+</article>
+
+        
+            <article class="post-list h-feed post-card">
+    <div class="post-header">
+        <header>
             <h1 class="p-name post-title"><a class="u-url" href="/posts/ga4_research_list/">GA4 資料整理</a></h1>
         </header>
         
@@ -1007,90 +1070,6 @@ https://www.youtube.com/watch?v=HIbZ5hH5XW4
     
 
     <a class="post-hidden-url u-url" href="/posts/prepare_resume/">/posts/prepare_resume/</a>
-    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
-
-
-    <div class="post-taxonomies">
-        
-        
-        
-    </div>
-</div>
-
-</article>
-
-        
-            <article class="post-list h-feed post-card">
-    <div class="post-header">
-        <header>
-            <h1 class="p-name post-title"><a class="u-url" href="/posts/language_and_character_in_digital/">在數位中所定義與使用語言與文字的規範</a></h1>
-        </header>
-        
-
-    </div>
-
-    
-        <div class="content post-summary p-summary">
-            # 前言 因為最近在做一些語系的整理
-為了字型的關係
-就整理了一下一些在數位資訊上面有關於文字與語言的一些規範
-這裡會概括了系統與軟體開發與輸入裝置的處理
-因為資訊量太廣
-所以不一定會有個脈絡
-基本上只有大概分一段一段的說明
-# 初心者的誤區 國家和語言有很強的關聯 這是很多人一開始處理多國語系都會有個誤解的
-常常在系統中看到 en-US, zh-TW, ja-jp
-就會下意識的把語言和國家綁定在一起
-然後結果就是在該國家只能顯示該語言
-但現實是每個國家都不一定都只有使用一個語言啊~~
-新加坡同時普遍用中文和英文(官方語言是英文)
-以為在限定的國家或系統才能使用限定的語言 這和上一個很類似, 以為用到某個國家的系統或是使用某個系統設定在某些國家就會限制了語言
-這是錯誤的觀念
-記住
-語言和國家沒絕對關係
-語言和國家沒絕對關係
-語言和國家沒絕對關係
-拉丁文就是英文 這後面會提到
-語言和文字在定義上的有強烈的關係 在廣義的定義下確實如此
-但真正探究下去其實不應該這樣說
-這後面會提到
-鍵盤上沒有注音符號還是可以打中文啊 那現在很多鍵盤都沒有倉頡符號
-那不就沒辦法用倉頡輸入法了嗎?
-# 來講一下文字 有時大家常常聽到拉丁文這個東西
-那麼拉丁文究竟是什麼文字?
-相信不少人就會說英文啊
-沒錯
-但不太正確
-英文就是拉丁文字的其中一部分
-那拉丁文又是從哪裡來呢?
-這又有點牽扯到語言了
-現在最廣泛的語系算是印歐語系
-而其中的拉丁語系在古歐洲經由羅馬帝國向外發展
-所以拉丁字母也就很廣泛的使用(文化侵略的結果)
-上面提到英文是拉丁文部分之一
-是因為實際上拉丁文不只是 A ~ Z 26 個字母
-德文, 法文等也是用拉丁字母
-但是這些語言額外多有各種音對應的字母
-所以會有所謂的延伸拉丁字母
-尖音 重音 折音 分音/德語變音 軟音 鼻音 鼻化元音 合字 來自盧恩字母 Á É Í Ó Ú Ý À È Ì Ò Ù Â Ê Î Ô Û Ä Ë Ï Ö Ü Ÿ Ç Ş Ã Õ Ñ Ą Ę Į Ų Æ Œ Ø Ĳ Þ á é í ó ú ý à è ì ò ù â ê î ô û ä ë ï ö ü ÿ ç ş ã õ ñ ą ę į ų æ œ ø ĳ ß þ 這邊後面再輸入裝置時會在特別提到
-            ...
-        </div>
-    
-    
-
-    
-
-
-
-<div class="post-info noselect">
-    
-        <div class="post-date dt-published">
-            <time datetime="2020-05-25">2020-05-25</time>
-            
-        </div>
-    
-
-    <a class="post-hidden-url u-url" href="/posts/language_and_character_in_digital/">/posts/language_and_character_in_digital/</a>
     <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
 
 

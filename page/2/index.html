@@ -431,6 +431,69 @@ gtag('config', 'G-1NKP3D2ZGG');
             <article class="post-list h-feed post-card">
     <div class="post-header">
         <header>
+            <h1 class="p-name post-title"><a class="u-url" href="/posts/use_golang_migrate/">使用 golang migrate 安裝紀錄</a></h1>
+        </header>
+        
+
+    </div>
+
+    
+        <div class="content post-summary p-summary">
+            # Intro 在使用 golang 的情境下, 有一個很常用的 migration 工具 golang-migrate
+但是在不同系統下安裝我覺得不太容易
+所以記錄一下
+# Install github 上有提供不同作業系統的安裝方式
+cmd/migrate
+目前測試 Mac / Ubuntu 有成功
+Mac OS X 使用 homebrew 安裝
+brew install golang-migrate 在 mac 上面安裝是蠻容易的
+Ubuntu 20.04 在 ubuntu 遇到許多權限的問題
+github 上面的 *.deb 安裝需要調整指令
+curl -L https://packagecloud.io/golang-migrate/migrate/gpgkey | sudo apt-key add - sudo sh -c &#39;echo &#34;deb https://packagecloud.io/golang-migrate/migrate/ubuntu/ $(lsb_release -sc) main&#34; &gt; /etc/apt/sources.list.d/migrate.list&#39; sudo apt-get update sudo apt-get install -y migrate # Usage 要連接的 DB 的格式
+            ...
+        </div>
+    
+    
+
+    
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2024-04-29">2024-04-29</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/use_golang_migrate/">/posts/use_golang_migrate/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+            <ul class="post-categories">
+                
+                    
+                    <li><a href="/categories/golang/">Golang</a></li>
+                
+                    
+                    <li><a href="/categories/migrate/">Migrate</a></li>
+                
+            </ul>
+        
+        
+        
+    </div>
+</div>
+
+</article>
+
+        
+            <article class="post-list h-feed post-card">
+    <div class="post-header">
+        <header>
             <h1 class="p-name post-title"><a class="u-url" href="/posts/firebase_dynamic_links_migrate/">Firebase dynamic links 遷移轉換</a></h1>
         </header>
         
@@ -1009,57 +1072,6 @@ macOS Ventura introduced a new feature “USB Restricted Mode” for M1 and M2 M
                 
                     
                     <li><a href="/categories/life/">Life</a></li>
-                
-            </ul>
-        
-        
-        
-    </div>
-</div>
-
-</article>
-
-        
-            <article class="post-list h-feed post-card">
-    <div class="post-header">
-        <header>
-            <h1 class="p-name post-title"><a class="u-url" href="/posts/nginx_use_host_reverse_proxy/">Nginx 使用 host 判斷作 reverse proxy</a></h1>
-        </header>
-        
-
-    </div>
-
-    
-        <div class="content post-summary p-summary">
-            直接上設定
-server { listen 80; listen [::]:80; server_name api.example.com, example.com; location / { proxy_set_header Host $host; proxy_set_header X-Real-IP $remote_addr; proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; proxy_set_header X-NginX-Proxy true; set $proxy http://0.0.0.0:3000; if ($host ~ api.example.com) { set $proxy http://0.0.0.0:8000; } proxy_pass $proxy; } } 
-            ...
-        </div>
-    
-    
-
-    
-
-
-
-<div class="post-info noselect">
-    
-        <div class="post-date dt-published">
-            <time datetime="2022-12-02">2022-12-02</time>
-            
-        </div>
-    
-
-    <a class="post-hidden-url u-url" href="/posts/nginx_use_host_reverse_proxy/">/posts/nginx_use_host_reverse_proxy/</a>
-    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
-
-
-    <div class="post-taxonomies">
-        
-            <ul class="post-categories">
-                
-                    
-                    <li><a href="/categories/nginx/">Nginx</a></li>
                 
             </ul>
         

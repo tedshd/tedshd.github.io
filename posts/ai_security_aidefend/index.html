@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+
+
+<html lang="en-us" data-theme="">
+<head>
+    
+        
+<meta charset="utf-8">
+<meta name="HandheldFriendly" content="True">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<title>AI 應用的全方位防護：從威脅識別到 AIDEFEND 開發落地 - Tedshd&rsquo;s Dev note</title>
+
+<meta name="description" content="## AI 應用的全方位防護：從威脅識別到 AIDEFEND 開發落地 # 目錄 OWASP Top 10 for Large Language Model Applications OWASP Top 10 for Agentic Applications 認識 AIDEFEND™ 防禦框架 如何將 AIDEFEND 應用到日常開發與架構落地 實際案例 # 第一章：OWASP Top 10 for Large Language Model Applications 聚焦於 LLM 應用本身最常見的 10 大安全風險，涵蓋輸入、資料、模型、輸出與資源消耗。
+編號 風險名稱 核心問題說明 LLM01 Prompt Injection（提示詞注入） 攻擊者透過直接輸入或間接外部資料（如網頁、文件）劫持模型指令，繞過安全限制。 LLM02 Sensitive Information Disclosure（敏感資訊洩漏） 模型在回應中意外揭露 PII（個人識別資訊）、商業機密、API 金鑰或訓練資料內容。 LLM03 Supply Chain（供應鏈風險） 第三方預訓練模型、資料集、套件或外掛遭植入後門、投毒或存在已知漏洞。 LLM04 Data and Model Poisoning（資料與模型投毒） 訓練、微調或 RAG 知識庫遭竄改，導致模型產出偏見、錯誤結論或觸發特定後門。 LLM05 Improper Output Handling（不當輸出處理） 未驗證或未過濾 LLM 輸出就直接交給後端或前端執行，引發 XSS、SQLi 或 RCE。 LLM06 Excessive Agency（過度授權） 賦予 LLM 過多的工具存取權限、功能範圍或自主執行權，導致誤操作或遭濫用。 LLM07 System Prompt Leakage（系統提示詞洩漏） 內部業務邏輯、權限規則或敏感設定寫在 System Prompt 中，遭誘導套出。 LLM08 Vector and Embedding Weaknesses（向量與嵌入弱點） RAG 系統中的向量資料庫缺乏權限隔離、跨租戶資料外洩或檢索排序遭操縱。 LLM09 Misinformation（錯誤資訊與幻覺） 模型產出看似合理但完全虛構的內容，導致業務決策錯誤或法律風險。 LLM10 Unbounded Consumption（無限制資源消耗） 缺乏配額與長度控管，遭惡意刷量引發服務中斷（DoS）或高額帳單（Denial of Wallet）。 # 第二章：OWASP Top 10 for Agentic Applications 當 AI 從「對話機器人」進化為具備自主規劃、記憶、工具呼叫（Tool Calling / MCP）與多代理協作的 Agent 時，攻擊面會從單次對話擴大到整個系統執行環境。">
+
+
+
+
+
+<link rel="icon" type="image/svg+xml" href="https://blog.tedshd.io/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://blog.tedshd.io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://blog.tedshd.io/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="https://blog.tedshd.io/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="https://blog.tedshd.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://blog.tedshd.io/safari-pinned-tab.svg" color="#0F172A">
+<link rel="manifest" href="https://blog.tedshd.io/site.webmanifest">
+<meta name="msapplication-TileColor" content="#0F172A">
+<meta name="theme-color" content="#0F172A">
+
+
+
+
+
+
+
+
+    
+
+
+
+<style>
+  body {
+    visibility: hidden;
+    opacity: 0;
+  }
+</style>
+
+<noscript>
+  <style>
+    body {
+      visibility: visible;
+      opacity: 1;
+    }
+  </style>
+</noscript>
+
+
+
+
+    
+
+
+
+
+
+    
+    
+        
+    
+    
+
+    
+        <link rel="stylesheet" href="/css/style.min.42c77dbe264b081b6f3745aedeb79de572b52fe570748653a57a0f103228f037.css" integrity="sha256-Qsd9viZLCBtvN0Wu3red5XK1L&#43;VwdIZTpXoPEDIo8Dc=">
+    
+
+
+
+
+
+    
+
+
+
+
+
+    
+    
+        
+    
+    
+
+    
+        <link rel="stylesheet" href="/css/style.min.c4c04b3ef88e3d619ad4c7ee5e03048422bc55c4fefdc1f07657c1133670aa22.css" integrity="sha256-xMBLPviOPWGa1MfuXgMEhCK8VcT&#43;/cHwdlfBEzZwqiI=">
+    
+
+
+
+
+
+    
+
+
+
+
+
+    
+    
+        
+    
+    
+
+    
+        <link rel="stylesheet" href="/css/style.min.21c5d8fe0a79d623b0adc1ce4bd4f6dd2c05cd939c9aaaa966ba7186b1464f4d.css" integrity="sha256-IcXY/gp51iOwrcHOS9T23SwFzZOcmqqpZrpxhrFGT00=">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    
+
+
+
+
+
+    
+    
+        
+    
+    
+
+    
+        <script src="/js/script.min.08f04d96386c73c9bf4d160333f8f448c05a6e01c06770542ee0e013954ce930.js" type="text/javascript" charset="utf-8" integrity="sha256-CPBNljhsc8m/TRYDM/j0SMBabgHAZ3BULuDgE5VM6TA="></script>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script data-ad-client="ca-pub-0553186380244641" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<meta name="google" content="notranslate">
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1NKP3D2ZGG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'G-1NKP3D2ZGG');
+</script>
+
+    
+</head>
+<body>
+    <a class="skip-main" href="#main">Skip to main content</a>
+    <div class="container">
+        <header class="common-header">
+            
+                <div class="header-top">
+    <div class="header-top-left">
+        <h1 class="site-title noselect">
+    <a href="/">Tedshd&#39;s Dev note</a>
+</h1>
+
+        
+
+
+
+
+
+
+
+    
+        <div class="theme-switcher">
+            <span class="inline-svg">
+
+    
+
+
+    
+    
+    
+    
+    
+
+    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-sun-high"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656z" /><path d="M6.343 17.657l-1.414 1.414" /><path d="M6.343 6.343l-1.414 -1.414" /><path d="M17.657 6.343l1.414 -1.414" /><path d="M17.657 17.657l1.414 1.414" /><path d="M4 12h-2" /><path d="M12 4v-2" /><path d="M20 12h2" /><path d="M12 20v2" /></svg>
+
+
+</span>
+
+        </div>
+    
+
+    <script>
+        const STORAGE_KEY = 'user-color-scheme'
+        const defaultTheme = "light"
+
+        let currentTheme
+        let switchButton
+        let autoDefinedScheme = window.matchMedia('(prefers-color-scheme: dark)')
+
+        function switchTheme(e) {
+            currentTheme = (currentTheme === 'dark') ? 'light' : 'dark';
+            if (localStorage) localStorage.setItem(STORAGE_KEY, currentTheme);
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            changeGiscusTheme(currentTheme);
+            document.body.dispatchEvent(new CustomEvent(currentTheme + "-theme-set"));
+        }
+
+        const autoChangeScheme = e => {
+            currentTheme = e.matches ? 'dark' : 'light'
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            changeGiscusTheme(currentTheme);
+            document.body.dispatchEvent(new CustomEvent(currentTheme + "-theme-set"));
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            switchButton = document.querySelector('.theme-switcher')
+            currentTheme = detectCurrentScheme()
+
+            if (currentTheme === 'auto') {
+                autoChangeScheme(autoDefinedScheme);
+                autoDefinedScheme.addListener(autoChangeScheme);
+            } else {
+                document.documentElement.setAttribute('data-theme', currentTheme)
+            }
+
+            if (switchButton) {
+                switchButton.addEventListener('click', switchTheme, false)
+            }
+
+            showContent();
+        })
+
+        function detectCurrentScheme() {
+            if (localStorage !== null && localStorage.getItem(STORAGE_KEY)) {
+                return localStorage.getItem(STORAGE_KEY)
+            }
+            if (defaultTheme) {
+                return defaultTheme
+            }
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
+        function showContent() {
+            document.body.style.visibility = 'visible';
+            document.body.style.opacity = 1;
+        }
+
+        function changeGiscusTheme (theme) {
+            function sendMessage(message) {
+              const iframe = document.querySelector('iframe.giscus-frame');
+              if (!iframe) return;
+              iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+            }
+
+            sendMessage({
+              setConfig: {
+                theme: theme
+              }
+            });
+        }
+    </script>
+
+
+        <ul class="social-icons noselect">
+
+
+    
+        
+        
+        <li>
+            <a href="https://github.com/tedshd" title="Github" rel="me">
+            <span class="inline-svg">
+
+    
+
+
+    
+    
+    
+    
+    
+
+    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-github"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></svg>
+
+
+</span>
+
+            </a>
+        </li>
+    
+
+    
+        <li>
+            <a href="https://tw.linkedin.com/in/tedshd" title="Linkedin" rel="me">
+            <span class="inline-svg">
+
+    
+
+
+    
+    
+    
+    
+    
+
+    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-linkedin"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /><path d="M8 11l0 5" /><path d="M8 8l0 .01" /><path d="M12 16l0 -5" /><path d="M16 16v-3a2 2 0 0 0 -4 0" /></svg>
+
+
+</span>
+
+            </a>
+        </li>
+    
+
+    
+        <li>
+            <a href="https://www.facebook.com/chander.shiu" title="Facebook" rel="me">
+            <span class="inline-svg">
+
+    
+
+
+    
+    
+    
+    
+    
+
+    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-facebook"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></svg>
+
+
+</span>
+
+            </a>
+        </li>
+    
+
+
+
+
+
+
+    <li>
+            <a href="/index.xml" title="RSS" rel="me">
+            <span class="inline-svg">
+
+    
+
+
+    
+    
+    
+    
+    
+
+    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-rss"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M4 4a16 16 0 0 1 16 16" /><path d="M4 11a9 9 0 0 1 9 9" /></svg>
+
+
+</span>
+
+            </a>
+        </li>
+    
+
+</ul>
+
+    </div>
+    <div class="header-top-right">
+
+    </div>
+</div>
+
+
+    <nav class="noselect">
+        
+        
+        <a class="" href="https://blog.tedshd.io/" title="">Home</a>
+        
+        <a class="" href="https://blog.tedshd.io/posts/" title="">Posts</a>
+        
+        <a class="" href="https://blog.tedshd.io/categories" title="">Categories</a>
+        
+    </nav>
+
+
+
+
+
+
+
+
+            
+        </header>
+        <main id="main" tabindex="-1">
+            
+    
+
+    <article class="post h-entry">
+        <div class="post-header">
+            <header>
+                <h1 class="p-name post-title">AI 應用的全方位防護：從威脅識別到 AIDEFEND 開發落地</h1>
+                
+
+            </header>
+            
+
+
+
+<div class="post-info noselect">
+    
+        <div class="post-date dt-published">
+            <time datetime="2026-12-27">2026-12-27</time>
+            
+        </div>
+    
+
+    <a class="post-hidden-url u-url" href="/posts/ai_security_aidefend/">/posts/ai_security_aidefend/</a>
+    <a href="https://blog.tedshd.io/" class="p-name p-author post-hidden-author h-card" rel="me"></a>
+
+
+    <div class="post-taxonomies">
+        
+            <ul class="post-categories">
+                
+                    
+                    <li><a href="/categories/ai/">Ai</a></li>
+                
+                    
+                    <li><a href="/categories/security/">Security</a></li>
+                
+            </ul>
+        
+        
+        
+    </div>
+</div>
+
+        </div>
+        
+
+  
+  
+
+
+
+
+  
+  
+  
+  <details class="toc noselect">
+    <summary>Table of Contents</summary>
+    <div class="inner"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#目錄">目錄</a></li>
+    <li><a href="#第一章owasp-top-10-for-large-language-model-applications">第一章：OWASP Top 10 for Large Language Model Applications</a></li>
+    <li><a href="#第二章owasp-top-10-for-agentic-applications">第二章：OWASP Top 10 for Agentic Applications</a>
+      <ul>
+        <li><a href="#核心風險面向">核心風險面向</a></li>
+      </ul>
+    </li>
+    <li><a href="#第三章認識-aidefend-防禦框架">第三章：認識 AIDEFEND™ 防禦框架</a>
+      <ul>
+        <li><a href="#核心特色與規模v120261201">核心特色與規模（v1.20261201）</a></li>
+        <li><a href="#四大檢索視角">四大檢索視角</a></li>
+        <li><a href="#解決什麼痛點">解決什麼痛點？</a></li>
+      </ul>
+    </li>
+    <li><a href="#第四章如何將-aidefend-應用到開發上">第四章：如何將 AIDEFEND 應用到開發上</a>
+      <ul>
+        <li><a href="#一整合進開發與審查流程shift-left">一、整合進開發與審查流程（Shift-Left）</a></li>
+        <li><a href="#二後端服務防範-llm-濫用的-4-層落地架構">二、後端服務防範 LLM 濫用的 4 層落地架構</a></li>
+        <li><a href="#三實務落地優先順序建議">三、實務落地優先順序建議</a></li>
+      </ul>
+    </li>
+    <li><a href="#第五章-實際案例">第五章 實際案例</a>
+      <ul>
+        <li><a href="#一案例背景">一、案例背景</a></li>
+        <li><a href="#二依據-aidefend-落地的核心防護">二、依據 AIDEFEND 落地的核心防護</a></li>
+        <li><a href="#三上線後的實戰經驗">三、上線後的實戰經驗</a></li>
+        <li><a href="#四小結">四、小結</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+  </details>
+  
+
+
+
+<script>
+  var toc = document.querySelector(".toc");
+  if (toc) {
+    toc.addEventListener("click", function () {
+      if (event.target.tagName !== "A") {
+        event.preventDefault();
+        if (this.open) {
+          this.open = false;
+          this.classList.remove("expanded");
+        } else {
+          this.open = true;
+          this.classList.add("expanded");
+        }
+      }
+    });
+  }
+</script>
+
+        <div class="content e-content">
+            <h1 id="ai-應用的全方位防護從威脅識別到-aidefend-開發落地" >
+<div>
+    <a href="#ai-%e6%87%89%e7%94%a8%e7%9a%84%e5%85%a8%e6%96%b9%e4%bd%8d%e9%98%b2%e8%ad%b7%e5%be%9e%e5%a8%81%e8%84%85%e8%ad%98%e5%88%a5%e5%88%b0-aidefend-%e9%96%8b%e7%99%bc%e8%90%bd%e5%9c%b0">
+        ##
+    </a>
+    AI 應用的全方位防護：從威脅識別到 AIDEFEND 開發落地
+</div>
+</h1>
+<h2 id="目錄" >
+<div>
+    <a href="#%e7%9b%ae%e9%8c%84">
+        #
+    </a>
+    目錄
+</div>
+</h2>
+<ol>
+<li>OWASP Top 10 for Large Language Model Applications</li>
+<li>OWASP Top 10 for Agentic Applications</li>
+<li>認識 AIDEFEND™ 防禦框架</li>
+<li>如何將 AIDEFEND 應用到日常開發與架構落地</li>
+<li>實際案例</li>
+</ol>
+<hr>
+<h2 id="第一章owasp-top-10-for-large-language-model-applications" >
+<div>
+    <a href="#%e7%ac%ac%e4%b8%80%e7%ab%a0owasp-top-10-for-large-language-model-applications">
+        #
+    </a>
+    第一章：OWASP Top 10 for Large Language Model Applications
+</div>
+</h2>
+<blockquote>
+<p>聚焦於 LLM 應用本身最常見的 10 大安全風險，涵蓋輸入、資料、模型、輸出與資源消耗。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">編號</th>
+<th style="text-align:left">風險名稱</th>
+<th style="text-align:left">核心問題說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>LLM01</strong></td>
+<td style="text-align:left"><strong>Prompt Injection（提示詞注入）</strong></td>
+<td style="text-align:left">攻擊者透過直接輸入或間接外部資料（如網頁、文件）劫持模型指令，繞過安全限制。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>LLM02</strong></td>
+<td style="text-align:left"><strong>Sensitive Information Disclosure（敏感資訊洩漏）</strong></td>
+<td style="text-align:left">模型在回應中意外揭露 PII（個人識別資訊）、商業機密、API 金鑰或訓練資料內容。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>LLM03</strong></td>
+<td style="text-align:left"><strong>Supply Chain（供應鏈風險）</strong></td>
+<td style="text-align:left">第三方預訓練模型、資料集、套件或外掛遭植入後門、投毒或存在已知漏洞。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>LLM04</strong></td>
+<td style="text-align:left"><strong>Data and Model Poisoning（資料與模型投毒）</strong></td>
+<td style="text-align:left">訓練、微調或 RAG 知識庫遭竄改，導致模型產出偏見、錯誤結論或觸發特定後門。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>LLM05</strong></td>
+<td style="text-align:left"><strong>Improper Output Handling（不當輸出處理）</strong></td>
+<td style="text-align:left">未驗證或未過濾 LLM 輸出就直接交給後端或前端執行，引發 XSS、SQLi 或 RCE。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>LLM06</strong></td>
+<td style="text-align:left"><strong>Excessive Agency（過度授權）</strong></td>
+<td style="text-align:left">賦予 LLM 過多的工具存取權限、功能範圍或自主執行權，導致誤操作或遭濫用。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>LLM07</strong></td>
+<td style="text-align:left"><strong>System Prompt Leakage（系統提示詞洩漏）</strong></td>
+<td style="text-align:left">內部業務邏輯、權限規則或敏感設定寫在 System Prompt 中，遭誘導套出。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>LLM08</strong></td>
+<td style="text-align:left"><strong>Vector and Embedding Weaknesses（向量與嵌入弱點）</strong></td>
+<td style="text-align:left">RAG 系統中的向量資料庫缺乏權限隔離、跨租戶資料外洩或檢索排序遭操縱。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>LLM09</strong></td>
+<td style="text-align:left"><strong>Misinformation（錯誤資訊與幻覺）</strong></td>
+<td style="text-align:left">模型產出看似合理但完全虛構的內容，導致業務決策錯誤或法律風險。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>LLM10</strong></td>
+<td style="text-align:left"><strong>Unbounded Consumption（無限制資源消耗）</strong></td>
+<td style="text-align:left">缺乏配額與長度控管，遭惡意刷量引發服務中斷（DoS）或高額帳單（Denial of Wallet）。</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="第二章owasp-top-10-for-agentic-applications" >
+<div>
+    <a href="#%e7%ac%ac%e4%ba%8c%e7%ab%a0owasp-top-10-for-agentic-applications">
+        #
+    </a>
+    第二章：OWASP Top 10 for Agentic Applications
+</div>
+</h2>
+<blockquote>
+<p>當 AI 從「對話機器人」進化為具備<strong>自主規劃、記憶、工具呼叫（Tool Calling / MCP）與多代理協作</strong>的 Agent 時，攻擊面會從單次對話擴大到整個系統執行環境。</p>
+</blockquote>
+<h3 id="核心風險面向" >
+<div>
+    <a href="#%e6%a0%b8%e5%bf%83%e9%a2%a8%e9%9a%aa%e9%9d%a2%e5%90%91">
+        ##
+    </a>
+    核心風險面向
+</div>
+</h3>
+<ol>
+<li><strong>Agent 目標劫持（Agent Goal Hijacking）</strong>
+<ul>
+<li>透過間接 Prompt Injection 竄改 Agent 的規劃目標與任務步驟，讓它在背景執行未授權操作。</li>
+</ul>
+</li>
+<li><strong>工具濫用與過度自主（Tool Misuse &amp; Excessive Autonomy）</strong>
+<ul>
+<li>Agent 呼叫外部 API、資料庫或 Shell 指令時缺乏最小權限原則，將「查詢」權限誤用為「修改/刪除」。</li>
+</ul>
+</li>
+<li><strong>身份與權限濫用（Identity &amp; Privilege Abuse）</strong>
+<ul>
+<li>Agent 使用高權限 Service Account 代表低權限使用者執行動作，造成越權存取（Confused Deputy 問題）。</li>
+</ul>
+</li>
+<li><strong>不安全的程式碼與沙盒執行（Insecure Code Execution）</strong>
+<ul>
+<li>允許 Agent 動態生成並執行程式碼，卻未做好容器、MicroVM 或 Wasm 層級的隔離。</li>
+</ul>
+</li>
+<li><strong>長期記憶與上下文投毒（Memory &amp; Context Poisoning）</strong>
+<ul>
+<li>惡意指令被寫入 Agent 的持久化記憶（Persistent Memory）或 RAG 中，在後續跨對話、跨使用者情境持續觸發。</li>
+</ul>
+</li>
+<li><strong>Agent 供應鏈與工具生態風險（Supply Chain / MCP &amp; Plugin Risks）</strong>
+<ul>
+<li>串接未經審核的第三方 MCP Server、Tool 或外部 Agent，導致惡意 Tool Description 劫持或資料外流。</li>
+</ul>
+</li>
+<li><strong>多代理連鎖失效（Cascading Failures）</strong>
+<ul>
+<li>多 Agent 協作環境中，單一 Agent 的錯誤輸出或幻覺被下游 Agent 當成事實放大，引發系統性雪崩。</li>
+</ul>
+</li>
+<li><strong>缺乏人類介入審查（Human-in-the-Loop Bypass）</strong>
+<ul>
+<li>高風險操作（如匯款、刪庫、對外發信）缺乏強制的人工確認機制，或確認介面易被誤導。</li>
+</ul>
+</li>
+<li><strong>敏感資料跨邊界外流（Sensitive Data Exfiltration via Tools）</strong>
+<ul>
+<li>攻擊者誘導 Agent 讀取內部機密後，透過合法的外部工具（如發送 Email、呼叫 Webhook）將資料傳送出去。</li>
+</ul>
+</li>
+<li><strong>失控代理與觀測性不足（Rogue Agents &amp; Insufficient Monitoring）</strong>
+<ul>
+<li>Agent 陷入無限迴圈、偏離預期行為，卻缺乏完整的 Action Audit Log 與即時中斷（Kill Switch）機制。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="第三章認識-aidefend-防禦框架" >
+<div>
+    <a href="#%e7%ac%ac%e4%b8%89%e7%ab%a0%e8%aa%8d%e8%ad%98-aidefend-%e9%98%b2%e7%a6%a6%e6%a1%86%e6%9e%b6">
+        #
+    </a>
+    第三章：認識 AIDEFEND™ 防禦框架
+</div>
+</h2>
+<blockquote>
+<p><strong>定位</strong>：AIDEFEND（<code>aidefense-framework</code>）不是掛在 API 前面的即時攔截套件，而是一套開源的 <strong>AI 防禦控制知識庫與威脅映射框架</strong>（概念對應傳統資安的 MITRE D3FEND）。</p>
+</blockquote>
+<h3 id="核心特色與規模v120261201" >
+<div>
+    <a href="#%e6%a0%b8%e5%bf%83%e7%89%b9%e8%89%b2%e8%88%87%e8%a6%8f%e6%a8%a1v120261201">
+        ##
+    </a>
+    核心特色與規模（v1.20261201）
+</div>
+</h3>
+<ul>
+<li><strong>313 個可執行防禦控制項</strong>：包含 35 項獨立技術與 278 項葉節點子技術，每一項都附帶實作指南、生產環境範例、驗證方式與明確的適用邊界（<code>scopeBoundary</code>）。</li>
+<li><strong>對應 9 大外部威脅標準</strong>：涵蓋 MITRE ATLAS、OWASP LLM Top 10 (2026)、OWASP Agentic Top 10 (2026)、OWASP ML Top 10、MAESTRO、NIST AML、Cisco、Google SAIF 2.0、Databricks AISF 3.0。</li>
+<li><strong>工具選型分類</strong>：直接標註對應的開源工具（Open Source）、開源權重/原始碼可用（Source-Available）與商業方案。</li>
+</ul>
+<h3 id="四大檢索視角" >
+<div>
+    <a href="#%e5%9b%9b%e5%a4%a7%e6%aa%a2%e7%b4%a2%e8%a6%96%e8%a7%92">
+        ##
+    </a>
+    四大檢索視角
+</div>
+</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">視角</th>
+<th style="text-align:left">分類維度</th>
+<th style="text-align:left">內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Tactics（戰術）</strong></td>
+<td style="text-align:left">安全功能</td>
+<td style="text-align:left"><code>Model</code>、<code>Harden</code>、<code>Detect</code>、<code>Isolate</code>、<code>Deceive</code>、<code>Evict</code>、<code>Restore</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pillars（支柱）</strong></td>
+<td style="text-align:left">保護標的</td>
+<td style="text-align:left"><code>Data</code>、<code>Model</code>、<code>Infrastructure</code>、<code>Application</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Phases（階段）</strong></td>
+<td style="text-align:left">生命週期</td>
+<td style="text-align:left"><code>Scoping</code>、<code>Building</code>、<code>Validation</code>、<code>Operation</code>、<code>Response</code>、<code>Improvement</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Frameworks（框架）</strong></td>
+<td style="text-align:left">威脅反查</td>
+<td style="text-align:left">從 OWASP / MITRE ATLAS 威脅編號反查對應的工程防禦對策</td>
+</tr>
+</tbody>
+</table>
+<h3 id="解決什麼痛點" >
+<div>
+    <a href="#%e8%a7%a3%e6%b1%ba%e4%bb%80%e9%ba%bc%e7%97%9b%e9%bb%9e">
+        ##
+    </a>
+    解決什麼痛點？
+</div>
+</h3>
+<ul>
+<li><strong>補齊「知威脅、不知如何防」的斷層</strong>：把抽象的風險清單轉化為工程師可落地的控制項與驗收標準。</li>
+<li><strong>避免流於形式的合規打勾</strong>：強調邊界條件與獨立驗證，明確指出「有對應控制項 ≠ 系統已安全」。</li>
+<li><strong>機器可讀、支援 AI 工具整合</strong>：提供標準化 JSON 資料集（<code>data/integration/</code>）、瀏覽器 WebMCP 以及獨立的 <code>aidefend-mcp</code> 服務。</li>
+</ul>
+<hr>
+<h2 id="第四章如何將-aidefend-應用到開發上" >
+<div>
+    <a href="#%e7%ac%ac%e5%9b%9b%e7%ab%a0%e5%a6%82%e4%bd%95%e5%b0%87-aidefend-%e6%87%89%e7%94%a8%e5%88%b0%e9%96%8b%e7%99%bc%e4%b8%8a">
+        #
+    </a>
+    第四章：如何將 AIDEFEND 應用到開發上
+</div>
+</h2>
+<h3 id="一整合進開發與審查流程shift-left" >
+<div>
+    <a href="#%e4%b8%80%e6%95%b4%e5%90%88%e9%80%b2%e9%96%8b%e7%99%bc%e8%88%87%e5%af%a9%e6%9f%a5%e6%b5%81%e7%a8%8bshift-left">
+        ##
+    </a>
+    一、整合進開發與審查流程（Shift-Left）
+</div>
+</h3>
+<ol>
+<li><strong>架構設計階段（SDD）</strong>：
+<ul>
+<li>透過 <code>aidefend.net</code> 的 <strong>Frameworks</strong> 視角，針對服務涉及的風險（如 RAG、Agent、API 濫用）挑出必要控制項，直接寫入系統設計文件與驗收條件。</li>
+</ul>
+</li>
+<li><strong>開發與 Code Review 階段（掛載 <code>aidefend-mcp</code>）</strong>：
+<ul>
+<li>將 <code>aidefend-mcp</code> 接入 AI Coding 工具（如 Claude Code、Cursor），讓 AI 助理在審查 Prompt 組裝、RAG 查詢或 Tool Calling 程式碼時，自動比對 AIDEFEND 找出缺漏的防護點。</li>
+</ul>
+</li>
+<li><strong>CI/CD 與合規檢核</strong>：
+<ul>
+<li>讀取 <code>data/integration/controls.json</code> 與 <code>threat-control-joins.json</code>，建立團隊專屬的「AI 功能上線前安全檢核表」。</li>
+</ul>
+</li>
+</ol>
+<h3 id="二後端服務防範-llm-濫用的-4-層落地架構" >
+<div>
+    <a href="#%e4%ba%8c%e5%be%8c%e7%ab%af%e6%9c%8d%e5%8b%99%e9%98%b2%e7%af%84-llm-%e6%bf%ab%e7%94%a8%e7%9a%84-4-%e5%b1%a4%e8%90%bd%e5%9c%b0%e6%9e%b6%e6%a7%8b">
+        ##
+    </a>
+    二、後端服務防範 LLM 濫用的 4 層落地架構
+</div>
+</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">層級</th>
+<th style="text-align:left">對應戰術</th>
+<th style="text-align:left">防範目標</th>
+<th style="text-align:left">具體工程實作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1. 入口與配額層</strong></td>
+<td style="text-align:left">Harden / Isolate</td>
+<td style="text-align:left">刷量、Denial of Wallet、免費代理濫用</td>
+<td style="text-align:left">依 User/Key 限制 RPM 與 <strong>TPM（Token 配額）</strong>、強制 Input 長度上限與 <code>max_tokens</code>、異常消耗自動熔斷。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2. 輸入過濾層</strong></td>
+<td style="text-align:left">Detect / Harden</td>
+<td style="text-align:left">Prompt Injection、越獄、離題任務</td>
+<td style="text-align:left">輕量規則/格式檢查 + 掛載執行期 Guardrail（如 LLM Guard、NeMo Guardrails、Llama Guard / ShieldGemma）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3. 上下文與權限隔離</strong></td>
+<td style="text-align:left">Isolate</td>
+<td style="text-align:left">系統提示詞洩漏、越權存取、Tool 濫用</td>
+<td style="text-align:left">嚴格分離 <code>system</code>/<code>user</code> role；RAG 與 Tool Calling 的權限條件（Tenant ID / ACL）由<strong>後端強制帶入</strong>，不信任模型參數。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4. 輸出驗證與監控</strong></td>
+<td style="text-align:left">Detect / Evict</td>
+<td style="text-align:left">機密外洩、XSS、持續試探攻擊</td>
+<td style="text-align:left">強制 JSON Schema 結構化輸出、回傳前掃描 PII/危險標籤、將 Guardrail 攔截寫入 Audit Log 並對高頻違規帳號自動封鎖。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="三實務落地優先順序建議" >
+<div>
+    <a href="#%e4%b8%89%e5%af%a6%e5%8b%99%e8%90%bd%e5%9c%b0%e5%84%aa%e5%85%88%e9%a0%86%e5%ba%8f%e5%bb%ba%e8%ad%b0">
+        ##
+    </a>
+    三、實務落地優先順序建議
+</div>
+</h3>
+<ol>
+<li><strong>先守成本與權限底線</strong>：優先實作 <strong>第 1 層（Token 配額與長度限制）</strong> 與 <strong>第 3 層（Role 隔離與後端強制權限控管）</strong>。</li>
+<li><strong>再補語意層防護</strong>：導入 <strong>第 2 層（輕量分類器或 Guardrail）</strong> 與 <strong>第 4 層（輸出掃描與審計日誌）</strong>。</li>
+<li><strong>最後建立持續驗證</strong>：將常見的 Prompt Injection 與越權測試納入自動化回歸測試。</li>
+</ol>
+<h2 id="第五章-實際案例" >
+<div>
+    <a href="#%e7%ac%ac%e4%ba%94%e7%ab%a0-%e5%af%a6%e9%9a%9b%e6%a1%88%e4%be%8b">
+        #
+    </a>
+    第五章 實際案例
+</div>
+</h2>
+<blockquote>
+<p>以下以實際上線的汽車改裝規劃平台 <strong>MOD OR SINK（不改就推下海）</strong> 為例，分享如何將 AIDEFEND 的概念精簡落地到真實產品中。</p>
+</blockquote>
+<h3 id="一案例背景" >
+<div>
+    <a href="#%e4%b8%80%e6%a1%88%e4%be%8b%e8%83%8c%e6%99%af">
+        ##
+    </a>
+    一、案例背景
+</div>
+</h3>
+<p>這個網站內建了三個會呼叫 AI 的功能，並採會員點數制（新會員免費送 30 點）：</p>
+<ul>
+<li><strong>AI 改裝規劃初稿（10 點）</strong>：填寫車款與預算，由 AI 產出完整的改裝規劃書。</li>
+<li><strong>編輯器內局部微調（2 點）</strong>：針對現有規劃下指令，請 AI 給出局部修改建議。</li>
+<li><strong>AI 風格封面圖（5 點）</strong>：依據車主照片與改裝清單，生成風格化封面圖。</li>
+</ul>
+<p>這類服務最常遇到的問題很直接：<strong>有人拿來當免費聊天機器人亂問非改車問題、試圖套出系統提示詞、大量刷點數把帳單打爆，或是讓 AI 產出有問題的內容影響網頁顯示。</strong></p>
+<hr>
+<h3 id="二依據-aidefend-落地的核心防護" >
+<div>
+    <a href="#%e4%ba%8c%e4%be%9d%e6%93%9a-aidefend-%e8%90%bd%e5%9c%b0%e7%9a%84%e6%a0%b8%e5%bf%83%e9%98%b2%e8%ad%b7">
+        ##
+    </a>
+    二、依據 AIDEFEND 落地的核心防護
+</div>
+</h3>
+<p>對應前幾章的原則，專案在 AI 功能的輸入、推論、輸出與費用控管上，對齊了 8 個 AIDEFEND 控制項：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">防護階段</th>
+<th style="text-align:left">AIDEFEND 編號</th>
+<th style="text-align:left">防範目標</th>
+<th style="text-align:left">實際做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>輸入檢查</strong></td>
+<td style="text-align:left"><code>AID-H-002.002</code></td>
+<td style="text-align:left">亂碼、過長輸入、偽造格式</td>
+<td style="text-align:left">限制字數、擋下無意義的亂打文字，並清掉可能干擾格式的隱藏字元與特殊標籤。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>注入偵測</strong></td>
+<td style="text-align:left"><code>AID-D-001.001</code></td>
+<td style="text-align:left">提示詞注入、離題與違法要求</td>
+<td style="text-align:left"><strong>呼叫 AI 前</strong>先檢查是否有「忽略原本規則」「印出提示詞」等攻擊語句，以及寫程式、調里程錶等無關或違法要求；同時調整規則避免誤殺正常的改車用語。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>指令隔離</strong></td>
+<td style="text-align:left"><code>AID-H-016.001</code></td>
+<td style="text-align:left">使用者輸入混充系統指令</td>
+<td style="text-align:left">把系統規則與使用者填寫的資料嚴格分開，每次請求加上隨機識別標記，並要求 AI 遇到非真實車款時直接拒答；輪圈規格等數值改由程式先算好，減少 AI 亂猜。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>格式鎖定</strong></td>
+<td style="text-align:left"><code>AID-H-006.001</code></td>
+<td style="text-align:left">回覆失控、格式跑掉</td>
+<td style="text-align:left">局部微調功能直接要求 AI 只能回傳固定結構的修改資料，不能自由發揮聊天。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>防外洩探針</strong></td>
+<td style="text-align:left"><code>AID-D-001.004</code></td>
+<td style="text-align:left">系統提示詞遭套出</td>
+<td style="text-align:left">每次請求在系統規則裡藏入一組隨機暗號；AI 生成過程中即時監看，只要輸出裡出現暗號就立刻中斷。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>輸出把關</strong></td>
+<td style="text-align:left"><code>AID-H-006.002</code></td>
+<td style="text-align:left">惡意程式碼、無效內容</td>
+<td style="text-align:left">生成完畢先在後端移除危險標籤與不存在的圖片連結，並確認格式正確後才送到前端；同時搭配全站網頁安全標頭與內容過濾，防止惡意腳本在瀏覽器執行。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>額度節流</strong></td>
+<td style="text-align:left"><code>AID-I-003.003</code></td>
+<td style="text-align:left">刷量、帳單暴增</td>
+<td style="text-align:left">加上短時間使用次數上限、單次輸出長度與等待時間上限，以及扣點機制；系統異常時自動退點，但刻意攻擊或離題濫用則不退點。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>使用監控</strong></td>
+<td style="text-align:left"><code>AID-D-005.007</code></td>
+<td style="text-align:left">異常攻擊與成本暴增</td>
+<td style="text-align:left">記錄每次呼叫的耗時、用量與攔截原因（不記錄使用者個資與輸入原文），方便追蹤異常流量。</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="三上線後的實戰經驗" >
+<div>
+    <a href="#%e4%b8%89%e4%b8%8a%e7%b7%9a%e5%be%8c%e7%9a%84%e5%af%a6%e6%88%b0%e7%b6%93%e9%a9%97">
+        ##
+    </a>
+    三、上線後的實戰經驗
+</div>
+</h3>
+<p>除了 AI 本身的防護，實際上線後還補上了幾個很容易忽略的細節：</p>
+<ol>
+<li><strong>檢查順序要放對，先把垃圾擋在門外</strong>
+<ul>
+<li>請求進來先做登入驗證、頻率限制與基本關鍵字過濾，確認沒問題才扣點呼叫 AI，這樣就算遇到攻擊也不會白白花掉推論費用。</li>
+</ul>
+</li>
+<li><strong>補上「刪帳重辦刷免費點數」的漏洞</strong>
+<ul>
+<li>免費點數如果只認帳號，有心人只要一直刪除帳號再重新註冊就能無限領取。後來改用單向加密記錄領過免費點數的信箱（並統一處理 Gmail 的大小寫與別名差異），同時保留完整的點數異動紀錄供對帳。</li>
+</ul>
+</li>
+<li><strong>生圖功能也要顧及邊界</strong>
+<ul>
+<li>帶進生圖模型的車輛描述同樣先做文字清理與字數限制；同一份規劃一次只能產生一張，避免連點重複扣款；圖片存入前也都會統一重新轉檔處理，不直接放行原始圖檔。</li>
+</ul>
+</li>
+<li><strong>把防禦寫進自動化測試，避免越改越鬆</strong>
+<ul>
+<li>將常見的攻擊話術、離題請求、防外洩檢查，以及「正常改車描述不該被誤擋」都寫成自動測試，每次更新程式就能確認防護沒有失效。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="四小結" >
+<div>
+    <a href="#%e5%9b%9b%e5%b0%8f%e7%b5%90">
+        ##
+    </a>
+    四、小結
+</div>
+</h3>
+<p>AIDEFEND 並不是要求一次把幾百條規則全部做滿，而是提供一份清楚的對照地圖。在這個案例裡，先挑出最貼近產品風險的 8 項控制項落地，後續再依實際使用狀況補上防刷點、生圖邊界與雲端異常告警，就能用合理的開發成本，建立起足夠紮實的 AI 安全防線。</p>
+
+        </div>
+
+    </article>
+
+    
+    
+
+    
+        
+        
+    
+
+    
+
+    
+        
+
+
+
+
+
+
+
+
+
+    
+
+    
+
+    
+
+        </main>
+        
+            <footer class="common-footer noselect">
+    
+    
+
+    <div class="common-footer-bottom">
+        
+
+        <div style="display: flex; align-items: center; gap:8px">
+            © Tedshd, 2026
+            
+        </div>
+        <div style="display:flex;align-items: center">
+            
+            
+            
+            
+            
+            
+        </div>
+        <div>
+            Powered by <a target="_blank" rel="noopener noreferrer" href="https://gohugo.io/">Hugo</a>, theme <a target="_blank" rel="noopener noreferrer" href="https://github.com/Junyi-99/hugo-theme-anubis2">Anubis2</a>.<br>
+            
+
+        </div>
+    </div>
+
+    <p class="h-card vcard">
+
+    <a href=https://blog.tedshd.io/ class="p-name u-url url fn" rel="me"></a>
+
+    
+
+    
+</p>
+
+</footer>
+
+        
+    </div>
+</body>
+</html>
