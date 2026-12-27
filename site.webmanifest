@@ -1,6 +1,6 @@
 {
-    "name": "Ok-ish Blog",
-    "short_name": "Ok-ish Blog",
+    "name": "Tedshd's Dev note",
+    "short_name": "Tedshd",
     "icons": [
         {
             "src": "/android-chrome-192x192.png",
@@ -13,7 +13,7 @@
             "type": "image/png"
         }
     ],
-    "theme_color": "#ffffff",
-    "background_color": "#ffffff",
+    "theme_color": "#0F172A",
+    "background_color": "#0F172A",
     "display": "standalone"
 }
